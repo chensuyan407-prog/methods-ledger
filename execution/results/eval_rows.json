@@ -2441,7 +2441,7 @@
   {
    "check": "huge_log_200k_lines",
    "pass": true,
-   "detail": "27.4 s, 527 facts"
+   "detail": "28.5 s, 527 facts"
   },
   {
    "check": "no_draft_partial",

@@ -1,6 +1,6 @@
 $ python.exe ml_extract.py --case case.json --out output --work work
 case_id: fresh_xgb_credit
-language: en   profile: generic   files: 4   facts: 24   conflicts: 0   gaps: 11   (0.01 s)
+language: en   profile: generic   files: 4   facts: 24   conflicts: 0   gaps: 11   (0.04 s)
 contract fields: methods, parameters, sources, open_questions
   case           case.json  facts=0
   table          metrics.csv  facts=7
@@ -21,4 +21,4 @@ warn T05 l.21: cited F14 (stratify = y) but its value is not in the sentence
 outputs in <tmp>\output
 
 [exit 0]
-total 0.5 s
+total 0.6 s

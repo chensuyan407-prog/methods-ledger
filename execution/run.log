@@ -1,4 +1,4 @@
-# methods-ledger 0.1.0 self-evaluation, started 2026-11-23T10:20:30.741306Z
+# methods-ledger 0.1.0 self-evaluation, started 2026-11-30T10:52:28.833580Z
 $ python tests/run_eval.py --cases all --out execution/results
 {
  "tag": "",
@@ -9,7 +9,7 @@ $ python tests/run_eval.py --cases all --out execution/results
   "ho_nlp_en",
   "ho_stats"
  ],
- "seconds": 30.9,
+ "seconds": 33.1,
  "extraction": {
   "fact_recall": 0.9213,
   "facts_expected": 127,
@@ -114,12 +114,12 @@ $ python tests/run_eval.py --cases all --out execution/results
   "failed": []
  }
 }
-[exit 0, 31.1 s]
+[exit 0, 33.3 s]
 
 $ python tests/fresh_run.py
 $ python.exe ml_extract.py --case case.json --out output --work work
 case_id: fresh_xgb_credit
-language: en   profile: generic   files: 4   facts: 24   conflicts: 0   gaps: 11   (0.01 s)
+language: en   profile: generic   files: 4   facts: 24   conflicts: 0   gaps: 11   (0.04 s)
 contract fields: methods, parameters, sources, open_questions
   case           case.json  facts=0
   table          metrics.csv  facts=7
@@ -140,6 +140,6 @@ warn T05 l.21: cited F14 (stratify = y) but its value is not in the sentence
 outputs in <tmp>\output
 
 [exit 0]
-total 0.5 s
-[exit 0, 0.6 s]
-wall 31.66 s
+total 0.6 s
+[exit 0, 0.7 s]
+wall 34.01 s

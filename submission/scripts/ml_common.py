@@ -1,5 +1,6 @@
 """Shared helpers for methods-ledger: robust reading, number parsing and comparison, key normalisation,
 rules loading. Python 3.8+, standard library only (PyMuPDF optional for PDF materials)."""
+import functools
 import json
 import math
 import os
@@ -299,6 +300,7 @@ def alias_map():
     return _ALIAS
 
 
+@functools.lru_cache(maxsize=65536)  # pure given str arguments; called once per log line on large logs
 def canon_key(path, context=""):
     """Canonical key for a dotted path or raw key -> (canon or None, how). Generic leaves such as 'version' or
     'size' only map when a parent component (or the context hint, e.g. the file name) names their domain."""

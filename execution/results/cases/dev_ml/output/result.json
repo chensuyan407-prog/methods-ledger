@@ -2103,19 +2103,19 @@
  "language": "zh",
  "profile": "ml",
  "artifacts": {
-  "methods.md": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval__hq39s5g\\tmp029l_2ys\\out\\methods.md",
-  "methods_annotated.md": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval__hq39s5g\\tmp029l_2ys\\out\\methods_annotated.md",
-  "methods_annotated.html": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval__hq39s5g\\tmp029l_2ys\\out\\methods_annotated.html",
-  "methods.docx": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval__hq39s5g\\tmp029l_2ys\\out\\methods.docx",
-  "methods_preview.pdf": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval__hq39s5g\\tmp029l_2ys\\out\\methods_preview.pdf",
-  "methods_preview.png": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval__hq39s5g\\tmp029l_2ys\\out\\methods_preview.png",
-  "param_table.csv": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval__hq39s5g\\tmp029l_2ys\\out\\param_table.csv",
-  "param_table.md": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval__hq39s5g\\tmp029l_2ys\\out\\param_table.md",
-  "fact_map.json": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval__hq39s5g\\tmp029l_2ys\\out\\fact_map.json",
-  "questions.md": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval__hq39s5g\\tmp029l_2ys\\out\\questions.md",
-  "check_report.json": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval__hq39s5g\\tmp029l_2ys\\out\\check_report.json",
-  "review.md": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval__hq39s5g\\tmp029l_2ys\\out\\review.md",
-  "result.json": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval__hq39s5g\\tmp029l_2ys\\out\\result.json"
+  "methods.md": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_hn570trs\\tmpm_vsurzw\\out\\methods.md",
+  "methods_annotated.md": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_hn570trs\\tmpm_vsurzw\\out\\methods_annotated.md",
+  "methods_annotated.html": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_hn570trs\\tmpm_vsurzw\\out\\methods_annotated.html",
+  "methods.docx": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_hn570trs\\tmpm_vsurzw\\out\\methods.docx",
+  "methods_preview.pdf": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_hn570trs\\tmpm_vsurzw\\out\\methods_preview.pdf",
+  "methods_preview.png": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_hn570trs\\tmpm_vsurzw\\out\\methods_preview.png",
+  "param_table.csv": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_hn570trs\\tmpm_vsurzw\\out\\param_table.csv",
+  "param_table.md": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_hn570trs\\tmpm_vsurzw\\out\\param_table.md",
+  "fact_map.json": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_hn570trs\\tmpm_vsurzw\\out\\fact_map.json",
+  "questions.md": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_hn570trs\\tmpm_vsurzw\\out\\questions.md",
+  "check_report.json": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_hn570trs\\tmpm_vsurzw\\out\\check_report.json",
+  "review.md": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_hn570trs\\tmpm_vsurzw\\out\\review.md",
+  "result.json": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_hn570trs\\tmpm_vsurzw\\out\\result.json"
  },
  "preview": "pymupdf story, 4 pages",
  "sources": [
@@ -2249,8 +2249,8 @@
      "u20"
     ],
     "facts_cited": [
-     "F3",
-     "F62"
+     "F62",
+     "F3"
     ]
    },
    {
@@ -2288,12 +2288,12 @@
      "u38"
     ],
     "facts_cited": [
-     "F108",
-     "F9",
-     "F62",
      "F63",
-     "F12",
      "F106",
+     "F12",
+     "F108",
+     "F62",
+     "F9",
      "F64"
     ]
    },
@@ -2344,12 +2344,12 @@
      "u41"
     ],
     "facts_cited": [
-     "F92",
      "F28",
-     "F66",
      "F67",
-     "F38",
-     "F68"
+     "F66",
+     "F92",
+     "F68",
+     "F38"
     ]
    },
    {
@@ -2363,8 +2363,8 @@
      "u43"
     ],
     "facts_cited": [
-     "F98",
-     "F99"
+     "F99",
+     "F98"
     ]
    },
    {
@@ -2381,11 +2381,11 @@
      "u37"
     ],
     "facts_cited": [
-     "F96",
-     "F20",
-     "F21",
+     "F22",
      "F95",
-     "F22"
+     "F20",
+     "F96",
+     "F21"
     ]
    },
    {
@@ -2488,8 +2488,8 @@
     ],
     "facts_cited": [
      "F65",
-     "F53",
-     "F90"
+     "F90",
+     "F53"
     ]
    },
    {
@@ -2504,8 +2504,8 @@
      "u22"
     ],
     "facts_cited": [
-     "F3",
-     "F4"
+     "F4",
+     "F3"
     ]
    },
    {
@@ -2721,7 +2721,7 @@
   "against_input_draft": [],
   "build_history": [
    {
-    "at": "2026-11-23T10:20:31Z",
+    "at": "2026-11-30T10:53:05Z",
     "draft_sha256": "01ef2a1279c8968b677cbfb52fdc575d297506add766652bafc79e3fd8eda4e6",
     "fails": 0,
     "warns": 4,
@@ -3672,5 +3672,5 @@
   "F109"
  ],
  "n_facts_extracted": 119,
- "built_at": "2026-11-23T10:20:31Z"
+ "built_at": "2026-11-30T10:53:05Z"
 }

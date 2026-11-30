@@ -25,7 +25,7 @@ these (see Results). methods-ledger separates the work: scripts find facts and c
 | `examples/minimal_example.md` | a complete small call with inputs, commands and illustrative output |
 
 Requirements: Python ≥ 3.8, standard library only. Optional: PyMuPDF ≥ 1.23 (PDF materials; PDF/PNG preview of the chapter).
-Install: copy this folder (e.g. to `/skills/weekly-skill`). No network access is needed.
+Install: copy this folder to any path; the commands below use it as `$SKILL_DIR`. No network access is needed.
 
 ## Interface
 

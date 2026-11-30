@@ -6,8 +6,8 @@ description: Writes or completes the Methods / Experiments section (方法与实
 # methods-ledger (v0.1.0)
 
 You write the chapter; the scripts find the facts and check that the chapter says only what the materials say.
-Python 3.8+ standard library (PyMuPDF optional: PDF materials and the PDF/PNG preview). `SKILL_DIR` = directory of this
-file (`/skills/weekly-skill`). Paths below use the evaluator layout (`/input`, `/app/work`, `/app/output`).
+Python 3.8+ standard library (PyMuPDF optional: PDF materials and the PDF/PNG preview). `SKILL_DIR` = the folder that
+contains this SKILL.md, wherever it is installed. Paths below use the evaluator layout (`/input`, `/app/work`, `/app/output`).
 
 ## Workflow (6-12 model requests; a valid result.json exists after step 1)
 
@@ -91,8 +91,9 @@ conflicts, uncertainty, change_records, parameters, repro_checklist) · `methods
 `questions.md` (gaps, conflicts, draft GAP/CONFIRM items as a checklist) · `check_report.json` · `review.md`.
 Contract fields are filled by name (methods/section/text -> chapter, param -> table rows, source/evidence -> fact map,
 gap/question/confirm -> questions, conflict, uncertainty, change/diff, repro, limitation, dataset, baseline/control, setup, steps);
-set `fields` in agent.json for anything else. Status: `success` = draft present and no FAIL (open author questions are listed,
-not hidden); `partial` = FAILs left or no draft; `failed` = nothing readable. Never edit result.json by hand.
+set `fields` in agent.json for anything else. Status: `success` = draft present and no FAIL; `partial` = FAILs left or no draft; `failed` = nothing readable.
+Only unresolved FAIL checks lower the status: GAP, CONFIRM and open author questions are listed in result.json, never
+counted against it. Never edit result.json by hand.
 
 ## Failure handling
 

@@ -16,8 +16,8 @@
  "execution": {
   "log_path": "execution/run.log",
   "exit_code": 0,
-  "ran_at": "2026-11-23T10:20:30.741306Z",
-  "wall_time_s": 31.66,
+  "ran_at": "2026-11-30T10:52:28.833580Z",
+  "wall_time_s": 34.01,
   "ran_by": "agent",
   "artifacts": [
    {
@@ -25,7 +25,7 @@
     "path": "execution/results/metrics.json",
     "type": "metric",
     "format": "json",
-    "checksum_sha256": "3494104d0994bbd38caccc38a2e6fad2969a455a612341f5256317c7919b05dc"
+    "checksum_sha256": "81d2ed00952c5d2936b770113b04aaa3c659274e8187420d3d244aa7d9e9d156"
    },
    {
     "id": "metrics_holdout_at_freeze",
@@ -46,7 +46,7 @@
     "path": "execution/results/eval_rows.json",
     "type": "data",
     "format": "json",
-    "checksum_sha256": "75178a091e61cb39a4d0d1b37ed175ebfdd2de56bd73c227d3a6724b43eaf545"
+    "checksum_sha256": "f22b171ceba13ac96836d13374f49c9d3d2d9cc8778e539d437434b517c76fd3"
    },
    {
     "id": "eval_rows_holdout_at_freeze",
@@ -67,14 +67,14 @@
     "path": "execution/results/fresh_run/run.log",
     "type": "log",
     "format": "text",
-    "checksum_sha256": "41570eac0a3aaa7009ce5a56caa73f4069bf367e80a69870230e45d7ee45fc56"
+    "checksum_sha256": "9ef60a6eba9766b70f8cb7623b3dc8da96f1fd22e5b27668b2d7cde594ebd2c2"
    },
    {
     "id": "fresh_run_result",
     "path": "execution/results/fresh_run/output/result.json",
     "type": "data",
     "format": "json",
-    "checksum_sha256": "783eba09219a318763953170dc5fc11123a08c8519d6227d87663fa80471a911"
+    "checksum_sha256": "6ab67e901bcbb6f68dcbb342e2eba0b1f8b630f966f884fd39555109201ceb6c"
    },
    {
     "id": "fresh_run_preview",
@@ -88,7 +88,7 @@
     "path": "execution/results/cases/dev_ml/output/result.json",
     "type": "data",
     "format": "json",
-    "checksum_sha256": "9826d2823e6855f0d6f8c84f5e9b466121692d8d44e1ed4a88352bb065ee2f51"
+    "checksum_sha256": "e594120961a14e1d085e198cdf4ae078405431de9a747531c0be97a72605c5f4"
    },
    {
     "id": "dev_ml_methods",
@@ -123,7 +123,7 @@
     "path": "execution/results/cases/dev_sim/output/result.json",
     "type": "data",
     "format": "json",
-    "checksum_sha256": "b2325bf07030f2da64b6e78f4fa2f0c49d2343858a1deb35c474ff676e3eea1e"
+    "checksum_sha256": "bb8736b17136c6ad555bb713e9163b2a6704126e4d070c06585693ad2fe44510"
    },
    {
     "id": "dev_sim_methods",
@@ -158,7 +158,7 @@
     "path": "execution/results/cases/dev_wetlab/output/result.json",
     "type": "data",
     "format": "json",
-    "checksum_sha256": "66b4196585251610c0c8724094af432dc30af478955846320f2fd4ab51645a2d"
+    "checksum_sha256": "d8b564ce77befb4eac3619c3217ca00221cfdbbd7992fd79135496fe74678952"
    },
    {
     "id": "dev_wetlab_methods",
@@ -193,7 +193,7 @@
     "path": "execution/results/cases/ho_nlp_en/output/result.json",
     "type": "data",
     "format": "json",
-    "checksum_sha256": "0ee91280c8388acea90702b56d3ef58e27dc9719094be82fcc00024a7fa9eb87"
+    "checksum_sha256": "4d86b29b74af833a7b31f1bef165ab543b5f625fa0f700a124e6d9bcb0301e50"
    },
    {
     "id": "ho_nlp_en_methods",
@@ -228,7 +228,7 @@
     "path": "execution/results/cases/ho_stats/output/result.json",
     "type": "data",
     "format": "json",
-    "checksum_sha256": "0ac980c2262f85384e3202ffdfe79b265326791c99d896676ad821596600641b"
+    "checksum_sha256": "df53ece2d36051a730ee487f1d4c6cb6fd2664e35ee2753152adef248f686191"
    },
    {
     "id": "ho_stats_methods",
