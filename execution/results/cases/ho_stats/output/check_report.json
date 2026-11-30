@@ -39,9 +39,9 @@
     "u37"
    ],
    "facts_cited": [
+    "F17",
     "F10",
-    "F9",
-    "F17"
+    "F9"
    ]
   },
   {
@@ -84,8 +84,8 @@
     "u37"
    ],
    "facts_cited": [
-    "F28",
-    "F27"
+    "F27",
+    "F28"
    ]
   },
   {
@@ -158,8 +158,8 @@
     "u29"
    ],
    "facts_cited": [
-    "F3",
-    "F2"
+    "F2",
+    "F3"
    ]
   },
   {
@@ -179,8 +179,9 @@
    "category": "repro",
    "label": "数据获取方式",
    "level": "recommended",
-   "status": "marked_gap",
+   "status": "covered",
    "units": [
+    "u32",
     "u33"
    ],
    "facts_cited": []

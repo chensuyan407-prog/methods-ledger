@@ -21,4 +21,4 @@ warn T05 l.21: cited F14 (stratify = y) but its value is not in the sentence
 outputs in <tmp>\output
 
 [exit 0]
-total 0.6 s
+total 0.5 s

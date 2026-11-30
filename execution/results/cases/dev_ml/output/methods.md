@@ -37,7 +37,7 @@ BERT 微调使用 AdamW 优化器，学习率 2e-5 【待作者确认：C1 配�
 | 学习率调度 | linear | - | train | configs/train.yaml:19 (F44) | 正文已引用; 其他取值：src/train.py:4=get_linear_schedule_with_warmu |
 | 预热 | 0.1 | - | - | logs/train_bert_seed42.log:5 (F72) | 正文已引用 |
 | 权重衰减 | 0.01 | - | train | configs/train.yaml:15 (F40) | 正文已引用 |
-| 数据集 | THUCNews-subset | - | data | configs/train.yaml:7 (F33) | 正文未使用 |
+| 数据集 | THUCNews (subset of 10 categories) | - | - | data_card.md:2 (F1) | 正文已引用; 其他取值：configs/train.yaml:7=THUCNews-subset |
 | 数据集版本 | downloaded 2024-02-28 | - | - | data_card.md:5 (F11) | 正文已引用 |
 | 许可 | research use only | - | - | data_card.md:4 (F4) | 正文已引用 |
 | 样本数 | 74000 | - | - | logs/preprocess.log:2 (F55) | 正文出现（未标注） |
@@ -61,14 +61,14 @@ BERT 微调使用 AdamW 优化器，学习率 2e-5 【待作者确认：C1 配�
 | 软件 (numpy) | >=1.24 | - | - | requirements.txt:4 (F22) | 正文已引用 |
 | 软件 (jieba) | 0.42.1 | - | - | requirements.txt:5 (F23) | 正文未使用 |
 | PyTorch 版本 | 2.1.2+cu121 | - | - | logs/train_bert_seed42.log:2 (F95) | 正文已引用; 其他取值：requirements.txt:1=2.1.2 |
-| 评价指标 | macro_f1 | - | test/eval | configs/train.yaml:24 (F48) | 正文已引用 |
+| 评价指标 | macro_f1 | - | test/eval | configs/train.yaml:24 (F48) | 正文已引用; 其他取值：logs/train_bert_seed42.log:12=0.936 |
+| 评价指标 | 0.874 | - | baseline/test | logs/baseline.log:2 (F50) | 正文未使用 |
 | 评价指标 | f1_score | - | baseline | src/baseline.py:3 (F101) | 正文未使用 |
 | 模型/结构 | bert-base-chinese | - | model | configs/train.yaml:3 (F30) | 正文已引用 |
 | 检查点/权重 | epoch 4 | - | val | logs/train_bert_seed42.log:11 (F77) | 正文已引用 |
 | 代码版本 | 9f3c2ab | - | - | logs/train_bert_seed42.log:4 (F66) | 正文已引用 |
 | 随机种子 | 42 | - | - | logs/train_bert_seed42.log:5 (F70) | 正文已引用 |
 | 随机种子 | 42 | - | baseline | configs/baseline_tfidf.yaml:7 (F29) | 正文未使用 |
-| 重复次数/平行样数及结果汇总方式 | 材料未记录 | - | - | 材料中未给出 | not_reported |
 
 
 

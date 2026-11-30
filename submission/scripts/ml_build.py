@@ -796,7 +796,7 @@ STATUS_TXT = {"zh": {"cited": "正文已引用", "untagged": "正文出现（未
               "en": {"cited": "cited in text", "untagged": "in text (untagged)", "unused": "not used in text", "conflict": "CONFLICT {c} - author to confirm", "other": "other values: {v}", "not_reported": "not reported"}}
 
 
-def param_rows(facts, conflicts, cited, lang, units, gaps=()):
+def param_rows(facts, conflicts, cited, lang, units, gaps=(), covered_elements=()):
     T = STATUS_TXT["zh" if lang == "zh" else "en"]
     conf_of = {}
     for c in conflicts:
@@ -840,6 +840,8 @@ def param_rows(facts, conflicts, cited, lang, units, gaps=()):
             continue
         if (g.get("element"), "") in have:
             continue
+        if g.get("element") in covered_elements:
+            continue  # the chapter already states it with a source: a not_reported row would contradict the text
         rows.append({"name": g["label"], "canonical": g.get("element") or "", "category": g["category"],
                      "value": T["not_reported"], "unit": "-", "applies_to": "-", "source": "-", "fact": "",
                      "source_kind": "none", "status": "not_reported", "other_values": [], "all_sources": [],
@@ -1048,7 +1050,7 @@ def map_contract(state, outputs, agent):
     fields = {}
     notes = []
     kinds = [
-        ("case_id", r"^(case_?id|id)$"), ("status", r"^status$"),
+        ("case_id", r"^(case_?id|id)$"), ("status", r"status|状态"),
         ("change_records", r"change|diff|revision|修改|版本差异|变更"),
         ("conflicts", r"conflict|冲突|不一致"),
         ("questions", r"gap|question|missing|confirm|issue|todo|pending|unresolved|query|queries|待确认|缺口|追问|human|manual|人工|问题"),
@@ -1152,7 +1154,8 @@ def build(work, out, provisional=False):
         cid = (r.get("conflict") or r.get("id")) if isinstance(r, dict) else None
         if cid not in known_cids:
             rep.add("warn", "A02", f"agent.json resolution names {cid!r}, which is not a conflict in facts.md - it has no effect", conflict=cid)
-    rows = param_rows(facts, conflicts, cited, lang, units, gaps)
+    covered_elements = {c["element"] for c in cov if c["status"] in ("covered", "marked_gap")}
+    rows = param_rows(facts, conflicts, cited, lang, units, gaps, covered_elements)
     table_md = md_table(rows, lang)
     has_pt = any(parse_tags(u["tags"])["param_table"] for u in units)
     draft_for_render = draft_text

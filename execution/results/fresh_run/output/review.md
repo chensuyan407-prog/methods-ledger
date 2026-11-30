@@ -6,7 +6,7 @@ facts extracted 24, cited 22; conflicts 0; questions 17; preview: pymupdf story,
 
 ## Coverage
 - E_steps (steps, required): **covered** — ordered procedure (input -> operation -> output per step)
-- E_dataset (data, required): **marked_gap** — dataset name and source
+- E_dataset (data, required): **covered** — dataset name and source
 - E_dataset_version (data, required): **marked_gap** — dataset version / release / snapshot date
 - E_split (data, required): **covered** — split sizes/ratios and how they were drawn
 - E_preproc (data, recommended): **marked_gap** — preprocessing / filtering

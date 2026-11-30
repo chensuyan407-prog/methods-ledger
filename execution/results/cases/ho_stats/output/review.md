@@ -16,7 +16,7 @@ facts extracted 31, cited 26; conflicts 1; questions 15; preview: pymupdf story,
 - E_metric (control, required): **covered** — 评价指标/测量结局
 - E_stats (control, recommended): **covered** — 统计检验/不确定度估计
 - E_code (repro, required): **covered** — 代码版本与运行命令
-- E_data_access (repro, recommended): **marked_gap** — 数据获取方式
+- E_data_access (repro, recommended): **covered** — 数据获取方式
 - E_limits (repro, required): **covered** — 落到具体失效场景的限制条件
 
 ## Check items

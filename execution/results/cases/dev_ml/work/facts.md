@@ -6,7 +6,7 @@ Cite a fact in the draft as `[[F12]]` right after the sentence part it supports 
 | element | category | level | citable facts | material status |
 |---|---|---|---|---|
 | 有序步骤（每步输入→操作→输出） (E_steps) | steps | required | (pipeline stages below) | facts available |
-| 数据集名称与来源 (E_dataset) | data | required | F33, F34, F55, F63, F3 | facts available |
+| 数据集名称与来源 (E_dataset) | data | required | F1, F33, F34, F55, F63, F3 | facts available |
 | 数据集版本/发布号/快照日期 (E_dataset_version) | data | required | F11 | facts available |
 | 划分规模/比例与划分方式 (E_split) | data | required | F9, F12, F106, F108, F63, F64, F65 | facts available |
 | 预处理/筛选 (E_preproc) | data | recommended | F31, F71 | facts available |
@@ -17,7 +17,7 @@ Cite a fact in the draft as `[[F12]]` right after the sentence part it supports 
 | 随机种子 (E_seed) | repro | required | F15, F29, F47, F70, F94, F113 | facts available |
 | 重复次数/平行样数及结果汇总方式 (E_repeats) | control | required | - | materials silent (missing) - write [[GAP: 每个条件独立运行/平行样多少次？报告的是均值±标准差/标准误还是单次结果？...]] |
 | 基线（含版本）及同预算对照条件 (E_baseline) | control | required | F24, F25, F26, F27 | facts available |
-| 评价指标/测量结局 (E_metric) | control | required | F48, F101 | facts available |
+| 评价指标/测量结局 (E_metric) | control | required | F48, F50, F51, F78, F79, F101 | facts available |
 | 统计检验/不确定度估计 (E_stats) | control | recommended | - | materials silent (missing) - write [[GAP: 比较结论基于何种统计检验或不确定度估计（检验方法、显著性水平、多重校正）？...]] |
 | 代码版本与运行命令 (E_code) | repro | required | F66, F53, F60, F90 | facts available |
 | 数据获取方式 (E_data_access) | repro | recommended | F3, F4, F34 | facts available |
@@ -97,6 +97,7 @@ Cite a fact in the draft as `[[F12]]` right after the sentence part it supports 
 |---|---|---|---|---|---|
 | F34 | data.train_file (data_path) | `data/train.jsonl` | configs/train.yaml:8 | config |  |
 | F33 | data.dataset (dataset) | `THUCNews-subset` | configs/train.yaml:7 | config |  |
+| F1 | Name (dataset) | `THUCNews (subset of 10 categories)` | data_card.md:2 | doc_kv |  |
 | F11 | snapshot (dataset_version) | `downloaded 2024-02-28` | data_card.md:5 | doc_kv |  |
 | F4 | License (license) | `research use only` | data_card.md:4 | doc_kv |  |
 | F55 | text.n_samples (n_samples) | `74000` | logs/preprocess.log:2 | log |  |
@@ -118,6 +119,10 @@ Cite a fact in the draft as `[[F12]]` right after the sentence part it supports 
 ## Baselines / controls and evaluation / 对照与评价
 | id | key (canonical) | value | source | kind | flags |
 |---|---|---|---|---|---|
+| F50 | macro_f1 (metric) | `0.874` | logs/baseline.log:2 | log | scope baseline/test |
+| F51 | accuracy (metric) | `0.882` | logs/baseline.log:2 | log | series first; scope baseline/test |
+| F78 | macro_f1 (metric) | `0.936` | logs/train_bert_seed42.log:12 | log | scope test |
+| F79 | accuracy (metric) | `0.941` | logs/train_bert_seed42.log:12 | log | series first; scope test |
 | F48 | eval.metric (metric) | `macro_f1` | configs/train.yaml:24 | config | scope test |
 | F101 | metric (metric) | `f1_score` | src/baseline.py:3 | code | scope baseline |
 | F30 | model.name (model) | `bert-base-chinese` | configs/train.yaml:3 | config |  |

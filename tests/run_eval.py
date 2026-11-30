@@ -324,9 +324,15 @@ def robustness(tmp_root):
     arts = r.get("artifacts") if isinstance(r.get("artifacts"), dict) else {}
     rel = bool(arts) and all(v and not os.path.isabs(v) and ":" not in v for v in arts.values())
     rec("result_contract_first", first and rel, f"first keys {keys[:3]}; {sum(1 for v in arts.values() if os.path.isabs(v))} absolute paths")
-    nr = [x for x in r.get("parameters", []) if x.get("status") == "not_reported"]
-    rec("not_reported_explicit", bool(r.get("not_reported")) and bool(nr) and all(x.get("value") for x in nr),
-        f"{len(nr)} not_reported table rows, {len(r.get('not_reported') or [])} listed under result.json not_reported")
+    # a required element the draft neither writes nor marks as a gap must appear as not_reported; an element the
+    # chapter does cover (or marks as a gap) must not, or the table would contradict the text
+    _, _, r3 = build_with(work2, os.path.join(out2, "sparse"), "# Methods\n\n## Method steps\n\n1. Loaded data [[F1]].\n2. Trained [[F1]].\n")
+    nr = [x for x in r3.get("parameters", []) if x.get("status") == "not_reported"]
+    cov3 = {c["element"]: c["status"] for c in r3["checks"]["coverage"]}
+    contradict = [x for x in nr if cov3.get(x.get("canonical")) in ("covered", "marked_gap")]
+    consistent = len(r3.get("not_reported") or []) == len(nr) and all(x.get("value") for x in nr)
+    rec("not_reported_explicit", bool(nr) and consistent and not contradict,
+        f"{len(nr)} rows on a sparse draft, contradiction with coverage: {[x.get('canonical') for x in contradict]}")
     # R7 contract shapes + invalid agent.json
     d = tempfile.mkdtemp(dir=tmp_root)
     inp = os.path.join(d, "in")

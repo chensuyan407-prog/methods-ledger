@@ -34,13 +34,10 @@
   {
    "level": "warn",
    "code": "K03",
-   "msg": "facts in the materials never used in the chapter: dataset (F33); validation file (F35); test file (F36); cuDNN version (F97); training steps / iterations (F103)",
+   "msg": "facts in the materials never used in the chapter: validation file (F35); test file (F36); cuDNN version (F97); training steps / iterations (F103)",
    "unit": null,
    "line": null,
    "unused": {
-    "dataset": [
-     "F33"
-    ],
     "val_file": [
      "F35"
     ],
@@ -77,6 +74,7 @@
    ],
    "facts_cited": [
     "F63",
+    "F1",
     "F3"
    ]
   },
@@ -115,13 +113,13 @@
     "u38"
    ],
    "facts_cited": [
-    "F9",
     "F65",
     "F63",
+    "F108",
     "F64",
     "F106",
-    "F12",
-    "F108"
+    "F9",
+    "F12"
    ]
   },
   {
@@ -148,12 +146,18 @@
    "units": [
     "u11",
     "u13",
+    "u15",
+    "u17",
+    "u25",
+    "u26",
+    "u30",
     "u32",
-    "u40"
+    "u33",
+    "u36"
    ],
    "facts_cited": [
-    "F77",
-    "F30"
+    "F30",
+    "F77"
    ]
   },
   {
@@ -171,12 +175,12 @@
     "u41"
    ],
    "facts_cited": [
-    "F68",
-    "F28",
-    "F67",
     "F92",
     "F38",
-    "F69"
+    "F69",
+    "F68",
+    "F67",
+    "F28"
    ]
   },
   {
@@ -190,8 +194,8 @@
     "u43"
    ],
    "facts_cited": [
-    "F98",
-    "F99"
+    "F99",
+    "F98"
    ]
   },
   {
@@ -208,11 +212,11 @@
     "u37"
    ],
    "facts_cited": [
+    "F95",
+    "F96",
     "F21",
     "F22",
-    "F96",
-    "F20",
-    "F95"
+    "F20"
    ]
   },
   {
@@ -282,7 +286,8 @@
     "u29"
    ],
    "facts_cited": [
-    "F48"
+    "F48",
+    "F79"
    ]
   },
   {

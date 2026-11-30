@@ -1,7 +1,7 @@
 {
  "case_id": "dev_ml_textcls",
- "summary": "已生成可编辑的方法与实验章节：六类要素中 13/13 项必需要素由材料支撑或显式标注缺口；参数表 45 行（1 项材料未记录，标为 not_reported）；1 处跨源取值冲突、11 条待作者确认；运行状态 success。",
- "methods_section": "# 3 方法与实验\n\n## 3.1 方法步骤\n\n1. 数据清洗：输入为原始数据包 thucnews_2016.zip（共 74000 篇文档）；运行 `src/preprocess.py`，剔除长度不在 [20, 2000] 字符范围内的文档 1210 篇，再按全文精确去重剔除 790 篇；输出为保留的 72000 篇文档。\n2. 数据划分：先以 test_size=0.2 分层抽取，再将剩余部分按 test_size=0.5 等分为验证集与测试集，两次划分的随机种子均为 2023；输出训练集 57600 条、验证集 7200 条、测试集 7200 条，与数据说明中的 8:1:1 划分一致。\n3. 模型微调：以 `src/train.py` 加载预训练模型 bert-base-chinese，在训练集上微调 5 个 epoch，每个 epoch 结束后在验证集上计算 macro-F1。\n4. 检查点选择与测试：按验证集 macro-F1 选择第 4 个 epoch 的检查点，测试集只评测一次。\n5. 基线：以 `src/baseline.py` 训练 TF-IDF + 逻辑回归基线，在同一测试集上评测。\n\n## 3.2 实验设置\n\n微调在 1 块 NVIDIA A100-SXM4-80GB 上完成，软件环境为 PyTorch 2.1.2+cu121、CUDA 12.1 、transformers 4.36.2 与 scikit-learn 1.3.2，训练启用 fp16 混合精度。numpy 仅给出版本下限 >=1.24 【待确认：请提供实际安装的 numpy 版本（pip freeze）】。\n\n## 3.3 数据集与划分\n\n实验使用 THUCNews 的 10 类子集，数据来源为 http://thuctc.thunlp.org/，许可为仅限研究使用。原始数据包下载于 2024-02-28；THUCNews 本身未给出版本号 【待确认：请确认所用 THUCNews 发布版本或在论文中以下载日期作为版本标识】。划分方式见 3.1 第 2 步。\n\n## 3.4 参数设置\n\nBERT 微调使用 AdamW 优化器，学习率 2e-5 【待作者确认：C1 配置文件 train.yaml 中为 3.0e-5，训练命令与日志为 2e-5，作者笔记称最终采用 2e-5；正文按日志写 2e-5】，权重衰减 0.01，批大小 32，最大序列长度 256，dropout 0.1，线性学习率调度并以 0.1 的比例预热，梯度裁剪阈值 1.0。基线的 TF-IDF 取 1–2 元语法 、最多 50000 个特征，逻辑回归 C=1.0、求解器 liblinear，未调参。\n\n\n\n| 参数 | 取值 | 单位 | 作用对象 | 来源 | 状态 |\n|---|---|---|---|---|---|\n| 批大小 | 32 | - | - | logs/train_bert_seed42.log:5 (F68) | 正文已引用 |\n| dropout | 0.1 | - | model | configs/train.yaml:5 (F32) | 正文已引用 |\n| 训练轮数 | 5 | - | - | logs/train_bert_seed42.log:5 (F69) | 正文已引用; 其他取值：src/train.py:10=3 |\n| 评测批大小 | 64 | - | test/eval | configs/train.yaml:25 (F49) | 正文未使用 |\n| 梯度裁剪阈值 | 1.0 | - | train | configs/train.yaml:20 (F45) | 正文已引用 |\n| 学习率 | 2e-05 | - | - | logs/train_bert_seed42.log:5 (F67) | 冲突 C1，待作者确认 |\n| 最大序列长度 | 256 | - | - | logs/train_bert_seed42.log:5 (F71) | 正文已引用 |\n| 训练步数/迭代次数 | 1000 | - | baseline | src/baseline.py:6 (F103) | 正文未使用 |\n| 优化器 | liblinear | - | baseline | configs/baseline_tfidf.yaml:6 (F28) | 正文已引用 |\n| 优化器 | AdamW | - | train | configs/train.yaml:13 (F38) | 正文已引用 |\n| 学习率调度 | linear | - | train | configs/train.yaml:19 (F44) | 正文已引用; 其他取值：src/train.py:4=get_linear_schedule_with_warmu |\n| 预热 | 0.1 | - | - | logs/train_bert_seed42.log:5 (F72) | 正文已引用 |\n| 权重衰减 | 0.01 | - | train | configs/train.yaml:15 (F40) | 正文已引用 |\n| 数据集 | THUCNews-subset | - | data | configs/train.yaml:7 (F33) | 正文未使用 |\n| 数据集版本 | downloaded 2024-02-28 | - | - | data_card.md:5 (F11) | 正文已引用 |\n| 许可 | research use only | - | - | data_card.md:4 (F4) | 正文已引用 |\n| 样本数 | 74000 | - | - | logs/preprocess.log:2 (F55) | 正文出现（未标注） |\n| 测试集样本数 | 7200 | - | - | logs/preprocess.log:5 (F65) | 正文已引用 |\n| 训练集样本数 | 57600 | - | - | logs/preprocess.log:5 (F63) | 正文已引用 |\n| 验证集样本数 | 7200 | - | - | logs/preprocess.log:5 (F64) | 正文已引用 |\n| 类别数 | 10 | - | data | configs/train.yaml:11 (F37) | 正文已引用 |\n| 数据来源 | http://thuctc.thunlp.org/ | - | - | data_card.md:3 (F3) | 正文已引用 |\n| 划分比例 | 8:1:1, stratified by label for the train/rest split | - | - | data_card.md:7 (F9) | 正文已引用; 其他取值：data_card.md:7=8:1:1 |\n| 数据划分种子 | 2023 | - | - | src/preprocess.py:10 (F107) | 正文已引用 |\n| 测试集文件 | data/test.jsonl | - | test/data | configs/train.yaml:10 (F36) | 正文未使用 |\n| 测试集比例 | 0.2 | - | test | src/preprocess.py:10 (F106) | 正文已引用; 其他取值：src/preprocess.py:11=0.5 |\n| 验证集文件 | data/val.jsonl | - | val/data | configs/train.yaml:9 (F35) | 正文未使用 |\n| CUDA 版本 | 12.1 | - | - | logs/train_bert_seed42.log:2 (F96) | 正文已引用 |\n| cuDNN 版本 | 8902 | - | - | logs/train_bert_seed42.log:2 (F97) | 正文未使用 |\n| 硬件 | NVIDIA A100-SXM4-80GB | - | - | logs/train_bert_seed42.log:3 (F98) | 正文已引用 |\n| GPU/设备数 | 1 | - | - | logs/train_bert_seed42.log:3 (F99) | 正文已引用 |\n| 数值精度 | true | - | train | configs/train.yaml:21 (F46) | 正文已引用 |\n| 软件 (transformers) | 4.36.2 | - | - | requirements.txt:2 (F20) | 正文已引用 |\n| 软件 (scikit-learn) | 1.3.2 | - | - | requirements.txt:3 (F21) | 正文已引用 |\n| 软件 (numpy) | >=1.24 | - | - | requirements.txt:4 (F22) | 正文已引用 |\n| 软件 (jieba) | 0.42.1 | - | - | requirements.txt:5 (F23) | 正文未使用 |\n| PyTorch 版本 | 2.1.2+cu121 | - | - | logs/train_bert_seed42.log:2 (F95) | 正文已引用; 其他取值：requirements.txt:1=2.1.2 |\n| 评价指标 | macro_f1 | - | test/eval | configs/train.yaml:24 (F48) | 正文已引用 |\n| 评价指标 | f1_score | - | baseline | src/baseline.py:3 (F101) | 正文未使用 |\n| 模型/结构 | bert-base-chinese | - | model | configs/train.yaml:3 (F30) | 正文已引用 |\n| 检查点/权重 | epoch 4 | - | val | logs/train_bert_seed42.log:11 (F77) | 正文已引用 |\n| 代码版本 | 9f3c2ab | - | - | logs/train_bert_seed42.log:4 (F66) | 正文已引用 |\n| 随机种子 | 42 | - | - | logs/train_bert_seed42.log:5 (F70) | 正文已引用 |\n| 随机种子 | 42 | - | baseline | configs/baseline_tfidf.yaml:7 (F29) | 正文未使用 |\n| 重复次数/平行样数及结果汇总方式 | 材料未记录 | - | - | 材料中未给出 | not_reported |\n\n\n\n## 3.5 对照实验与评价\n\n主要评价指标为测试集 macro-F1，同时报告准确率。BERT 与 TF-IDF 基线使用同一划分的训练集与测试集；基线未做超参数搜索，因此两者的调参预算不同。每个模型只运行了一次（BERT 种子 42） 【待确认：是否补充多种子重复实验并报告均值±标准差？】；未进行统计检验 【待确认：是否需要对 BERT 与基线的差异做显著性检验（如配对 bootstrap）？】。\n\n## 3.6 可复现性\n\n代码版本为提交 9f3c2ab。依次运行以下命令可复现数据划分、BERT 微调和基线：\n\n```\npython src/preprocess.py --raw data/raw/thucnews_2016.zip --out data/\npython src/train.py --config configs/train.yaml --lr 2e-5 --epochs 5 --seed 42\npython src/baseline.py --config configs/baseline_tfidf.yaml\n```\n\n训练随机种子为 42，数据划分种子为 2023。\n\n## 3.7 限制条件\n\n- 所有结果来自单一种子（42）的单次运行，未估计随机初始化带来的方差。\n- 基线未调参而 BERT 使用了经调整的学习率，比较不在相同调参预算下进行。\n- 仅在 THUCNews 10 类子集、长度 20–2000 字符的文档上评测，更长文档会被 256 的最大序列长度截断，其效果未测试。\n- 仅在单块 A100 上训练，未验证其他硬件与 fp16 关闭时的结果。\n",
+ "summary": "已生成可编辑的方法与实验章节：六类要素中 13/13 项必需要素由材料支撑或显式标注缺口；参数表 45 行（0 项材料未记录，标为 not_reported）；1 处跨源取值冲突、11 条待作者确认；运行状态 success。",
+ "methods_section": "# 3 方法与实验\n\n## 3.1 方法步骤\n\n1. 数据清洗：输入为原始数据包 thucnews_2016.zip（共 74000 篇文档）；运行 `src/preprocess.py`，剔除长度不在 [20, 2000] 字符范围内的文档 1210 篇，再按全文精确去重剔除 790 篇；输出为保留的 72000 篇文档。\n2. 数据划分：先以 test_size=0.2 分层抽取，再将剩余部分按 test_size=0.5 等分为验证集与测试集，两次划分的随机种子均为 2023；输出训练集 57600 条、验证集 7200 条、测试集 7200 条，与数据说明中的 8:1:1 划分一致。\n3. 模型微调：以 `src/train.py` 加载预训练模型 bert-base-chinese，在训练集上微调 5 个 epoch，每个 epoch 结束后在验证集上计算 macro-F1。\n4. 检查点选择与测试：按验证集 macro-F1 选择第 4 个 epoch 的检查点，测试集只评测一次。\n5. 基线：以 `src/baseline.py` 训练 TF-IDF + 逻辑回归基线，在同一测试集上评测。\n\n## 3.2 实验设置\n\n微调在 1 块 NVIDIA A100-SXM4-80GB 上完成，软件环境为 PyTorch 2.1.2+cu121、CUDA 12.1 、transformers 4.36.2 与 scikit-learn 1.3.2，训练启用 fp16 混合精度。numpy 仅给出版本下限 >=1.24 【待确认：请提供实际安装的 numpy 版本（pip freeze）】。\n\n## 3.3 数据集与划分\n\n实验使用 THUCNews 的 10 类子集，数据来源为 http://thuctc.thunlp.org/，许可为仅限研究使用。原始数据包下载于 2024-02-28；THUCNews 本身未给出版本号 【待确认：请确认所用 THUCNews 发布版本或在论文中以下载日期作为版本标识】。划分方式见 3.1 第 2 步。\n\n## 3.4 参数设置\n\nBERT 微调使用 AdamW 优化器，学习率 2e-5 【待作者确认：C1 配置文件 train.yaml 中为 3.0e-5，训练命令与日志为 2e-5，作者笔记称最终采用 2e-5；正文按日志写 2e-5】，权重衰减 0.01，批大小 32，最大序列长度 256，dropout 0.1，线性学习率调度并以 0.1 的比例预热，梯度裁剪阈值 1.0。基线的 TF-IDF 取 1–2 元语法 、最多 50000 个特征，逻辑回归 C=1.0、求解器 liblinear，未调参。\n\n\n\n| 参数 | 取值 | 单位 | 作用对象 | 来源 | 状态 |\n|---|---|---|---|---|---|\n| 批大小 | 32 | - | - | logs/train_bert_seed42.log:5 (F68) | 正文已引用 |\n| dropout | 0.1 | - | model | configs/train.yaml:5 (F32) | 正文已引用 |\n| 训练轮数 | 5 | - | - | logs/train_bert_seed42.log:5 (F69) | 正文已引用; 其他取值：src/train.py:10=3 |\n| 评测批大小 | 64 | - | test/eval | configs/train.yaml:25 (F49) | 正文未使用 |\n| 梯度裁剪阈值 | 1.0 | - | train | configs/train.yaml:20 (F45) | 正文已引用 |\n| 学习率 | 2e-05 | - | - | logs/train_bert_seed42.log:5 (F67) | 冲突 C1，待作者确认 |\n| 最大序列长度 | 256 | - | - | logs/train_bert_seed42.log:5 (F71) | 正文已引用 |\n| 训练步数/迭代次数 | 1000 | - | baseline | src/baseline.py:6 (F103) | 正文未使用 |\n| 优化器 | liblinear | - | baseline | configs/baseline_tfidf.yaml:6 (F28) | 正文已引用 |\n| 优化器 | AdamW | - | train | configs/train.yaml:13 (F38) | 正文已引用 |\n| 学习率调度 | linear | - | train | configs/train.yaml:19 (F44) | 正文已引用; 其他取值：src/train.py:4=get_linear_schedule_with_warmu |\n| 预热 | 0.1 | - | - | logs/train_bert_seed42.log:5 (F72) | 正文已引用 |\n| 权重衰减 | 0.01 | - | train | configs/train.yaml:15 (F40) | 正文已引用 |\n| 数据集 | THUCNews (subset of 10 categories) | - | - | data_card.md:2 (F1) | 正文已引用; 其他取值：configs/train.yaml:7=THUCNews-subset |\n| 数据集版本 | downloaded 2024-02-28 | - | - | data_card.md:5 (F11) | 正文已引用 |\n| 许可 | research use only | - | - | data_card.md:4 (F4) | 正文已引用 |\n| 样本数 | 74000 | - | - | logs/preprocess.log:2 (F55) | 正文出现（未标注） |\n| 测试集样本数 | 7200 | - | - | logs/preprocess.log:5 (F65) | 正文已引用 |\n| 训练集样本数 | 57600 | - | - | logs/preprocess.log:5 (F63) | 正文已引用 |\n| 验证集样本数 | 7200 | - | - | logs/preprocess.log:5 (F64) | 正文已引用 |\n| 类别数 | 10 | - | data | configs/train.yaml:11 (F37) | 正文已引用 |\n| 数据来源 | http://thuctc.thunlp.org/ | - | - | data_card.md:3 (F3) | 正文已引用 |\n| 划分比例 | 8:1:1, stratified by label for the train/rest split | - | - | data_card.md:7 (F9) | 正文已引用; 其他取值：data_card.md:7=8:1:1 |\n| 数据划分种子 | 2023 | - | - | src/preprocess.py:10 (F107) | 正文已引用 |\n| 测试集文件 | data/test.jsonl | - | test/data | configs/train.yaml:10 (F36) | 正文未使用 |\n| 测试集比例 | 0.2 | - | test | src/preprocess.py:10 (F106) | 正文已引用; 其他取值：src/preprocess.py:11=0.5 |\n| 验证集文件 | data/val.jsonl | - | val/data | configs/train.yaml:9 (F35) | 正文未使用 |\n| CUDA 版本 | 12.1 | - | - | logs/train_bert_seed42.log:2 (F96) | 正文已引用 |\n| cuDNN 版本 | 8902 | - | - | logs/train_bert_seed42.log:2 (F97) | 正文未使用 |\n| 硬件 | NVIDIA A100-SXM4-80GB | - | - | logs/train_bert_seed42.log:3 (F98) | 正文已引用 |\n| GPU/设备数 | 1 | - | - | logs/train_bert_seed42.log:3 (F99) | 正文已引用 |\n| 数值精度 | true | - | train | configs/train.yaml:21 (F46) | 正文已引用 |\n| 软件 (transformers) | 4.36.2 | - | - | requirements.txt:2 (F20) | 正文已引用 |\n| 软件 (scikit-learn) | 1.3.2 | - | - | requirements.txt:3 (F21) | 正文已引用 |\n| 软件 (numpy) | >=1.24 | - | - | requirements.txt:4 (F22) | 正文已引用 |\n| 软件 (jieba) | 0.42.1 | - | - | requirements.txt:5 (F23) | 正文未使用 |\n| PyTorch 版本 | 2.1.2+cu121 | - | - | logs/train_bert_seed42.log:2 (F95) | 正文已引用; 其他取值：requirements.txt:1=2.1.2 |\n| 评价指标 | macro_f1 | - | test/eval | configs/train.yaml:24 (F48) | 正文已引用; 其他取值：logs/train_bert_seed42.log:12=0.936 |\n| 评价指标 | 0.874 | - | baseline/test | logs/baseline.log:2 (F50) | 正文未使用 |\n| 评价指标 | f1_score | - | baseline | src/baseline.py:3 (F101) | 正文未使用 |\n| 模型/结构 | bert-base-chinese | - | model | configs/train.yaml:3 (F30) | 正文已引用 |\n| 检查点/权重 | epoch 4 | - | val | logs/train_bert_seed42.log:11 (F77) | 正文已引用 |\n| 代码版本 | 9f3c2ab | - | - | logs/train_bert_seed42.log:4 (F66) | 正文已引用 |\n| 随机种子 | 42 | - | - | logs/train_bert_seed42.log:5 (F70) | 正文已引用 |\n| 随机种子 | 42 | - | baseline | configs/baseline_tfidf.yaml:7 (F29) | 正文未使用 |\n\n\n\n## 3.5 对照实验与评价\n\n主要评价指标为测试集 macro-F1，同时报告准确率。BERT 与 TF-IDF 基线使用同一划分的训练集与测试集；基线未做超参数搜索，因此两者的调参预算不同。每个模型只运行了一次（BERT 种子 42） 【待确认：是否补充多种子重复实验并报告均值±标准差？】；未进行统计检验 【待确认：是否需要对 BERT 与基线的差异做显著性检验（如配对 bootstrap）？】。\n\n## 3.6 可复现性\n\n代码版本为提交 9f3c2ab。依次运行以下命令可复现数据划分、BERT 微调和基线：\n\n```\npython src/preprocess.py --raw data/raw/thucnews_2016.zip --out data/\npython src/train.py --config configs/train.yaml --lr 2e-5 --epochs 5 --seed 42\npython src/baseline.py --config configs/baseline_tfidf.yaml\n```\n\n训练随机种子为 42，数据划分种子为 2023。\n\n## 3.7 限制条件\n\n- 所有结果来自单一种子（42）的单次运行，未估计随机初始化带来的方差。\n- 基线未调参而 BERT 使用了经调整的学习率，比较不在相同调参预算下进行。\n- 仅在 THUCNews 10 类子集、长度 20–2000 字符的文档上评测，更长文档会被 256 的最大序列长度截断，其效果未测试。\n- 仅在单块 A100 上训练，未验证其他硬件与 fp16 关闭时的结果。\n",
  "parameter_table": [
   {
    "name": "批大小",
@@ -237,15 +237,18 @@
    "name": "数据集",
    "canonical": "dataset",
    "category": "data",
-   "value": "THUCNews-subset",
+   "value": "THUCNews (subset of 10 categories)",
    "unit": "",
-   "applies_to": "data",
-   "source": "configs/train.yaml:7",
-   "fact": "F33",
-   "source_kind": "config",
-   "status": "正文未使用",
-   "other_values": [],
+   "applies_to": "-",
+   "source": "data_card.md:2",
+   "fact": "F1",
+   "source_kind": "doc_kv",
+   "status": "正文已引用; 其他取值：configs/train.yaml:7=THUCNews-subset",
+   "other_values": [
+    "configs/train.yaml:7=THUCNews-subset"
+   ],
    "all_sources": [
+    "data_card.md:2",
     "configs/train.yaml:7"
    ]
   },
@@ -638,10 +641,29 @@
    "source": "configs/train.yaml:24",
    "fact": "F48",
    "source_kind": "config",
-   "status": "正文已引用",
+   "status": "正文已引用; 其他取值：logs/train_bert_seed42.log:12=0.936",
+   "other_values": [
+    "logs/train_bert_seed42.log:12=0.936"
+   ],
+   "all_sources": [
+    "configs/train.yaml:24",
+    "logs/train_bert_seed42.log:12"
+   ]
+  },
+  {
+   "name": "评价指标",
+   "canonical": "metric",
+   "category": "control",
+   "value": "0.874",
+   "unit": "",
+   "applies_to": "baseline/test",
+   "source": "logs/baseline.log:2",
+   "fact": "F50",
+   "source_kind": "log",
+   "status": "正文未使用",
    "other_values": [],
    "all_sources": [
-    "configs/train.yaml:24"
+    "logs/baseline.log:2"
    ]
   },
   {
@@ -744,22 +766,6 @@
    "all_sources": [
     "configs/baseline_tfidf.yaml:7"
    ]
-  },
-  {
-   "name": "重复次数/平行样数及结果汇总方式",
-   "canonical": "E_repeats",
-   "category": "control",
-   "value": "材料未记录",
-   "unit": "-",
-   "applies_to": "-",
-   "source": "-",
-   "fact": "",
-   "source_kind": "none",
-   "status": "not_reported",
-   "other_values": [],
-   "all_sources": [],
-   "gap": "G1",
-   "question": "每个条件独立运行/平行样多少次？报告的是均值±标准差/标准误还是单次结果？"
   }
  ],
  "source_map": [
@@ -2128,16 +2134,7 @@
  ],
  "status": "success",
  "status_reason": "all checks pass; 11 items await author confirmation",
- "not_reported": [
-  {
-   "element": "E_repeats",
-   "label": "重复次数/平行样数及结果汇总方式",
-   "category": "control",
-   "status": "not_reported",
-   "question": "每个条件独立运行/平行样多少次？报告的是均值±标准差/标准误还是单次结果？",
-   "gap": "G1"
-  }
- ],
+ "not_reported": [],
  "skill": {
   "name": "methods-ledger",
   "version": "0.1.1"
@@ -2296,6 +2293,7 @@
     ],
     "facts_cited": [
      "F63",
+     "F1",
      "F3"
     ]
    },
@@ -2334,13 +2332,13 @@
      "u38"
     ],
     "facts_cited": [
-     "F9",
      "F65",
      "F63",
+     "F108",
      "F64",
      "F106",
-     "F12",
-     "F108"
+     "F9",
+     "F12"
     ]
    },
    {
@@ -2367,12 +2365,18 @@
     "units": [
      "u11",
      "u13",
+     "u15",
+     "u17",
+     "u25",
+     "u26",
+     "u30",
      "u32",
-     "u40"
+     "u33",
+     "u36"
     ],
     "facts_cited": [
-     "F77",
-     "F30"
+     "F30",
+     "F77"
     ]
    },
    {
@@ -2390,12 +2394,12 @@
      "u41"
     ],
     "facts_cited": [
-     "F68",
-     "F28",
-     "F67",
      "F92",
      "F38",
-     "F69"
+     "F69",
+     "F68",
+     "F67",
+     "F28"
     ]
    },
    {
@@ -2409,8 +2413,8 @@
      "u43"
     ],
     "facts_cited": [
-     "F98",
-     "F99"
+     "F99",
+     "F98"
     ]
    },
    {
@@ -2427,11 +2431,11 @@
      "u37"
     ],
     "facts_cited": [
+     "F95",
+     "F96",
      "F21",
      "F22",
-     "F96",
-     "F20",
-     "F95"
+     "F20"
     ]
    },
    {
@@ -2501,7 +2505,8 @@
      "u29"
     ],
     "facts_cited": [
-     "F48"
+     "F48",
+     "F79"
     ]
    },
    {
@@ -2762,13 +2767,13 @@
   "T05 cited F44 (train.scheduler = linear) but its value is not in the sentence",
   "T05 cited F98 (gpu = NVIDIA A100-SXM4-80GB) but its value is not in the sentence",
   "K02 element not covered and not marked as a gap: 预处理/筛选 -> write it with sources or add [[GAP: 请说明预处理与筛选（剔除了什么、剔除多少条）。...]]",
-  "K03 facts in the materials never used in the chapter: dataset (F33); validation file (F35); test file (F36); cuDNN version (F97); training steps / iterations (F103)"
+  "K03 facts in the materials never used in the chapter: validation file (F35); test file (F36); cuDNN version (F97); training steps / iterations (F103)"
  ],
  "change_records": {
   "against_input_draft": [],
   "build_history": [
    {
-    "at": "2026-11-30T12:05:05Z",
+    "at": "2026-11-30T12:07:08Z",
     "draft_sha256": "4230188a1b74112ad5a8948a3a14b5e35d20ea1f90ab87dcd98120f8b3e1cd49",
     "fails": 0,
     "warns": 5,
@@ -3012,15 +3017,18 @@
    "name": "数据集",
    "canonical": "dataset",
    "category": "data",
-   "value": "THUCNews-subset",
+   "value": "THUCNews (subset of 10 categories)",
    "unit": "",
-   "applies_to": "data",
-   "source": "configs/train.yaml:7",
-   "fact": "F33",
-   "source_kind": "config",
-   "status": "正文未使用",
-   "other_values": [],
+   "applies_to": "-",
+   "source": "data_card.md:2",
+   "fact": "F1",
+   "source_kind": "doc_kv",
+   "status": "正文已引用; 其他取值：configs/train.yaml:7=THUCNews-subset",
+   "other_values": [
+    "configs/train.yaml:7=THUCNews-subset"
+   ],
    "all_sources": [
+    "data_card.md:2",
     "configs/train.yaml:7"
    ]
   },
@@ -3413,10 +3421,29 @@
    "source": "configs/train.yaml:24",
    "fact": "F48",
    "source_kind": "config",
-   "status": "正文已引用",
+   "status": "正文已引用; 其他取值：logs/train_bert_seed42.log:12=0.936",
+   "other_values": [
+    "logs/train_bert_seed42.log:12=0.936"
+   ],
+   "all_sources": [
+    "configs/train.yaml:24",
+    "logs/train_bert_seed42.log:12"
+   ]
+  },
+  {
+   "name": "评价指标",
+   "canonical": "metric",
+   "category": "control",
+   "value": "0.874",
+   "unit": "",
+   "applies_to": "baseline/test",
+   "source": "logs/baseline.log:2",
+   "fact": "F50",
+   "source_kind": "log",
+   "status": "正文未使用",
    "other_values": [],
    "all_sources": [
-    "configs/train.yaml:24"
+    "logs/baseline.log:2"
    ]
   },
   {
@@ -3519,22 +3546,6 @@
    "all_sources": [
     "configs/baseline_tfidf.yaml:7"
    ]
-  },
-  {
-   "name": "重复次数/平行样数及结果汇总方式",
-   "canonical": "E_repeats",
-   "category": "control",
-   "value": "材料未记录",
-   "unit": "-",
-   "applies_to": "-",
-   "source": "-",
-   "fact": "",
-   "source_kind": "none",
-   "status": "not_reported",
-   "other_values": [],
-   "all_sources": [],
-   "gap": "G1",
-   "question": "每个条件独立运行/平行样多少次？报告的是均值±标准差/标准误还是单次结果？"
   }
  ],
  "repro_checklist": [
@@ -3652,12 +3663,14 @@
    "canonical": "dataset",
    "found": true,
    "values": [
+    "THUCNews (subset of 10 categories)",
     "THUCNews-subset"
    ],
    "sources": [
+    "data_card.md:2",
     "configs/train.yaml:7"
    ],
-   "cited_in_text": false
+   "cited_in_text": true
   },
   {
    "item": "dataset version",
@@ -3751,5 +3764,5 @@
   "F109"
  ],
  "n_facts_extracted": 119,
- "built_at": "2026-11-30T12:05:05Z"
+ "built_at": "2026-11-30T12:07:08Z"
 }

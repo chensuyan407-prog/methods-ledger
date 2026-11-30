@@ -1,4 +1,4 @@
-# methods-ledger 0.1.1 self-evaluation, started 2026-11-30T12:05:04.542211Z
+# methods-ledger 0.1.1 self-evaluation, started 2026-11-30T12:07:07.604375Z
 $ python tests/run_eval.py --cases all --out execution/results
 {
  "tag": "",
@@ -9,7 +9,7 @@ $ python tests/run_eval.py --cases all --out execution/results
   "ho_nlp_en",
   "ho_stats"
  ],
- "seconds": 29.2,
+ "seconds": 27.6,
  "extraction": {
   "fact_recall": 0.9291,
   "facts_expected": 127,
@@ -114,7 +114,7 @@ $ python tests/run_eval.py --cases all --out execution/results
   "failed": []
  }
 }
-[exit 0, 29.5 s]
+[exit 0, 27.8 s]
 
 $ python tests/fresh_run.py
 $ python.exe ml_extract.py --case case.json --out output --work work
@@ -140,6 +140,6 @@ warn T05 l.21: cited F14 (stratify = y) but its value is not in the sentence
 outputs in <tmp>\output
 
 [exit 0]
-total 0.6 s
-[exit 0, 0.7 s]
-wall 30.11 s
+total 0.5 s
+[exit 0, 0.6 s]
+wall 28.41 s

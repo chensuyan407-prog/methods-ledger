@@ -6,7 +6,7 @@ Cite a fact in the draft as `[[F12]]` right after the sentence part it supports 
 | element | category | level | citable facts | material status |
 |---|---|---|---|---|
 | ordered procedure (input -> operation -> output per step) (E_steps) | steps | required | - | materials silent (missing) - write [[GAP: Confirm the order of the processing stages and the...]] |
-| dataset name and source (E_dataset) | data | required | - | materials silent (missing) - write [[GAP: Name the dataset and where it was obtained (URL/DO...]] |
+| dataset name and source (E_dataset) | data | required | - | materials silent (only_mentioned_in_text) - write [[GAP: Name the dataset and where it was obtained (URL/DO...]] |
 | dataset version / release / snapshot date (E_dataset_version) | data | required | - | materials silent (missing) - write [[GAP: Which dataset version/release (or download date) w...]] |
 | split sizes/ratios and how they were drawn (E_split) | data | required | F12, F15 | facts available |
 | preprocessing / filtering (E_preproc) | data | recommended | - | materials silent (missing) - write [[GAP: Describe preprocessing and filtering (what was rem...]] |
@@ -84,7 +84,7 @@ none found
 
 ## Gaps / author questions (write [[GAP: ...]] in the draft where the information belongs)
 - **G1** [steps, required, missing] ordered procedure (input -> operation -> output per step): Confirm the order of the processing stages and the output of each stage.
-- **G2** [data, required, missing] dataset name and source: Name the dataset and where it was obtained (URL/DOI/accession).
+- **G2** [data, required, only_mentioned_in_text] dataset name and source: Name the dataset and where it was obtained (URL/DOI/accession).
 - **G3** [data, required, missing] dataset version / release / snapshot date: Which dataset version/release (or download date) was used? Different versions change sample counts and splits.
 - **G4** [data, recommended, missing] preprocessing / filtering: Describe preprocessing and filtering (what was removed and how many items).
 - **G5** [control, required, missing] number of repetitions / replicates and how results are aggregated: How many independent runs/replicates per condition, and is mean ± SD/SE or a single run reported?

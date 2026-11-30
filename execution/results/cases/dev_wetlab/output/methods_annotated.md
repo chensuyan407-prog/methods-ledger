@@ -47,4 +47,3 @@ The plate-reader export and analysis script are part of the study materials [TO 
 | repetitions / replicates | 3 | - | - | notebook_2024-05.txt:4 (F16) | cited in text |
 | statistical test | one-way ANOVA | - | - | analysis.R:7 (F6) | cited in text; other values: analysis.R:7=Dunnett; analysis.R:8=aov |
 | random seed | 7 | - | set | analysis.R:3 (F5) | cited in text |
-| evaluation metrics / measured outcomes | not reported | - | - | not in materials | not_reported |

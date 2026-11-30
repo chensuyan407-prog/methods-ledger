@@ -7,8 +7,8 @@
    "kind": "doc_kv",
    "key": "Name",
    "path": "Name",
-   "canon": null,
-   "category": null,
+   "canon": "dataset",
+   "category": "data",
    "value": "THUCNews (subset of 10 categories)",
    "nums": [
     10.0
@@ -784,8 +784,8 @@
    "kind": "log",
    "key": "macro_f1",
    "path": "macro_f1",
-   "canon": null,
-   "category": null,
+   "canon": "metric",
+   "category": "control",
    "value": "0.874",
    "nums": [
     0.874
@@ -800,8 +800,8 @@
    "kind": "log",
    "key": "accuracy",
    "path": "accuracy",
-   "canon": null,
-   "category": null,
+   "canon": "metric",
+   "category": "control",
    "value": "0.882",
    "nums": [
     0.882
@@ -1235,8 +1235,8 @@
    "kind": "log",
    "key": "macro_f1",
    "path": "macro_f1",
-   "canon": null,
-   "category": null,
+   "canon": "metric",
+   "category": "control",
    "value": "0.936",
    "nums": [
     0.936
@@ -1251,8 +1251,8 @@
    "kind": "log",
    "key": "accuracy",
    "path": "accuracy",
-   "canon": null,
-   "category": null,
+   "canon": "metric",
+   "category": "control",
    "value": "0.941",
    "nums": [
     0.941

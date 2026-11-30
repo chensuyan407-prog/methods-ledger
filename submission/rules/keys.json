@@ -39,7 +39,7 @@
   "model": {"category": "control", "aliases": ["model", "model_name", "model_name_or_path", "arch", "architecture", "backbone", "network", "net", "encoder", "base_model", "pretrained", "pretrained_model", "模型", "骨干网络"], "label": "model / architecture", "label_zh": "模型/结构"},
   "checkpoint": {"category": "repro", "aliases": ["checkpoint", "ckpt", "init_checkpoint", "resume", "resume_from_checkpoint", "weights", "pretrained_weights", "检查点"], "label": "checkpoint / weights", "label_zh": "检查点/权重"},
   "baseline": {"category": "control", "aliases": ["baseline", "baselines", "compare_with", "comparison", "control_group", "control", "对照", "对照组", "基线"], "label": "baseline / control", "label_zh": "基线/对照"},
-  "metric": {"category": "control", "aliases": ["metric", "metrics", "eval_metric", "evaluation_metric", "metric_for_best_model", "scoring", "评价指标", "指标"], "label": "evaluation metric", "label_zh": "评价指标"},
+  "metric": {"category": "control", "aliases": ["metric", "metrics", "eval_metric", "evaluation_metric", "metric_for_best_model", "scoring", "acc", "accuracy", "eval_acc", "f1", "f1_score", "macro_f1", "micro_f1", "auc", "roc_auc", "auroc", "test_accuracy", "val_accuracy", "train_accuracy", "eval_f1", "bleu", "rouge", "exact_match", "top1", "top5", "mae", "rmse", "r2", "kappa", "评价指标", "指标"], "label": "evaluation metric", "label_zh": "评价指标"},
   "statistical_test": {"category": "control", "aliases": ["statistical_test", "stat_test", "test_method", "significance_test", "hypothesis_test", "统计检验", "检验方法"], "label": "statistical test", "label_zh": "统计检验"},
   "alpha_level": {"category": "control", "aliases": ["alpha_level", "alpha", "significance_level", "sig_level", "p_threshold", "显著性水平"], "label": "significance level", "label_zh": "显著性水平"},
   "n_runs": {"category": "control", "aliases": ["n_runs", "num_runs", "runs", "repeats", "n_repeats", "num_repeats", "repetitions", "replicates", "n_replicates", "num_seeds", "n_seeds", "trials", "n_trials", "重复次数", "重复", "平行样"], "label": "repetitions / replicates", "label_zh": "重复次数"},
@@ -50,7 +50,7 @@
   "command": {"category": "repro", "aliases": ["command", "cmd", "cmdline", "command_line", "运行命令"], "label": "run command", "label_zh": "运行命令"},
   "container": {"category": "repro", "aliases": ["docker", "docker_image", "image", "container", "singularity", "conda_env", "env_name", "environment"], "label": "container / environment", "label_zh": "容器/环境"},
   "output_dir": {"category": "repro", "aliases": ["output_dir", "save_dir", "log_dir", "out_dir", "results_dir"], "label": "output directory", "label_zh": "输出目录"},
-  "dataset": {"category": "data", "aliases": ["dataset", "dataset_name", "data", "data_name", "corpus", "benchmark_name", "task_name", "数据集", "数据集名称"], "label": "dataset", "label_zh": "数据集"},
+  "dataset": {"category": "data", "aliases": ["dataset", "dataset_name", "name", "data", "data_name", "corpus", "benchmark_name", "task_name", "数据集", "数据集名称"], "label": "dataset", "label_zh": "数据集"},
   "dataset_version": {"category": "data", "aliases": ["dataset_version", "data_version", "version", "release", "snapshot", "数据集版本", "版本", "调查时间", "survey_period", "data_collection", "collection_period", "数据采集时间"], "label": "dataset version", "label_zh": "数据集版本"},
   "data_path": {"category": "data", "aliases": ["data_path", "data_dir", "data_root", "root", "train_file", "train_path", "dataset_path", "数据路径"], "label": "data path", "label_zh": "数据路径"},
   "val_file": {"category": "data", "aliases": ["val_file", "validation_file", "dev_file", "val_path", "valid_file"], "label": "validation file", "label_zh": "验证集文件"},
@@ -68,7 +68,7 @@
   "stratify": {"category": "data", "aliases": ["stratify", "stratified", "分层"], "label": "stratification", "label_zh": "分层"},
   "preprocessing": {"category": "data", "aliases": ["preprocessing", "preprocess", "transform", "transforms", "augmentation", "augment", "normalize", "normalization", "tokenizer", "filter", "dedup", "预处理", "数据增强", "归一化"], "label": "preprocessing", "label_zh": "预处理"},
   "license": {"category": "data", "aliases": ["license", "licence", "许可"], "label": "license", "label_zh": "许可"},
-  "source_url": {"category": "data", "aliases": ["url", "source", "homepage", "download", "doi", "来源"], "label": "data source / URL", "label_zh": "数据来源"},
+  "source_url": {"category": "data", "aliases": ["url", "source", "homepage", "download", "doi", "arxiv", "arxiv_id", "accession", "paper", "来源"], "label": "data source / URL", "label_zh": "数据来源"},
   "hardware": {"category": "setup", "aliases": ["gpu", "gpus", "device", "hardware", "accelerator", "gpu_type", "gpu_model", "cpu", "machine", "node", "硬件", "显卡", "设备"], "label": "hardware", "label_zh": "硬件"},
   "num_gpus": {"category": "setup", "aliases": ["num_gpus", "n_gpus", "ngpu", "gpus_per_node", "world_size", "nproc_per_node", "devices", "gres", "显卡数"], "label": "number of GPUs / devices", "label_zh": "GPU/设备数"},
   "num_nodes": {"category": "setup", "aliases": ["num_nodes", "nodes", "nnodes", "节点数"], "label": "number of nodes", "label_zh": "节点数"},
@@ -111,6 +111,6 @@
   "software_stats": {"category": "setup", "aliases": ["r_version", "spss", "stata", "sas", "graphpad", "prism", "statsmodels", "scipy"], "label": "statistics software", "software": true, "label_zh": "统计软件"},
   "n_imputations": {"category": "data", "aliases": ["n_imputations", "imputations", "num_imputations", "插补次数"], "label": "number of imputations", "label_zh": "插补次数"}
  },
- "series_keys": ["loss", "train_loss", "val_loss", "eval_loss", "acc", "accuracy", "train_acc", "val_acc", "eval_accuracy", "step", "global_step", "iter", "epoch", "lr_current", "grad_norm", "time", "eta", "it/s", "samples_per_second", "throughput"],
+ "series_keys": ["loss", "train_loss", "val_loss", "eval_loss", "acc", "accuracy", "f1", "auc", "bleu", "rouge", "train_acc", "val_acc", "eval_accuracy", "step", "global_step", "iter", "epoch", "lr_current", "grad_norm", "time", "eta", "it/s", "samples_per_second", "throughput"],
  "software_names": ["python", "torch", "pytorch", "torchvision", "torchaudio", "cuda", "cudnn", "nccl", "numpy", "scipy", "pandas", "scikit-learn", "sklearn", "transformers", "datasets", "accelerate", "deepspeed", "peft", "tensorflow", "keras", "jax", "flax", "lightning", "pytorch-lightning", "timm", "xgboost", "lightgbm", "catboost", "opencv-python", "pillow", "matplotlib", "seaborn", "statsmodels", "r", "lme4", "spss", "stata", "graphpad", "prism", "gromacs", "lammps", "vasp", "quantum-espresso", "gaussian", "orca", "cp2k", "openmm", "amber", "namd", "rdkit", "biopython", "samtools", "bwa", "gatk", "star", "deseq2", "edger", "seurat", "scanpy", "fiji", "imagej", "cellpose", "matlab", "julia", "gcc", "openmpi", "mpich", "slurm", "docker", "conda", "vllm", "sentencepiece", "tokenizers", "wandb", "hydra-core", "omegaconf"]
 }

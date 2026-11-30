@@ -254,7 +254,7 @@
    "case": "ho_nlp_en",
    "status": "success",
    "fails": [],
-   "warns": 15,
+   "warns": 14,
    "warn_codes": [
     "K02",
     "T05",
@@ -278,7 +278,7 @@
     "E_metric": "covered",
     "E_stats": "marked_gap",
     "E_code": "covered",
-    "E_data_access": "missing",
+    "E_data_access": "marked_gap",
     "E_limits": "covered"
    }
   },
@@ -304,7 +304,7 @@
     "E_metric": "covered",
     "E_stats": "covered",
     "E_code": "covered",
-    "E_data_access": "marked_gap",
+    "E_data_access": "covered",
     "E_limits": "covered"
    }
   }
@@ -698,7 +698,7 @@
    "case": "dev_ml",
    "id": "drop_E_hardware",
    "type": "missing_element",
-   "note": "2 sentences on E_hardware removed",
+   "note": "5 sentences on E_hardware removed",
    "expected": [
     "K01"
    ],
@@ -2469,7 +2469,7 @@
   {
    "check": "huge_log_200k_lines",
    "pass": true,
-   "detail": "23.2 s, 527 facts"
+   "detail": "21.8 s, 527 facts"
   },
   {
    "check": "no_draft_partial",
@@ -2494,7 +2494,7 @@
   {
    "check": "not_reported_explicit",
    "pass": true,
-   "detail": "1 not_reported table rows, 1 listed under result.json not_reported"
+   "detail": "1 rows on a sparse draft, contradiction with coverage: []"
   },
   {
    "check": "json_schema_contract_mapped",

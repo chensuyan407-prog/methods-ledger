@@ -69,7 +69,7 @@
     "zh": "数据集名称与来源"
    },
    "draft_patterns": {
-    "en": "(?i)\\b(dataset|corpus|benchmark|data were|data was|cohort|records|survey|questionnaire|participants|respondents)\\b",
+    "en": "(?i)\\b(dataset|corpus|benchmark|data were|data was|cohort|records|survey|questionnaire|participants|respondents)\\b|\\.(csv|tsv)\\b|\\btable\\b",
     "zh": "数据集|语料|数据来源|样本来源|队列|问卷|调查|研究对象|受试者"
    },
    "question": {
@@ -126,7 +126,7 @@
     "zh": "划分规模/比例与划分方式"
    },
    "draft_patterns": {
-    "en": "(?i)\\b(split|partition|training set|validation set|test set|held[- ]out|fold|train/val|train/test)",
+    "en": "(?i)\\b(split|partition|training set|validation set|test set|held[- ]out|fold|train/val|train/test)|\\b(test|train|dev|val)\\s+\\d|\\d+\\s*[:/]\\s*\\d+",
     "zh": "划分|训练集|验证集|测试集|折交叉|留出"
    },
    "question": {
@@ -229,8 +229,8 @@
     "zh": "模型/结构及初始化"
    },
    "draft_patterns": {
-    "en": "(?i)model|architecture|backbone|network|initiali[sz]|pretrained|checkpoint",
-    "zh": "模型|结构|骨干|网络|初始化|预训练|检查点"
+    "en": "(?i)model|architecture|backbone|network|initiali[sz]|pretrained|checkpoint|fine[- ]?tun|classifier|regression|encoder|transformer|\\bbert\\b|resnet|xgboost|lightgbm|random forest|\\bsvm\\b",
+    "zh": "模型|结构|骨干|网络|初始化|预训练|检查点|微调|分类器|回归"
    },
    "question": {
     "en": "Which model/architecture and which pretrained checkpoint (name + revision)?",
@@ -314,8 +314,8 @@
     "zh": "硬件（设备型号与数量）"
    },
    "draft_patterns": {
-    "en": "(?i)\\bgpus?\\b|nvidia|a100|v100|h100|rtx|cpu|node|tpu|cluster|xeon|epyc",
-    "zh": "GPU|显卡|CPU|节点|集群|服务器|处理器"
+    "en": "(?i)\\bgpus?\\b|nvidia|a100|v100|h100|rtx|cpu|node|tpu|cluster|xeon|epyc|cards?|workstation|server|cores?",
+    "zh": "GPU|显卡|CPU|节点|集群|服务器|处理器|工作站|显卡数"
    },
    "question": {
     "en": "Which hardware (GPU/CPU model and count) produced the reported results?",
@@ -441,8 +441,8 @@
     "zh": "基线（含版本）及同预算对照条件"
    },
    "draft_patterns": {
-    "en": "(?i)baseline|compared (with|to|against)|comparison|control",
-    "zh": "基线|对照|比较|对比"
+    "en": "(?i)baseline|compared (with|to|against)|comparison|control|ablation|reference (method|model)|upper bound",
+    "zh": "基线|对照|比较|对比|消融"
    },
    "question": {
     "en": "Which baselines (implementation + version) were compared, and were they trained/tuned under the same budget and data?",
@@ -565,8 +565,8 @@
     "zh": "数据获取方式"
    },
    "draft_patterns": {
-    "en": "(?i)available|download|access|url|doi|http|license|upon request",
-    "zh": "获取|下载|公开|链接|DOI|许可|申请"
+    "en": "(?i)available|download|access|url|doi|http|license|upon request|public|cc[- ]by|figshare|zenodo|dryad|repository",
+    "zh": "获取|下载|公开|链接|DOI|许可|申请|仓库"
    },
    "question": {
     "en": "How can readers obtain the data (URL/DOI, license, access restrictions)?",

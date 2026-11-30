@@ -100,14 +100,6 @@
    "unit": null,
    "line": null,
    "element": "E_preproc"
-  },
-  {
-   "level": "warn",
-   "code": "K02",
-   "msg": "element not covered and not marked as a gap: data availability / access -> write it with sources or add [[GAP: How can readers obtain the data (URL/DOI, license, access re...]]",
-   "unit": null,
-   "line": null,
-   "element": "E_data_access"
   }
  ],
  "coverage": [
@@ -128,6 +120,7 @@
    "status": "covered",
    "units": [
     "u4",
+    "u21",
     "u27"
    ],
    "facts_cited": [
@@ -159,8 +152,8 @@
     "u29"
    ],
    "facts_cited": [
-    "F59",
-    "F58"
+    "F58",
+    "F59"
    ]
   },
   {
@@ -182,7 +175,11 @@
    "level": "recommended",
    "status": "covered",
    "units": [
+    "u6",
     "u8",
+    "u15",
+    "u18",
+    "u22",
     "u29"
    ],
    "facts_cited": [
@@ -204,14 +201,14 @@
     "u29"
    ],
    "facts_cited": [
-    "F41",
     "F63",
-    "F72",
+    "F41",
+    "F79",
+    "F61",
     "F64",
     "F43",
-    "F44",
-    "F61",
-    "F79"
+    "F72",
+    "F44"
    ]
   },
   {
@@ -228,10 +225,10 @@
     "u26"
    ],
    "facts_cited": [
-    "F9",
     "F57",
-    "F7",
     "F14",
+    "F9",
+    "F7",
     "F36"
    ]
   },
@@ -245,10 +242,10 @@
     "u18"
    ],
    "facts_cited": [
-    "F54",
-    "F53",
+    "F52",
     "F55",
-    "F52"
+    "F53",
+    "F54"
    ]
   },
   {
@@ -266,12 +263,12 @@
     "u29"
    ],
    "facts_cited": [
-    "F21",
-    "F16",
     "F23",
+    "F16",
     "F11",
+    "F19",
     "F2",
-    "F19"
+    "F21"
    ]
   },
   {
@@ -345,9 +342,9 @@
    ],
    "facts_cited": [
     "F6",
+    "F32",
     "F8",
-    "F13",
-    "F32"
+    "F13"
    ]
   },
   {
@@ -355,8 +352,10 @@
    "category": "repro",
    "label": "data availability / access",
    "level": "recommended",
-   "status": "missing",
-   "units": [],
+   "status": "marked_gap",
+   "units": [
+    "u27"
+   ],
    "facts_cited": []
   },
   {

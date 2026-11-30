@@ -28,6 +28,3 @@
 | code version / commit | bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c | - | - | run_glue.py:10 (F32) | cited in text; other values: README.md:2=4be1d0e; conf/lora.yaml:3=main |
 | random seed | $SEED | - | - | launch.sh:3 (F11) | cited in text; other values: results.csv:2=1; results.csv:3=2; results.csv:4=3 |
 | random seed | 1 | - | val | README.md:2 (F2) | cited in text |
-| number of repetitions / replicates and how results are aggregated | not reported | - | - | not in materials | not_reported |
-| baselines with versions and same-budget conditions | not reported | - | - | not in materials | not_reported |
-| evaluation metrics / measured outcomes | not reported | - | - | not in materials | not_reported |

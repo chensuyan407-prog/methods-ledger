@@ -28,4 +28,4 @@ facts extracted 119, cited 56; conflicts 1; questions 11; preview: pymupdf story
 - WARN T05 l.21: cited F44 (train.scheduler = linear) but its value is not in the sentence
 - WARN T05 l.43: cited F98 (gpu = NVIDIA A100-SXM4-80GB) but its value is not in the sentence
 - WARN K02 l.None: element not covered and not marked as a gap: 预处理/筛选 -> write it with sources or add [[GAP: 请说明预处理与筛选（剔除了什么、剔除多少条）。...]]
-- WARN K03 l.None: facts in the materials never used in the chapter: dataset (F33); validation file (F35); test file (F36); cuDNN version (F97); training steps / iterations (F103)
+- WARN K03 l.None: facts in the materials never used in the chapter: validation file (F35); test file (F36); cuDNN version (F97); training steps / iterations (F103)

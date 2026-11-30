@@ -12,7 +12,7 @@ dropout,dropout,params,0.1,,model,configs/train.yaml:5,F32,config,正文已引�
 学习率调度,scheduler,params,linear,,train,configs/train.yaml:19,F44,config,正文已引用; 其他取值：src/train.py:4=get_linear_schedule_with_warmu
 预热,warmup,params,0.1,,-,logs/train_bert_seed42.log:5,F72,log,正文已引用
 权重衰减,weight_decay,params,0.01,,train,configs/train.yaml:15,F40,config,正文已引用
-数据集,dataset,data,THUCNews-subset,,data,configs/train.yaml:7,F33,config,正文未使用
+数据集,dataset,data,THUCNews (subset of 10 categories),,-,data_card.md:2,F1,doc_kv,正文已引用; 其他取值：configs/train.yaml:7=THUCNews-subset
 数据集版本,dataset_version,data,downloaded 2024-02-28,,-,data_card.md:5,F11,doc_kv,正文已引用
 许可,license,data,research use only,,-,data_card.md:4,F4,doc_kv,正文已引用
 样本数,n_samples,data,74000,,-,logs/preprocess.log:2,F55,log,正文出现（未标注）
@@ -36,11 +36,11 @@ GPU/设备数,num_gpus,setup,1,,-,logs/train_bert_seed42.log:3,F99,log,正文已
 软件 (numpy),software,setup,>=1.24,,-,requirements.txt:4,F22,env,正文已引用
 软件 (jieba),software,setup,0.42.1,,-,requirements.txt:5,F23,env,正文未使用
 PyTorch 版本,torch,setup,2.1.2+cu121,,-,logs/train_bert_seed42.log:2,F95,log,正文已引用; 其他取值：requirements.txt:1=2.1.2
-评价指标,metric,control,macro_f1,,test/eval,configs/train.yaml:24,F48,config,正文已引用
+评价指标,metric,control,macro_f1,,test/eval,configs/train.yaml:24,F48,config,正文已引用; 其他取值：logs/train_bert_seed42.log:12=0.936
+评价指标,metric,control,0.874,,baseline/test,logs/baseline.log:2,F50,log,正文未使用
 评价指标,metric,control,f1_score,,baseline,src/baseline.py:3,F101,code,正文未使用
 模型/结构,model,control,bert-base-chinese,,model,configs/train.yaml:3,F30,config,正文已引用
 检查点/权重,checkpoint,repro,epoch 4,,val,logs/train_bert_seed42.log:11,F77,log,正文已引用
 代码版本,code_version,repro,9f3c2ab,,-,logs/train_bert_seed42.log:4,F66,log,正文已引用
 随机种子,seed,repro,42,,-,logs/train_bert_seed42.log:5,F70,log,正文已引用
 随机种子,seed,repro,42,,baseline,configs/baseline_tfidf.yaml:7,F29,config,正文未使用
-重复次数/平行样数及结果汇总方式,E_repeats,control,材料未记录,-,-,-,,none,not_reported

@@ -14,4 +14,3 @@
 运行时间,wall_time,setup,11:27:15,,-,log.lammps:11,F36,log,正文已引用
 重复次数,n_runs,control,1,,-,notes_gbk.txt:5,F44,doc_kv,正文已引用
 随机种子,seed,repro,4928459,,velocity,in.npt:7,F7,config,正文已引用
-评价指标/测量结局,E_metric,control,材料未记录,-,-,-,,none,not_reported

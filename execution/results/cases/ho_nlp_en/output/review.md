@@ -20,7 +20,7 @@ facts extracted 83, cited 68; conflicts 2; questions 13; preview: pymupdf story,
 - E_metric (control, required): **covered** — evaluation metrics / measured outcomes
 - E_stats (control, recommended): **marked_gap** — statistical test / uncertainty estimate
 - E_code (repro, required): **covered** — code version and run commands
-- E_data_access (repro, recommended): **missing** — data availability / access
+- E_data_access (repro, recommended): **marked_gap** — data availability / access
 - E_limits (repro, required): **covered** — limitations tied to concrete failure scenarios
 
 ## Check items
@@ -38,4 +38,3 @@ facts extracted 83, cited 68; conflicts 2; questions 13; preview: pymupdf story,
 - WARN X01 l.38: F22 comes from the test context (results.csv:3) but the sentence talks about val
 - WARN X01 l.38: F24 comes from the test context (results.csv:4) but the sentence talks about val
 - WARN K02 l.None: element not covered and not marked as a gap: preprocessing / filtering -> write it with sources or add [[GAP: Describe preprocessing and filtering (what was removed and h...]]
-- WARN K02 l.None: element not covered and not marked as a gap: data availability / access -> write it with sources or add [[GAP: How can readers obtain the data (URL/DOI, license, access re...]]

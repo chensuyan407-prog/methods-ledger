@@ -7,7 +7,7 @@
   "ho_nlp_en",
   "ho_stats"
  ],
- "seconds": 29.2,
+ "seconds": 27.6,
  "extraction": {
   "fact_recall": 0.9291,
   "facts_expected": 127,

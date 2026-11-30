@@ -280,6 +280,7 @@ def _nk(s):
 _ALIAS = None
 GENERIC_NEEDS_CONTEXT = {
     "version": ("data", "dataset", "corpus", "benchmark", "数据"),
+    "name": ("datacard", "data_card", "data card", "dataset", "corpus", "data_sheet", "datasheet"),
     "release": ("data", "dataset", "corpus"),
     "size": ("data", "dataset", "corpus", "sample", "split"),
     "n": ("data", "dataset", "sample", "participants", "subjects"),
