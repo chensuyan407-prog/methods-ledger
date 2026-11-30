@@ -1323,48 +1323,48 @@
   {
    "path": "analysis.R",
    "class": "code",
-   "sha256": "e850fea6a41656e69c3ee2fc0dbe694d416951c1bad85628eb7ccbd06c5f3f89",
-   "bytes": 327,
+   "sha256": "df8ff88757304dda01fdca26da768ba3639b3def5e6f2d1bc25c427387c8eafb",
+   "bytes": 318,
    "facts": 7,
    "problems": []
   },
   {
    "path": "case.json",
    "class": "case",
-   "sha256": "f148fa77c12536b303c80e199853ef4ef81e8d25e2effc2445044253d019eb59",
-   "bytes": 604,
+   "sha256": "297944448718813172c425a64f78e7aa9f83f3a01050db5c22eee53a146bc0c3",
+   "bytes": 601,
    "facts": 0,
    "problems": []
   },
   {
    "path": "notebook_2024-05.txt",
    "class": "doc",
-   "sha256": "327bc0f5fb5572ed8bcdfdbc5b9db8131fedb457ed333fe3b80ae188e715e8be",
-   "bytes": 324,
+   "sha256": "a48a720a82c2cc55595f3a8727cbd0306b65d76d6bbfd72e469470a1655e70ea",
+   "bytes": 319,
    "facts": 9,
    "problems": []
   },
   {
    "path": "protocol.md",
    "class": "doc",
-   "sha256": "8a66d1338d56e66af0cefc9ffc7c26c796639acc5f14a3dffb03c954136256c1",
-   "bytes": 534,
+   "sha256": "317b0421f05ed5c292a0b27d1254679122f8b33fd3d5807f9e3f8bab14b88c3b",
+   "bytes": 523,
    "facts": 13,
    "problems": []
   },
   {
    "path": "reader_settings.txt",
    "class": "doc",
-   "sha256": "415d2ab99b3997bef392f403e28e054dcb36376869f57316fc09bbde7f427a27",
-   "bytes": 207,
+   "sha256": "810f6d7e6f236562cb0de8c3de22e99bac574db6046a36f4dc10c74ccaf0e1a4",
+   "bytes": 199,
    "facts": 17,
    "problems": []
   },
   {
    "path": "viability_summary.csv",
    "class": "table",
-   "sha256": "64a0cc17cf2ce430e070d8b87148866e3c679d142007a381b762ed20be5ff2c9",
-   "bytes": 135,
+   "sha256": "e3e212783ad755f024e4913a13520b44205f120b77b45417eccd6bf43a538e3a",
+   "bytes": 128,
    "facts": 19,
    "problems": []
   }
@@ -1417,12 +1417,12 @@
      "u27"
     ],
     "facts_cited": [
+     "F28",
+     "F41",
+     "F42",
+     "F29",
      "F27",
      "F15",
-     "F41",
-     "F29",
-     "F42",
-     "F28",
      "F26"
     ]
    },
@@ -1518,9 +1518,9 @@
      "u21"
     ],
     "facts_cited": [
-     "F2",
+     "F6",
      "F7",
-     "F6"
+     "F2"
     ]
    },
    {
@@ -1759,7 +1759,7 @@
   "against_input_draft": [],
   "build_history": [
    {
-    "at": "2026-11-30T11:11:54Z",
+    "at": "2026-11-30T12:05:06Z",
     "draft_sha256": "df97673ed8c5bbac37123638708db19284a83738ccc878e30eab188068ad1f29",
     "fails": 0,
     "warns": 2,
@@ -1918,5 +1918,5 @@
   "F50"
  ],
  "n_facts_extracted": 65,
- "built_at": "2026-11-30T11:11:54Z"
+ "built_at": "2026-11-30T12:05:06Z"
 }

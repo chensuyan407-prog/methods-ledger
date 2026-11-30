@@ -2,10 +2,10 @@
  "tool": "methods-ledger",
  "version": "0.1.1",
  "case_id": "dev_ml_textcls",
- "case_path": "C:\\Users\\12117\\Desktop\\bohrium-pdf-evidence-reader\\audit-r2\\tests\\cases\\dev_ml\\input\\case.json",
- "input_dir": "C:\\Users\\12117\\Desktop\\bohrium-pdf-evidence-reader\\audit-r2\\tests\\cases\\dev_ml\\input",
- "out": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_3_497yee\\tmpahozp8qm\\out",
- "work": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_3_497yee\\tmpahozp8qm\\work",
+ "case_path": "C:\\Users\\12117\\Desktop\\bohrium-pdf-evidence-reader\\methods\\tests\\cases\\dev_ml\\input\\case.json",
+ "input_dir": "C:\\Users\\12117\\Desktop\\bohrium-pdf-evidence-reader\\methods\\tests\\cases\\dev_ml\\input",
+ "out": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_1n36bo2x\\tmpg4fe8id8\\out",
+ "work": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_1n36bo2x\\tmpg4fe8id8\\work",
  "lang": "zh",
  "profile": "ml",
  "profile_scores": {
@@ -39,16 +39,16 @@
  "files": [
   {
    "path": "case.json",
-   "bytes": 655,
-   "sha256": "d4d3236b48754c402e724f0b277795e36edf9248ce107c66500c7e5e6d8f995a",
+   "bytes": 644,
+   "sha256": "8547b5b7032e90044190dc4da8be8a1c437304eabbe6db6d62d70ceb2d828715",
    "problems": [],
    "class": "case",
    "lines": 12
   },
   {
    "path": "data_card.md",
-   "bytes": 263,
-   "sha256": "6454939925b9eb368b3be0b7204f5cf08649a3259c35ffa4d4f13c63bf9f1a36",
+   "bytes": 256,
+   "sha256": "8c0c2dec6b3b7b4041ebc1efe05acd365fb2409f5a1a0544cf3b5d3c610944cf",
    "problems": [],
    "class": "datacard",
    "lines": 8,
@@ -56,8 +56,8 @@
   },
   {
    "path": "notes.md",
-   "bytes": 276,
-   "sha256": "227af12528cff8b39e1c0cf3b97f18e108b3a8520ca662c7b85916cde7ce4e24",
+   "bytes": 271,
+   "sha256": "5e12c47e4594cda10d4bf38bf317b3473e4331be3dd2f6fd2f50310212a9d1d1",
    "problems": [],
    "class": "doc",
    "lines": 6,
@@ -65,8 +65,8 @@
   },
   {
    "path": "requirements.txt",
-   "bytes": 85,
-   "sha256": "ff1c3fa72c321ee5cd03aae040e05cfcf94a085161f3a11bd2fc2c6eb5cf986f",
+   "bytes": 80,
+   "sha256": "a0d3f69962070b81a99cb74955ec0c49e502e2d71b0303e655dc052a89431d0e",
    "problems": [],
    "class": "env",
    "lines": 6,
@@ -74,16 +74,16 @@
   },
   {
    "path": "task.md",
-   "bytes": 405,
-   "sha256": "564212cf07d050543423e6ec6af5b98170908165ba388261d0f809e87c50cae5",
+   "bytes": 402,
+   "sha256": "2b2a9b51a2f0e431bef14cde1b728c388af5a3af69e072e115b2c3f0acf562f5",
    "problems": [],
    "class": "task",
    "lines": 4
   },
   {
    "path": "configs/baseline_tfidf.yaml",
-   "bytes": 120,
-   "sha256": "8c3efea54f2a56194d1f9169c68767f11f7e792cd91db9f6a8f212f46fbf3fa2",
+   "bytes": 113,
+   "sha256": "4ae11985a19e4c33402eba590d70c472f67d7b016191a1133126bdaf3b820c1f",
    "problems": [],
    "class": "config",
    "lines": 8,
@@ -91,8 +91,8 @@
   },
   {
    "path": "configs/train.yaml",
-   "bytes": 488,
-   "sha256": "cef600d5c164e0be59a1449f3fb0c21b10d627079a6e158a3642d094a4fd152b",
+   "bytes": 463,
+   "sha256": "0b67f16e4586de17751c7ead39ea367bc3610e717cb546aa06ce436946988ba7",
    "problems": [],
    "class": "config",
    "lines": 26,
@@ -100,8 +100,8 @@
   },
   {
    "path": "logs/baseline.log",
-   "bytes": 149,
-   "sha256": "d9b0dd89ac88d86d21db423d5e8d39540b393f21f9a04b6fa4341de66448ddac",
+   "bytes": 147,
+   "sha256": "4caab3e7075208c649a230034e529d8ae71d1887859ea006435c80fa39a49e5d",
    "problems": [],
    "class": "log",
    "lines": 3,
@@ -109,8 +109,8 @@
   },
   {
    "path": "logs/preprocess.log",
-   "bytes": 370,
-   "sha256": "0e5e8a9793c14d499ac5d469e628315e7e5e17b6053c1af35d1f09b4acb3e876",
+   "bytes": 365,
+   "sha256": "5626045a5ac103d4914e4f85dc1493ffe0f6108359e57bae3a2ac54d6b344691",
    "problems": [],
    "class": "log",
    "lines": 6,
@@ -118,8 +118,8 @@
   },
   {
    "path": "logs/train_bert_seed42.log",
-   "bytes": 889,
-   "sha256": "f3eff407f4a905fe3392bdc65635f6292fa56b64bd9d7dfc17a52e26b5229001",
+   "bytes": 877,
+   "sha256": "54fd3ccab215e58712145da36284b4ac114977bcda9dd690dab149be75969b82",
    "problems": [],
    "class": "log",
    "lines": 13,
@@ -127,8 +127,8 @@
   },
   {
    "path": "src/baseline.py",
-   "bytes": 368,
-   "sha256": "f93f61fde5c45283520cdf4b53f7644cd104c5afb69a73fe59a16be5ffbfaedf",
+   "bytes": 361,
+   "sha256": "dabfb1b9f29187b8c5a1cc2645eed176e70ac8e9c9a8b6eb33ebbe29d3a606fd",
    "problems": [],
    "class": "code",
    "lines": 8,
@@ -136,8 +136,8 @@
   },
   {
    "path": "src/preprocess.py",
-   "bytes": 541,
-   "sha256": "a0d14a3ff9991965c7a5c76b542fc0f3a4c419e0ea9dafccc817a334e4a93f35",
+   "bytes": 529,
+   "sha256": "d94448dc95b5cd13d944af7ade81c21443c7be01c1f8fdc9218003645b49cdc0",
    "problems": [],
    "class": "code",
    "lines": 13,
@@ -145,8 +145,8 @@
   },
   {
    "path": "src/train.py",
-   "bytes": 883,
-   "sha256": "851e6a6e7257488807417408a895218bb89e2a4fa0fb26eda8d95e40d9b660ae",
+   "bytes": 865,
+   "sha256": "f5d4e40ec635db9c5f06ed25ea07e40450a7df405e3682462f47b6d87a61bb51",
    "problems": [],
    "class": "code",
    "lines": 19,
@@ -218,7 +218,7 @@
    "max": 0.941
   }
  ],
- "extract_seconds": 0.03,
+ "extract_seconds": 0.04,
  "case_keys": [
   "case_id",
   "output_contract",

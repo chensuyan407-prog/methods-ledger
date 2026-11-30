@@ -2168,104 +2168,104 @@
   {
    "path": "case.json",
    "class": "case",
-   "sha256": "d4d3236b48754c402e724f0b277795e36edf9248ce107c66500c7e5e6d8f995a",
-   "bytes": 655,
+   "sha256": "8547b5b7032e90044190dc4da8be8a1c437304eabbe6db6d62d70ceb2d828715",
+   "bytes": 644,
    "facts": 0,
    "problems": []
   },
   {
    "path": "data_card.md",
    "class": "datacard",
-   "sha256": "6454939925b9eb368b3be0b7204f5cf08649a3259c35ffa4d4f13c63bf9f1a36",
-   "bytes": 263,
+   "sha256": "8c0c2dec6b3b7b4041ebc1efe05acd365fb2409f5a1a0544cf3b5d3c610944cf",
+   "bytes": 256,
    "facts": 12,
    "problems": []
   },
   {
    "path": "notes.md",
    "class": "doc",
-   "sha256": "227af12528cff8b39e1c0cf3b97f18e108b3a8520ca662c7b85916cde7ce4e24",
-   "bytes": 276,
+   "sha256": "5e12c47e4594cda10d4bf38bf317b3473e4331be3dd2f6fd2f50310212a9d1d1",
+   "bytes": 271,
    "facts": 6,
    "problems": []
   },
   {
    "path": "requirements.txt",
    "class": "env",
-   "sha256": "ff1c3fa72c321ee5cd03aae040e05cfcf94a085161f3a11bd2fc2c6eb5cf986f",
-   "bytes": 85,
+   "sha256": "a0d3f69962070b81a99cb74955ec0c49e502e2d71b0303e655dc052a89431d0e",
+   "bytes": 80,
    "facts": 5,
    "problems": []
   },
   {
    "path": "task.md",
    "class": "task",
-   "sha256": "564212cf07d050543423e6ec6af5b98170908165ba388261d0f809e87c50cae5",
-   "bytes": 405,
+   "sha256": "2b2a9b51a2f0e431bef14cde1b728c388af5a3af69e072e115b2c3f0acf562f5",
+   "bytes": 402,
    "facts": 0,
    "problems": []
   },
   {
    "path": "configs/baseline_tfidf.yaml",
    "class": "config",
-   "sha256": "8c3efea54f2a56194d1f9169c68767f11f7e792cd91db9f6a8f212f46fbf3fa2",
-   "bytes": 120,
+   "sha256": "4ae11985a19e4c33402eba590d70c472f67d7b016191a1133126bdaf3b820c1f",
+   "bytes": 113,
    "facts": 6,
    "problems": []
   },
   {
    "path": "configs/train.yaml",
    "class": "config",
-   "sha256": "cef600d5c164e0be59a1449f3fb0c21b10d627079a6e158a3642d094a4fd152b",
-   "bytes": 488,
+   "sha256": "0b67f16e4586de17751c7ead39ea367bc3610e717cb546aa06ce436946988ba7",
+   "bytes": 463,
    "facts": 20,
    "problems": []
   },
   {
    "path": "logs/baseline.log",
    "class": "log",
-   "sha256": "d9b0dd89ac88d86d21db423d5e8d39540b393f21f9a04b6fa4341de66448ddac",
-   "bytes": 149,
+   "sha256": "4caab3e7075208c649a230034e529d8ae71d1887859ea006435c80fa39a49e5d",
+   "bytes": 147,
    "facts": 5,
    "problems": []
   },
   {
    "path": "logs/preprocess.log",
    "class": "log",
-   "sha256": "0e5e8a9793c14d499ac5d469e628315e7e5e17b6053c1af35d1f09b4acb3e876",
-   "bytes": 370,
+   "sha256": "5626045a5ac103d4914e4f85dc1493ffe0f6108359e57bae3a2ac54d6b344691",
+   "bytes": 365,
    "facts": 11,
    "problems": []
   },
   {
    "path": "logs/train_bert_seed42.log",
    "class": "log",
-   "sha256": "f3eff407f4a905fe3392bdc65635f6292fa56b64bd9d7dfc17a52e26b5229001",
-   "bytes": 889,
+   "sha256": "54fd3ccab215e58712145da36284b4ac114977bcda9dd690dab149be75969b82",
+   "bytes": 877,
    "facts": 35,
    "problems": []
   },
   {
    "path": "src/baseline.py",
    "class": "code",
-   "sha256": "f93f61fde5c45283520cdf4b53f7644cd104c5afb69a73fe59a16be5ffbfaedf",
-   "bytes": 368,
+   "sha256": "dabfb1b9f29187b8c5a1cc2645eed176e70ac8e9c9a8b6eb33ebbe29d3a606fd",
+   "bytes": 361,
    "facts": 3,
    "problems": []
   },
   {
    "path": "src/preprocess.py",
    "class": "code",
-   "sha256": "a0d14a3ff9991965c7a5c76b542fc0f3a4c419e0ea9dafccc817a334e4a93f35",
-   "bytes": 541,
+   "sha256": "d94448dc95b5cd13d944af7ade81c21443c7be01c1f8fdc9218003645b49cdc0",
+   "bytes": 529,
    "facts": 6,
    "problems": []
   },
   {
    "path": "src/train.py",
    "class": "code",
-   "sha256": "851e6a6e7257488807417408a895218bb89e2a4fa0fb26eda8d95e40d9b660ae",
-   "bytes": 883,
+   "sha256": "f5d4e40ec635db9c5f06ed25ea07e40450a7df405e3682462f47b6d87a61bb51",
+   "bytes": 865,
    "facts": 10,
    "problems": []
   }
@@ -2334,12 +2334,12 @@
      "u38"
     ],
     "facts_cited": [
+     "F9",
      "F65",
-     "F12",
+     "F63",
      "F64",
      "F106",
-     "F9",
-     "F63",
+     "F12",
      "F108"
     ]
    },
@@ -2390,11 +2390,11 @@
      "u41"
     ],
     "facts_cited": [
-     "F38",
-     "F67",
-     "F28",
      "F68",
+     "F28",
+     "F67",
      "F92",
+     "F38",
      "F69"
     ]
    },
@@ -2409,8 +2409,8 @@
      "u43"
     ],
     "facts_cited": [
-     "F99",
-     "F98"
+     "F98",
+     "F99"
     ]
    },
    {
@@ -2427,11 +2427,11 @@
      "u37"
     ],
     "facts_cited": [
+     "F21",
      "F22",
      "F96",
      "F20",
-     "F95",
-     "F21"
+     "F95"
     ]
    },
    {
@@ -2533,9 +2533,9 @@
      "u36"
     ],
     "facts_cited": [
-     "F66",
      "F53",
-     "F90"
+     "F90",
+     "F66"
     ]
    },
    {
@@ -2768,7 +2768,7 @@
   "against_input_draft": [],
   "build_history": [
    {
-    "at": "2026-11-30T11:11:53Z",
+    "at": "2026-11-30T12:05:05Z",
     "draft_sha256": "4230188a1b74112ad5a8948a3a14b5e35d20ea1f90ab87dcd98120f8b3e1cd49",
     "fails": 0,
     "warns": 5,
@@ -3751,5 +3751,5 @@
   "F109"
  ],
  "n_facts_extracted": 119,
- "built_at": "2026-11-30T11:11:53Z"
+ "built_at": "2026-11-30T12:05:05Z"
 }

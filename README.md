@@ -32,7 +32,7 @@ python src/reproduce.py        # optional: pip install pymupdf (PDF materials an
 | baseline: grep numbers/versions in the materials | 35/60 | 17/40 | 52/100 |
 | baseline: checklist coverage only | 21/60 | 14/40 | 35/100 |
 | gold drafts without FAIL | 3/3 | 0/2 | 5/5 |
-| robustness checks | | | 23/23 |
+| robustness checks | | | 25/25 |
 
 The held-out set was changed by post-freeze fixes (placeholder/per-row seeds and baseline configs no longer reported as
 conflicts; survey counts, R `alpha`, imputation counts extracted); both numbers are kept. Details and concrete limits:

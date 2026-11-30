@@ -1887,64 +1887,64 @@
   {
    "path": "README.md",
    "class": "doc",
-   "sha256": "dda647aa610b938790509a224d087f21ee7b1c9f8fce8b2260c4b987c558b7c2",
-   "bytes": 175,
+   "sha256": "9e059063392a91546ad4f1c5bfa84a4b7f6f74215fe9841c7713d6b6a2c5e346",
+   "bytes": 172,
    "facts": 6,
    "problems": []
   },
   {
    "path": "case.json",
    "class": "case",
-   "sha256": "4b853a71a8c97570d12685ff90f286735a0133b1827544b30c803530ec137cee",
-   "bytes": 657,
+   "sha256": "8247083cda1680f70e9e0b78cb1c7172860f5e99d7cfb3defa1b98b9c595287c",
+   "bytes": 654,
    "facts": 0,
    "problems": []
   },
   {
    "path": "launch.sh",
    "class": "code",
-   "sha256": "58c90b30b6e5f6b8cb71f72f04820ba3416749b8598bb1020edbe3c64c12679f",
-   "bytes": 263,
+   "sha256": "096b001f1edb3469f3220b4c56ae017dee3adb6c595418b778c8410b60149b53",
+   "bytes": 258,
    "facts": 11,
    "problems": []
   },
   {
    "path": "results.csv",
    "class": "table",
-   "sha256": "68b261356911d4b45b3d0d519efe19a3749c68fa26795023093c42c737517a9e",
-   "bytes": 126,
+   "sha256": "133cb6b8d4a93e70c0641558d4e8c9781cf11bd15a0c5f47fdb4c41794986613",
+   "bytes": 119,
    "facts": 13,
    "problems": []
   },
   {
    "path": "run_glue.py",
    "class": "code",
-   "sha256": "80a9123b3beb963e9976ff4ab88bdfb3cd3428fad51204a6cde5caf2d14dffb9",
-   "bytes": 433,
+   "sha256": "219837ee3f1fe4a41ac88269b6385926abda89119cef9e381eaada4be44b70ee",
+   "bytes": 422,
    "facts": 4,
    "problems": []
   },
   {
    "path": "train_lora_s1.log",
    "class": "log",
-   "sha256": "3625843c9b091b7d0ccb36aba1cfde984e125dcbf39c3940a66578fed0350258",
-   "bytes": 550,
+   "sha256": "084531381e327bb036c8ee3d0950f028daf71ff300d933a694216d8e5c0e47a9",
+   "bytes": 544,
    "facts": 25,
    "problems": []
   },
   {
    "path": "conf/full_ft.yaml",
    "class": "config",
-   "sha256": "0ebed6305f25f3e50db7b73cbac1b27e025c927325cbe02f87906ac5b458c099",
-   "bytes": 215,
+   "sha256": "6de570322a6b3c3f2238c6e861cb46c82086e83a42b09d6b2d82bbd66007a742",
+   "bytes": 205,
    "facts": 6,
    "problems": []
   },
   {
    "path": "conf/lora.yaml",
    "class": "config",
-   "sha256": "1b28be786527da18716e3431d91777128138dc60919f79945e6c9e72e8999038",
-   "bytes": 448,
+   "sha256": "460b5c1de0b82437877b2649ea2c411903f23272bb1fdb156d22f94ed9d8d022",
+   "bytes": 425,
    "facts": 18,
    "problems": []
   }
@@ -2030,8 +2030,8 @@
      "u29"
     ],
     "facts_cited": [
-     "F66",
-     "F60"
+     "F60",
+     "F66"
     ]
    },
    {
@@ -2048,14 +2048,14 @@
      "u29"
     ],
     "facts_cited": [
-     "F44",
      "F41",
-     "F64",
-     "F72",
-     "F79",
-     "F43",
      "F63",
-     "F61"
+     "F72",
+     "F64",
+     "F43",
+     "F44",
+     "F61",
+     "F79"
     ]
    },
    {
@@ -2072,11 +2072,11 @@
      "u26"
     ],
     "facts_cited": [
-     "F14",
+     "F9",
      "F57",
-     "F36",
      "F7",
-     "F9"
+     "F14",
+     "F36"
     ]
    },
    {
@@ -2089,10 +2089,10 @@
      "u18"
     ],
     "facts_cited": [
+     "F54",
      "F53",
      "F55",
-     "F52",
-     "F54"
+     "F52"
     ]
    },
    {
@@ -2110,12 +2110,12 @@
      "u29"
     ],
     "facts_cited": [
-     "F2",
-     "F23",
-     "F19",
+     "F21",
      "F16",
+     "F23",
      "F11",
-     "F21"
+     "F2",
+     "F19"
     ]
    },
    {
@@ -2188,10 +2188,10 @@
      "u25"
     ],
     "facts_cited": [
-     "F8",
      "F6",
-     "F32",
-     "F13"
+     "F8",
+     "F13",
+     "F32"
     ]
    },
    {
@@ -2475,7 +2475,7 @@
   "against_input_draft": [],
   "build_history": [
    {
-    "at": "2026-11-30T11:11:54Z",
+    "at": "2026-11-30T12:05:06Z",
     "draft_sha256": "67a5861d9a6ab883e4fc98a6438ea4a5297043504210c86f97bd8ece347e8352",
     "fails": 0,
     "warns": 15,
@@ -3250,5 +3250,5 @@
   "F81"
  ],
  "n_facts_extracted": 83,
- "built_at": "2026-11-30T11:11:54Z"
+ "built_at": "2026-11-30T12:05:06Z"
 }

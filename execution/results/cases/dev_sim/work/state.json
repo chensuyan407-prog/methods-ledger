@@ -2,10 +2,10 @@
  "tool": "methods-ledger",
  "version": "0.1.1",
  "case_id": "dev_sim_water",
- "case_path": "C:\\Users\\12117\\Desktop\\bohrium-pdf-evidence-reader\\audit-r2\\tests\\cases\\dev_sim\\input\\case.json",
- "input_dir": "C:\\Users\\12117\\Desktop\\bohrium-pdf-evidence-reader\\audit-r2\\tests\\cases\\dev_sim\\input",
- "out": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_3_497yee\\tmp72ryorvx\\out",
- "work": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_3_497yee\\tmp72ryorvx\\work",
+ "case_path": "C:\\Users\\12117\\Desktop\\bohrium-pdf-evidence-reader\\methods\\tests\\cases\\dev_sim\\input\\case.json",
+ "input_dir": "C:\\Users\\12117\\Desktop\\bohrium-pdf-evidence-reader\\methods\\tests\\cases\\dev_sim\\input",
+ "out": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_1n36bo2x\\tmpz6b35bj_\\out",
+ "work": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_1n36bo2x\\tmpz6b35bj_\\work",
  "lang": "zh",
  "profile": "simulation",
  "profile_scores": {
@@ -35,16 +35,16 @@
  "files": [
   {
    "path": "case.json",
-   "bytes": 456,
-   "sha256": "c1390597de03df40b9995d5bc40e49178c79ce0025593c36cf3d8bc7de7541c7",
+   "bytes": 453,
+   "sha256": "a4e6d0ab7e2ed024096f621606e6622bf28a74a38d7db51e4079c837749095a7",
    "problems": [],
    "class": "case",
    "lines": 4
   },
   {
    "path": "in.npt",
-   "bytes": 444,
-   "sha256": "66142545c1039c3ba6297417cd1662597e837236e74ad91825639ab17942d76a",
+   "bytes": 432,
+   "sha256": "36e2c321e6c2363156274aa3932a516660be7d071a27f31fcb48431dcfd732f9",
    "problems": [],
    "class": "config",
    "lines": 13,
@@ -52,8 +52,8 @@
   },
   {
    "path": "job.slurm",
-   "bytes": 199,
-   "sha256": "2627f5760601a6933ca839f0159edfc0f2a5e260a325b6ba3b8d397fb00894cf",
+   "bytes": 191,
+   "sha256": "85287a27fa7aafd4d216fda48c7f240392dc54bde9e33b8ae462eed23451af21",
    "problems": [],
    "class": "code",
    "lines": 9,
@@ -61,8 +61,8 @@
   },
   {
    "path": "log.lammps",
-   "bytes": 418,
-   "sha256": "bddf094a2062eb2481cf71a32c807896a97c8ab6184be116c2906b52423332eb",
+   "bytes": 407,
+   "sha256": "278c2b56c17e74e7782a3b492aa4b2f2bf02a83ba0508584819fe1484a37009c",
    "problems": [],
    "class": "log",
    "lines": 12,
@@ -70,8 +70,8 @@
   },
   {
    "path": "notes_gbk.txt",
-   "bytes": 161,
-   "sha256": "93d6e186ed33f937b1ec40e1ceafa86a38781c1ce9e64ba92beaa373c2f1500b",
+   "bytes": 156,
+   "sha256": "e63ef8e92f2761d89f3a3602939cc542937602e2d21752ce2320aa5ff88e3ba7",
    "problems": [],
    "class": "doc",
    "lines": 6,

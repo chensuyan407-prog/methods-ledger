@@ -113,7 +113,7 @@ drafts (`tests/run_eval.py`).
 | planted defects caught (FAIL) | 59/60 | 39/40 | 40/40 | 99/100 |
 | baseline B1: grep every number/version in the materials | 35/60 | 17/40 | 17/40 | 52/100 |
 | baseline B2: checklist/coverage only | 21/60 | 14/40 | 14/40 | 35/100 |
-| robustness checks | | | | 23/23 |
+| robustness checks | | | | 25/25 |
 
 Planted defects by type (all 5 cases, final): wrong value 29/29 (grep 25), invented number 10/10 (grep 10),
 unmarked conflict 5/5 (grep 1), missing element 30/31 (checklist-only 30), boilerplate limitations 5/5, fabricated command

@@ -2469,7 +2469,7 @@
   {
    "check": "huge_log_200k_lines",
    "pass": true,
-   "detail": "21.4 s, 527 facts"
+   "detail": "23.2 s, 527 facts"
   },
   {
    "check": "no_draft_partial",
@@ -2560,6 +2560,16 @@
    "check": "unknown_resolution_warned",
    "pass": true,
    "detail": "resolution names a conflict that does not exist"
+  },
+  {
+   "check": "overflowing_number_does_not_abort",
+   "pass": true,
+   "detail": "build returned"
+  },
+  {
+   "check": "huge_power_in_calc_does_not_hang",
+   "pass": true,
+   "detail": "0.1 s"
   }
  ]
 }
