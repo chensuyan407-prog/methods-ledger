@@ -7,6 +7,7 @@ Draft tags: [[F12]] / [[F12,F30]] cite facts · [[GAP: question]] missing inform
 assumed value the author must confirm · [[CALC: 8000/10000 = 0.8 | F3,F4]] derived number · [[SRC: file:line]] material line
 not in facts.md · [[PARAM_TABLE]] where the generated parameter table goes."""
 import argparse
+import ast
 import datetime
 import difflib
 import hashlib
@@ -246,12 +247,33 @@ def split_spans(raw):
 def safe_eval(expr):
     expr = expr.replace("×", "*").replace("÷", "/").replace("−", "-").replace("^", "**").replace(",", "")
     expr = re.sub(r"(\d+(?:\.\d+)?)\s*%", r"(\1/100)", expr)
-    if not re.match(r"^[\d\s.+\-*/()eE]+$", expr):
+    if not re.match(r"^[\d\s.+\-*/()eE]+$", expr) or len(expr) > 200:
         return None
     try:
-        return float(eval(expr, {"__builtins__": {}}, {}))  # noqa: S307 - digits and operators only
+        return float(_calc_node(ast.parse(expr.strip(), mode="eval").body))
     except Exception:  # noqa
         return None
+
+
+_CALC_OPS = {ast.Add: lambda a, b: a + b, ast.Sub: lambda a, b: a - b, ast.Mult: lambda a, b: a * b,
+             ast.Div: lambda a, b: a / b, ast.USub: lambda a: -a, ast.UAdd: lambda a: a}
+
+
+def _calc_node(n):
+    """Arithmetic on numeric literals only. eval() of 9**9**9 never returns, so powers are capped here."""
+    if isinstance(n, ast.Constant) and isinstance(n.value, (int, float)) and not isinstance(n.value, bool):
+        return n.value
+    if isinstance(n, ast.UnaryOp) and type(n.op) in _CALC_OPS:
+        return _CALC_OPS[type(n.op)](_calc_node(n.operand))
+    if isinstance(n, ast.BinOp):
+        a, b = _calc_node(n.left), _calc_node(n.right)
+        if isinstance(n.op, ast.Pow):
+            if abs(b) > 64 or abs(a) > 1e12:
+                raise ValueError("power too large to check")
+            return a ** b
+        if type(n.op) in _CALC_OPS:
+            return _CALC_OPS[type(n.op)](a, b)
+    raise ValueError("unsupported expression")
 
 
 # ---------------------------------------------------------------- checks
@@ -999,6 +1021,8 @@ def render_pdf(html_text, pdf_path, png_path):
         except ImportError:
             import fitz  # noqa
         body = re.sub(r"(?s).*?<body>|</body>.*", "", html_text)
+        if len(body) > 80_000:  # PyMuPDF's Story slows down superlinearly on long HTML (a 37 KB chapter took 17 s)
+            return f"preview skipped: chapter HTML is {len(body) // 1000} KB; methods.md and methods.docx are complete"
         css = "body{font-family:sans-serif;font-size:10pt;line-height:1.45} table{border-collapse:collapse} td,th{border:1px solid #999;padding:2px 4px;font-size:8pt} pre{font-family:monospace;font-size:8pt;background:#f4f4f4} sup{font-size:6pt;color:#36c} .gap{background:#fff3c4}"
         story = fitz.Story(html=body, user_css=css)
         writer = fitz.DocumentWriter(pdf_path)

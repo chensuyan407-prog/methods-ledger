@@ -189,7 +189,9 @@ def parse_num_full(tok):
             val = float(p.group(1).replace(",", "")) ** int(p.group(2))
         else:
             val = float(t.replace(",", ""))
-    except ValueError:
+    except (ValueError, OverflowError):  # 2×10^400 is not a usable value; it must not abort the whole build
+        return None
+    if not math.isfinite(val * mult):
         return None
     return val * mult, pct
 

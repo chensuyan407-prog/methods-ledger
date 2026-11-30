@@ -413,6 +413,12 @@ def robustness(tmp_root):
     rec("bare_bullets_do_not_cover_steps", cov.get("E_steps") != "covered", f"E_steps={cov.get('E_steps')}")
     rep_, _ = probe("The learning rate was 4e-4 [[F43]].", {"resolutions": [{"conflict": "C99", "use": "F43", "reason": "typo"}]})
     rec("unknown_resolution_warned", any(x["code"] == "A02" for x in rep_.warns()), "resolution names a conflict that does not exist")
+    # R17-R18 (round 3): an overflowing number must not abort the build; a huge power in CALC must not hang it
+    rep_, _ = probe("The learning rate was 2×10^400 [[F61]] and 10^400 samples.")
+    rec("overflowing_number_does_not_abort", rep_ is not None, "build returned")
+    t0 = time.time()
+    rep_, _ = probe("The value was 1 [[CALC: 9**9**9 = 1 | F61]].")
+    rec("huge_power_in_calc_does_not_hang", time.time() - t0 < 60, f"{time.time() - t0:.1f} s")
     return res
 
 
