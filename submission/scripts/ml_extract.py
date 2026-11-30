@@ -927,6 +927,31 @@ def render_facts_md(state, facts, conflicts, gaps, stages, series, lang):
              f"{len(conflicts)} conflicts · {len(gaps)} gaps/questions")
     L.append("Cite a fact in the draft as `[[F12]]` right after the sentence part it supports (several: `[[F12,F30]]`).")
     L.append("")
+    # the six element groups, with the facts that can support each one: write one sentence per element,
+    # and use [[GAP: ...]] where the materials are silent (never quietly drop the element, never invent a value)
+    canon_ids = {}
+    for f in facts:
+        if f["canon"]:
+            canon_ids.setdefault(f["canon"], []).append(f["id"])
+    sil = {g["element"]: g for g in gaps if g.get("element") and g.get("status") in ("missing", "only_mentioned_in_text")}
+    L.append("## Elements the chapter must cover (one clause each; `[[GAP: ...]]` where the materials are silent)")
+    L.append("| element | category | level | citable facts | material status |")
+    L.append("|---|---|---|---|---|")
+    for e in elements_for(state["profile"]):
+        ids = [i for k in e["keys"] for i in canon_ids.get(k, [])][:8]
+        if e["id"] == "E_baseline":
+            ids += [f["id"] for f in facts if f["scope"].startswith("baseline")][:4]
+        if e["id"] == "E_steps" and stages:
+            ids = ids or ["(pipeline stages below)"]
+        gap = sil.get(e["id"])
+        if gap and not ids:
+            stt = f"materials silent ({gap['status']}) - write [[GAP: {e['question'][lang][:50]}...]]"
+        elif ids:
+            stt = "facts available"
+        else:
+            stt = "no structured fact - read the material text, then cite [[SRC: file:line]] or add a GAP"
+        L.append(f"| {e['label'][lang]} ({e['id']}) | {e['category']} | {e['level']} | {', '.join(dict.fromkeys(ids)) or '-'} | {stt} |")
+    L.append("")
     L.append("## Files")
     for fi in state["files"]:
         L.append(f"- `{fi['path']}` — {fi['class']}, {fi.get('lines', '?')} lines, {fi.get('n_facts', 0)} facts" + (f" — {'; '.join(fi['problems'])}" if fi.get("problems") else ""))
@@ -1176,10 +1201,15 @@ def main(argv=None):
     agentp = os.path.join(a.work, "agent.json")
     if not os.path.exists(agentp):
         C.dump_json({"resolutions": [], "accept": {}, "fields": {}, "notes": [], "status_note": ""}, agentp)
-    # provisional result so that a valid file exists even if the run is cut off
+    # provisional result so that a valid file exists even if the run is cut off.
+    # Re-running extract must never downgrade an already written chapter to "partial": only a draft
+    # without prose is built provisionally; a draft that has content is checked for real.
     import ml_build  # noqa
     try:
-        ml_build.build(a.work, a.out, provisional=True)
+        dtxt = open(draft, encoding="utf-8-sig").read() if os.path.exists(draft) else ""
+        body = re.sub(r"<!--.*?-->", "", dtxt, flags=re.S)
+        body = re.sub(r"(?m)^\s*#{1,6}\s+.*$", "", body).strip()
+        ml_build.build(a.work, a.out, provisional=len(body) < 20)
     except Exception as e:  # noqa
         C.dump_json({"case_id": case_id, "status": "partial", "status_reason": f"provisional result; build failed: {e}",
                      **{f["name"]: None for f in contract}}, os.path.join(a.out, "result.json"))

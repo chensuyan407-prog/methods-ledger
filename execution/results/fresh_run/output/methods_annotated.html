@@ -22,6 +22,11 @@
 <tr><td>software (xgboost)</td><td>2.0.3</td><td>-</td><td>-</td><td>model.ipynb:14 (F10)</td><td>cited in text</td></tr>
 <tr><td>evaluation metric</td><td>roc_auc_score</td><td>-</td><td>-</td><td>model.ipynb:12 (F18)</td><td>cited in text; other values: metrics.csv:2=auc_cv_mean; metrics.csv:3=auc_cv_sd; metrics.csv:4=auc_test</td></tr>
 <tr><td>random seed</td><td>11</td><td>-</td><td>-</td><td>xgb_params.json:7 (F24)</td><td>cited in text</td></tr>
+<tr><td>dataset name and source</td><td>not reported</td><td>-</td><td>-</td><td>not in materials</td><td>not_reported</td></tr>
+<tr><td>dataset version / release / snapshot date</td><td>not reported</td><td>-</td><td>-</td><td>not in materials</td><td>not_reported</td></tr>
+<tr><td>number of repetitions / replicates and how results are aggregated</td><td>not reported</td><td>-</td><td>-</td><td>not in materials</td><td>not_reported</td></tr>
+<tr><td>baselines with versions and same-budget conditions</td><td>not reported</td><td>-</td><td>-</td><td>not in materials</td><td>not_reported</td></tr>
+<tr><td>code version and run commands</td><td>not reported</td><td>-</td><td>-</td><td>not in materials</td><td>not_reported</td></tr>
 </table>
 <h2>Evaluation and controls</h2>
 <p>Cross-validated AUC was 0.776 ± 0.006 (mean ± SD over folds) <sup>[F2: metrics.csv:2; F3: metrics.csv:2; F4: metrics.csv:3; F5: metrics.csv:3]</sup> and test AUC 0.781 <sup>[F6: metrics.csv:4; F7: metrics.csv:4]</sup>. No baseline model was reported <span class='gap'>[TO CONFIRM: Which baseline (e.g. logistic regression) and under which tuning budget?]</span>. A single random seed (11) was used for splitting and the model <sup>[F12: model.ipynb:5; F13: model.ipynb:5; F14: model.ipynb:5; F24: xgb_params.json:7]</sup> <span class='gap'>[TO CONFIRM: Repeat with several seeds?]</span>; no statistical test was run <span class='gap'>[TO CONFIRM: Uncertainty estimate for the test AUC (e.g. bootstrap CI)?]</span>.</p>

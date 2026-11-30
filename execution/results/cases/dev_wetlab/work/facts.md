@@ -1,6 +1,21 @@
-# Facts for case `dev_wetlab_mtt` (methods-ledger 0.1.0)
+# Facts for case `dev_wetlab_mtt` (methods-ledger 0.1.1)
 profile: **wetlab** · target language: **en** · 65 facts from 6 files · 2 conflicts · 4 gaps/questions
 Cite a fact in the draft as `[[F12]]` right after the sentence part it supports (several: `[[F12,F30]]`).
+
+## Elements the chapter must cover (one clause each; `[[GAP: ...]]` where the materials are silent)
+| element | category | level | citable facts | material status |
+|---|---|---|---|---|
+| ordered procedure (input -> operation -> output per step) (E_steps) | steps | required | - | materials silent (only_mentioned_in_text) - write [[GAP: Confirm the order of the processing stages and the...]] |
+| materials/samples with source and lot (E_materials) | data | required | F13, F14 | facts available |
+| operating conditions with units (E_conditions) | params | required | F41, F42, F15, F26, F27, F28, F29, F46 | facts available |
+| instruments (manufacturer, model) (E_instrument) | setup | required | F30 | facts available |
+| software and versions (E_software) | setup | required | F31, F3, F4 | facts available |
+| number of repetitions / replicates and how results are aggregated (E_repeats) | control | required | F16 | facts available |
+| control groups (positive/negative/vehicle) (E_controls) | control | required | - | no structured fact - read the material text, then cite [[SRC: file:line]] or add a GAP |
+| evaluation metrics / measured outcomes (E_metric) | control | required | - | materials silent (only_mentioned_in_text) - write [[GAP: Define each metric (and on which split / at which ...]] |
+| statistical test / uncertainty estimate (E_stats) | control | recommended | F1, F6, F7, F2 | facts available |
+| data availability / access (E_data_access) | repro | recommended | - | materials silent (missing) - write [[GAP: How can readers obtain the data (URL/DOI, license,...]] |
+| limitations tied to concrete failure scenarios (E_limits) | repro | required | - | no structured fact - read the material text, then cite [[SRC: file:line]] or add a GAP |
 
 ## Files
 - `analysis.R` — code, 10 lines, 7 facts

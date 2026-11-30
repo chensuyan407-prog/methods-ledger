@@ -1,6 +1,22 @@
-# Facts for case `dev_sim_water` (methods-ledger 0.1.0)
+# Facts for case `dev_sim_water` (methods-ledger 0.1.1)
 profile: **simulation** · target language: **zh** · 44 facts from 5 files · 1 conflicts · 4 gaps/questions
 Cite a fact in the draft as `[[F12]]` right after the sentence part it supports (several: `[[F12,F30]]`).
+
+## Elements the chapter must cover (one clause each; `[[GAP: ...]]` where the materials are silent)
+| element | category | level | citable facts | material status |
+|---|---|---|---|---|
+| 有序步骤（每步输入→操作→输出） (E_steps) | steps | required | (pipeline stages below) | facts available |
+| 模拟体系与模型（规模、力场/泛函） (E_system) | data | required | F33, F34, F4 | facts available |
+| 操作条件（含单位） (E_conditions) | params | required | F6, F10, F43, F11, F8, F40, F13 | facts available |
+| 硬件（设备型号与数量） (E_hardware) | setup | required | F35, F15 | facts available |
+| 软件及版本 (E_software) | setup | required | F19, F32 | facts available |
+| 随机种子 (E_seed) | repro | required | F7 | facts available |
+| 重复次数/平行样数及结果汇总方式 (E_repeats) | control | required | F44 | facts available |
+| 评价指标/测量结局 (E_metric) | control | required | - | materials silent (only_mentioned_in_text) - write [[GAP: 请定义各评价指标（在哪个数据子集、哪个检查点上计算）。...]] |
+| 统计检验/不确定度估计 (E_stats) | control | recommended | - | materials silent (missing) - write [[GAP: 比较结论基于何种统计检验或不确定度估计（检验方法、显著性水平、多重校正）？...]] |
+| 代码版本与运行命令 (E_code) | repro | required | F20 | facts available |
+| 数据获取方式 (E_data_access) | repro | recommended | - | materials silent (missing) - write [[GAP: 读者如何获取数据（URL/DOI、许可、访问限制）？...]] |
+| 落到具体失效场景的限制条件 (E_limits) | repro | required | - | no structured fact - read the material text, then cite [[SRC: file:line]] or add a GAP |
 
 ## Files
 - `case.json` — case, 4 lines, 0 facts

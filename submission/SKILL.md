@@ -3,34 +3,42 @@ name: methods-ledger
 description: Writes or completes the Methods / Experiments section (方法与实验章节) of a paper, thesis or report from scattered research materials - configs (YAML/JSON/TOML/INI/mdp/INCAR/LAMMPS), code (argparse defaults, seeds, splits, optimizers), run logs, requirements/conda files, data cards, CSV tables, lab notes, old drafts (md/txt/docx/pdf). Scripts extract every parameter, setting, dataset/split, baseline and reproducibility item with file:line provenance, flag conflicting values across sources and missing elements, then check the agent's draft sentence by sentence - every number, version, model/GPU name and command must trace to a material line, cited values must match, conflicts must be marked for the author, six element groups (steps, setup, parameters, data/splits, controls/evaluation, reproducibility/limitations) must be covered or marked as gaps, and limitations must name concrete failure conditions. Outputs an editable chapter (Markdown + DOCX + PDF/PNG preview), a sourced parameter table, a fact map, an author question list and result.json. Use for 写方法章节, 实验设置, 参数表, 复现说明, methods section, experimental setup, reproducibility checklist. Do not use for literature reviews, results/discussion interpretation or language-only polishing.
 ---
 
-# methods-ledger (v0.1.0)
+# methods-ledger (v0.1.1)
 
 You write the chapter; the scripts find the facts and check that the chapter says only what the materials say.
-Python 3.8+ standard library (PyMuPDF optional: PDF materials and the PDF/PNG preview). `SKILL_DIR` = the folder that
-contains this SKILL.md, wherever it is installed. Paths below use the evaluator layout (`/input`, `/app/work`, `/app/output`).
+Python 3.8+ standard library (PyMuPDF optional: PDF materials and the PDF/PNG preview).
+`SKILL_DIR` = the directory this SKILL.md was read from - on the platform `/skills/weekly-skill`; if you are unsure,
+`ls /skills/*/SKILL.md` (or `ls "$SKILL_DIR"`) and use the directory you actually read this file from. Never guess a
+path such as `/app/submission`. Call the scripts with `python3` (use `python` only if the image has no `python3`) and
+always pass `--case`/`--out`/`--work`; the defaults below assume the evaluator layout (`/input`, `/app/work`, `/app/output`).
 
 ## Workflow (6-12 model requests; a valid result.json exists after step 1)
 
 1. **Extract** (seconds):
    ```bash
-   python $SKILL_DIR/scripts/ml_extract.py --case /input/case.json --out /app/output --work /app/work
+   python3 "$SKILL_DIR/scripts/ml_extract.py" --case /input/case.json --out /app/output --work /app/work
    ```
    Prints case_id, contract fields, target language (zh/en, from task; override `--lang`), domain profile
    (ml | wetlab | simulation | stats | generic; override `--profile`), each file's class and fact count, conflicts.
    Writes `work/facts.md` (read this), `work/facts.json`, `work/draft.md` (heading skeleton), `work/agent.json`, and a
-   provisional `output/result.json` (status partial).
+   provisional `output/result.json` while the draft is still empty (re-running extract never downgrades a written chapter).
 2. **Read** `task.md`/case requirements (audience, language, section numbering, what to include) and `work/facts.md`:
-   facts by category with ids, logged series, numeric lines of notes/logs, pipeline commands, **conflicts (C#)**, **gaps (G#)**.
-   Open a material file only when facts.md is not enough (e.g. to understand the order of stages).
-3. **Write `work/draft.md`** in the target language (rules below). Tag right after the clause a fact supports.
+   the **elements the chapter must cover** table (one row per required element, the fact ids that can support it and
+   whether the materials are silent), facts by category with ids, logged series, numeric lines of notes/logs, pipeline
+   commands, **conflicts (C#)**, **gaps (G#)**. Open a material file only when facts.md is not enough (e.g. to
+   understand the order of stages).
+3. **Write `work/draft.md`** in the target language (rules below): one clause per element of that table, tag right after
+   the clause a fact supports. A required element the materials do not document gets `[[GAP: ...]]` - never silently
+   dropped, never filled with a plausible default.
 4. **Build + check**:
    ```bash
-   python $SKILL_DIR/scripts/ml_build.py --work /app/work --out /app/output
+   python3 "$SKILL_DIR/scripts/ml_build.py" --work /app/work --out /app/output
    ```
-   Exit 1 = FAILs remain (outputs are written anyway, status partial). Every FAIL names the line, the token and the
-   candidate facts.
-5. **Fix every FAIL** and rebuild (idempotent). Read warnings; fix the ones that are real. Stop after 3 rounds or when
-   the budget is short - the last build is always a usable, honestly labelled result.
+   Exit 1 = FAILs remain (outputs are written anyway). Every FAIL names the line, the token and the candidate facts.
+5. **Fix every FAIL** and rebuild (idempotent). Fix the fact or add the missing clause/GAP; do not reword around a check
+   (renaming a statistical term, deleting a failed clause or softening a claim is a worse chapter, not a fix). Read
+   warnings; fix the ones that are real. Stop after 3 rounds or when the budget is short - the last build is always a
+   usable, honestly labelled result.
 
 ## Tags in draft.md
 
@@ -55,10 +63,14 @@ question open for the author. `accept` silences one finding (`CODE@unit`; warnin
   ratio, split method and seed, which subset is used for what); controls (baselines with implementation/version, same data /
   same budget or not, metrics and on which split, checkpoint selection, repetitions, statistics); reproducibility (commit,
   exact commands, seeds, environment, data access) and limitations. Missing in the materials -> `[[GAP: ...]]`, never silence.
+- **Not reported (缺参数)**: a value the chapter needs but no material states is *not* invented and *not* omitted. Write the
+  clause with `[[GAP: ...]]`; the generated parameter table lists such items with status `not_reported` (value 材料未记录 /
+  not reported) and result.json carries the same list under `not_reported`. One clearly marked not-reported item scores better
+  than a guessed number.
 - **Accurate (写得准)**: copy values exactly as the run used them. Precedence when sources disagree: run log > command line >
   environment file > config > code default > notes - but a disagreement is still a conflict: write the value you use with
   `[[CONFIRM: C# ...]]`. Never "round off" (2e-5 is not 1e-5), never fill a plausible default (no "Adam β=(0.9,0.999)" unless
-  a material says it), keep each value with its own condition (val vs test, baseline vs proposed model, stage 1 vs stage 2).
+  a material says so), keep each value with its own condition (val vs test, baseline vs proposed model, stage 1 vs stage 2).
 - **Reproducible (做得着)**: steps as a numbered list, one operation per step, each with input -> operation -> output / decision
   rule; commands copied verbatim from logs/scripts in a code block (the checker rejects commands that are not in the materials);
   name seeds for training and for data splitting separately.
@@ -84,16 +96,18 @@ D00 empty draft.
 
 ## Outputs (`/app/output`)
 
-`result.json` (case_id, every contract field, status, status_reason, sources with SHA-256, checks, coverage, needs_confirmation,
-conflicts, uncertainty, change_records, parameters, repro_checklist) · `methods.md` (clean, editable) · `methods_annotated.md|.html`
-(every claim with its source) · `methods.docx` + `methods_preview.pdf` + `methods_preview.png` · `param_table.csv|.md`
-(name, value, unit, applies to, source, status) · `fact_map.json` (per sentence: facts, numbers and how each was matched) ·
-`questions.md` (gaps, conflicts, draft GAP/CONFIRM items as a checklist) · `check_report.json` · `review.md`.
-Contract fields are filled by name (methods/section/text -> chapter, param -> table rows, source/evidence -> fact map,
+`result.json` is conclusion first: `case_id`, `summary` (one-paragraph conclusion: coverage, parameter rows, conflicts, open
+questions, status), then every `output_contract` field, then `status`, `status_reason`, `not_reported`, `uncertainty`, and the
+diagnostics (`checks`, `sources`, `change_records`, `repro_checklist`, `facts_cited`). `artifacts` and `preview` are relative
+file names, so the deliverables can be found from the result alone. Also written: `methods.md` (clean, editable) ·
+`methods_annotated.md|.html` (every claim with its source) · `methods.docx` + `methods_preview.pdf` + `methods_preview.png` ·
+`param_table.csv|.md` (name, value, unit, applies to, source, status incl. `not_reported`) · `fact_map.json` (per sentence: facts,
+numbers and how each was matched) · `questions.md` (gaps, conflicts, draft GAP/CONFIRM items as a checklist) · `check_report.json` ·
+`review.md`. Contract fields are filled by name (methods/section/text -> chapter, param -> table rows, source/evidence -> fact map,
 gap/question/confirm -> questions, conflict, uncertainty, change/diff, repro, limitation, dataset, baseline/control, setup, steps);
-set `fields` in agent.json for anything else. Status: `success` = draft present and no FAIL; `partial` = FAILs left or no draft; `failed` = nothing readable.
-Only unresolved FAIL checks lower the status: GAP, CONFIRM and open author questions are listed in result.json, never
-counted against it. Never edit result.json by hand.
+set `fields` in agent.json for anything else. Status: `success` = draft present and no unresolved FAIL; `partial` = FAILs left
+or no draft; `failed` = nothing readable. Only unresolved FAIL checks lower the status: a GAP, a CONFIRM or an open author
+question is listed in result.json and questions.md, never counted against the chapter. Never edit result.json by hand.
 
 ## Failure handling
 

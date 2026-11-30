@@ -16,8 +16,8 @@
  "execution": {
   "log_path": "execution/run.log",
   "exit_code": 0,
-  "ran_at": "2026-11-30T10:52:28.833580Z",
-  "wall_time_s": 34.01,
+  "ran_at": "2026-11-30T11:01:26.820629Z",
+  "wall_time_s": 32.98,
   "ran_by": "agent",
   "artifacts": [
    {
@@ -25,7 +25,7 @@
     "path": "execution/results/metrics.json",
     "type": "metric",
     "format": "json",
-    "checksum_sha256": "81d2ed00952c5d2936b770113b04aaa3c659274e8187420d3d244aa7d9e9d156"
+    "checksum_sha256": "a4dbc45b76be25cb97a0eab8e664440725708949dd33766ba1ae8244555fa47e"
    },
    {
     "id": "metrics_holdout_at_freeze",
@@ -46,7 +46,7 @@
     "path": "execution/results/eval_rows.json",
     "type": "data",
     "format": "json",
-    "checksum_sha256": "f22b171ceba13ac96836d13374f49c9d3d2d9cc8778e539d437434b517c76fd3"
+    "checksum_sha256": "0e48122c1f54fe5da2cbf510439c5f14685af20bf5d8895cf1f7a0e723adb7f2"
    },
    {
     "id": "eval_rows_holdout_at_freeze",
@@ -67,42 +67,42 @@
     "path": "execution/results/fresh_run/run.log",
     "type": "log",
     "format": "text",
-    "checksum_sha256": "9ef60a6eba9766b70f8cb7623b3dc8da96f1fd22e5b27668b2d7cde594ebd2c2"
+    "checksum_sha256": "983324a88b2cc7eab7d9a828c4b734cc73d8b60844585001bd347d8914217704"
    },
    {
     "id": "fresh_run_result",
     "path": "execution/results/fresh_run/output/result.json",
     "type": "data",
     "format": "json",
-    "checksum_sha256": "6ab67e901bcbb6f68dcbb342e2eba0b1f8b630f966f884fd39555109201ceb6c"
+    "checksum_sha256": "48a9f3555aa77d435195b2cd0e352c026a5865f7c12684e4c1dea3ac8af06889"
    },
    {
     "id": "fresh_run_preview",
     "path": "execution/results/fresh_run/output/methods_preview.png",
     "type": "figure",
     "format": "png",
-    "checksum_sha256": "9b8b33295ac4687efe181b92d476773986111b254a4e07641ac4202c60686052"
+    "checksum_sha256": "297dd3f3ac3226c8ac358c80e9cb2c74b1483b3cc9e1427276cd3995ee624171"
    },
    {
     "id": "dev_ml_result",
     "path": "execution/results/cases/dev_ml/output/result.json",
     "type": "data",
     "format": "json",
-    "checksum_sha256": "e594120961a14e1d085e198cdf4ae078405431de9a747531c0be97a72605c5f4"
+    "checksum_sha256": "2c387555faadf508150d07019184eca33587057291ed24fba1953c6660984667"
    },
    {
     "id": "dev_ml_methods",
     "path": "execution/results/cases/dev_ml/output/methods.md",
     "type": "data",
     "format": "md",
-    "checksum_sha256": "929ae24eae22c4c175fada0f94c8b41177043222845cd957c69049f90fda085b"
+    "checksum_sha256": "8561f0ea260f86e273187abf4f0b212898b7e04a659ff199a757f0be46df7f2b"
    },
    {
     "id": "dev_ml_param_table",
     "path": "execution/results/cases/dev_ml/output/param_table.csv",
     "type": "data",
     "format": "csv",
-    "checksum_sha256": "5d23f1d48ff86caf69b9d9e6b43306aac56c73164adec73171928373974e19d3"
+    "checksum_sha256": "368b3423d33db7c01ca4f799b975bb1e533c048057361850b774a020f71350f1"
    },
    {
     "id": "dev_ml_questions",
@@ -116,28 +116,28 @@
     "path": "execution/results/cases/dev_ml/output/methods_preview.png",
     "type": "figure",
     "format": "png",
-    "checksum_sha256": "e7e120aadeda41d1af56da4f1c624e5183cec7565b2c2d865f932354b7b9806f"
+    "checksum_sha256": "3653d2ecb8100c0e87bf87bbf4381f2ab38c8189fa20f23fdceaaa482b6afa16"
    },
    {
     "id": "dev_sim_result",
     "path": "execution/results/cases/dev_sim/output/result.json",
     "type": "data",
     "format": "json",
-    "checksum_sha256": "bb8736b17136c6ad555bb713e9163b2a6704126e4d070c06585693ad2fe44510"
+    "checksum_sha256": "c8acaaf691457571d3a170e561263e6d603dd6da786e8e4538ddd31b6c0942a9"
    },
    {
     "id": "dev_sim_methods",
     "path": "execution/results/cases/dev_sim/output/methods.md",
     "type": "data",
     "format": "md",
-    "checksum_sha256": "12d1060bd68830fcff75f5b48bb6700789c9eb9aee702d9688d41d35d58cd1cc"
+    "checksum_sha256": "192432e56b7e1764da952ef68d8c0f1e9102ed4440a5ff4c49c5c1c8ca7e56d0"
    },
    {
     "id": "dev_sim_param_table",
     "path": "execution/results/cases/dev_sim/output/param_table.csv",
     "type": "data",
     "format": "csv",
-    "checksum_sha256": "aa7c55cbb91121f1413e7d7e71c444af374c21860c1d9b8f6fd5ed4b9c9ad794"
+    "checksum_sha256": "663c0411a421184ec5b419104c2f9659182b212bf70b5e04173cb527816ebd0b"
    },
    {
     "id": "dev_sim_questions",
@@ -151,28 +151,28 @@
     "path": "execution/results/cases/dev_sim/output/methods_preview.png",
     "type": "figure",
     "format": "png",
-    "checksum_sha256": "fd669579e1212e832c29a5785abdb9e87533aed84e16445a38e989a74e01ea80"
+    "checksum_sha256": "1261e22e637910c8160576103be17c05cfd07b953bab0f6764ffa1ec8ae272b1"
    },
    {
     "id": "dev_wetlab_result",
     "path": "execution/results/cases/dev_wetlab/output/result.json",
     "type": "data",
     "format": "json",
-    "checksum_sha256": "d8b564ce77befb4eac3619c3217ca00221cfdbbd7992fd79135496fe74678952"
+    "checksum_sha256": "d657fd362bf78d0a2dc42abdd1d5aec6c126f8ec9fa0e9dad96489106a4b647a"
    },
    {
     "id": "dev_wetlab_methods",
     "path": "execution/results/cases/dev_wetlab/output/methods.md",
     "type": "data",
     "format": "md",
-    "checksum_sha256": "5172edb2a75932f531601473dbc9226e802f523034b7717b434bd081b30e6b0d"
+    "checksum_sha256": "993479218d4dc49c1a1dc377831b7feaae44efabd0388a75cbf4cb6827084e23"
    },
    {
     "id": "dev_wetlab_param_table",
     "path": "execution/results/cases/dev_wetlab/output/param_table.csv",
     "type": "data",
     "format": "csv",
-    "checksum_sha256": "b588317f71e8c6bd2908bcfec980d8019332b3f643d17ce637e1c206d8ea6e10"
+    "checksum_sha256": "ee9dd28527599b773f038fd599d0679340260a5119de8a5706dcd778c646df65"
    },
    {
     "id": "dev_wetlab_questions",
@@ -193,21 +193,21 @@
     "path": "execution/results/cases/ho_nlp_en/output/result.json",
     "type": "data",
     "format": "json",
-    "checksum_sha256": "4d86b29b74af833a7b31f1bef165ab543b5f625fa0f700a124e6d9bcb0301e50"
+    "checksum_sha256": "135a5d35e6679668159cfa5b7a33d9da38518b63292656db71954c5453a4810c"
    },
    {
     "id": "ho_nlp_en_methods",
     "path": "execution/results/cases/ho_nlp_en/output/methods.md",
     "type": "data",
     "format": "md",
-    "checksum_sha256": "9bd80a5f5ce6c59bea4dcf29ff4ae50ddcd92d8fef9d3ba0a99602a7e119c54a"
+    "checksum_sha256": "56037023190dc389d9d79d4ba9aee28e4c90b23296299da11cd402856d9c0918"
    },
    {
     "id": "ho_nlp_en_param_table",
     "path": "execution/results/cases/ho_nlp_en/output/param_table.csv",
     "type": "data",
     "format": "csv",
-    "checksum_sha256": "f371ad5049e32282c3aae96e09911058597d736173ef5aeee84ee8b2a2d86d6c"
+    "checksum_sha256": "cccf5bca54cbe2b9d08d70e9173c506f1be8f2991a65d36de1458f36c39eb538"
    },
    {
     "id": "ho_nlp_en_questions",
@@ -228,21 +228,21 @@
     "path": "execution/results/cases/ho_stats/output/result.json",
     "type": "data",
     "format": "json",
-    "checksum_sha256": "df53ece2d36051a730ee487f1d4c6cb6fd2664e35ee2753152adef248f686191"
+    "checksum_sha256": "cb41971237437efa29654e356ac8d4974a96829b19c37cca0fa16ae1dccb3498"
    },
    {
     "id": "ho_stats_methods",
     "path": "execution/results/cases/ho_stats/output/methods.md",
     "type": "data",
     "format": "md",
-    "checksum_sha256": "38c2adc85ff7369eb26ae3061900b33d86aa3e0d96b8e24b3659ccadfd14a289"
+    "checksum_sha256": "c5a4542bfbf98a05a886b7a53a976d54757348952d89a6e66cab0db389c788f1"
    },
    {
     "id": "ho_stats_param_table",
     "path": "execution/results/cases/ho_stats/output/param_table.csv",
     "type": "data",
     "format": "csv",
-    "checksum_sha256": "dbb5cc5cb89e2c500b59d2d4f935d653ae2dc13c4237cc3a069f487a4a6be8bb"
+    "checksum_sha256": "eae62072b0f2164448a8e25f6badbd04058edb7bc06a3252da12079568813461"
    },
    {
     "id": "ho_stats_questions",
@@ -256,7 +256,7 @@
     "path": "execution/results/cases/ho_stats/output/methods_preview.png",
     "type": "figure",
     "format": "png",
-    "checksum_sha256": "2f18fed18881add2df8e561a4cdea51aa510e431f0d3d4d6d5687657de2b5566"
+    "checksum_sha256": "2d35b55608282d8fa5047a65749446736ce511514578198bf51bd544541026f9"
    }
   ]
  },

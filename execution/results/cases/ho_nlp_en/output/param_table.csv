@@ -27,3 +27,6 @@ model / architecture,model,control,roberta-large,,model,conf/full_ft.yaml:3,F60,
 code version / commit,code_version,repro,bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c,,-,run_glue.py:10,F32,code,cited in text; other values: README.md:2=4be1d0e; conf/lora.yaml:3=main
 random seed,seed,repro,$SEED,,-,launch.sh:3,F11,cli,cited in text; other values: results.csv:2=1; results.csv:3=2; results.csv:4=3
 random seed,seed,repro,1,,val,README.md:2,F2,doc_kv,cited in text
+number of repetitions / replicates and how results are aggregated,E_repeats,control,not reported,-,-,-,,none,not_reported
+baselines with versions and same-budget conditions,E_baseline,control,not reported,-,-,-,,none,not_reported
+evaluation metrics / measured outcomes,E_metric,control,not reported,-,-,-,,none,not_reported

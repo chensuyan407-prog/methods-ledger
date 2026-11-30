@@ -1,4 +1,4 @@
-# methods-ledger 0.1.0 — Methods / Experiments section writer with source checking
+﻿# methods-ledger 0.1.1 — Methods / Experiments section writer with source checking
 
 Skill for 写作09｜方法与实验章节写作. It turns scattered research materials (configs, code, run logs, environment
 files, data cards, notebooks, tables, lab notes, old drafts) into an editable Methods/Experiments chapter in which
@@ -66,12 +66,15 @@ the tagged facts (T02 otherwise), numbers in untagged text must still trace some
 
 | field / file | content |
 |---|---|
+| `case_id`, `summary` | `summary` is the conclusion, first in the file after the case id: required elements covered or marked, parameter rows, `not_reported` count, conflicts, open questions, status |
 | `case_id`, `status`, `status_reason` | `success` = draft present, no FAIL (open author questions listed); `partial` = FAILs left / no draft / provisional; `failed` = nothing readable |
 | contract fields | filled by name: chapter text, parameter rows, fact map, questions, conflicts, uncertainty, change records, repro checklist, limitations, datasets, controls, setup, steps, summary, files; anything else via `agent.json` `fields` (unmapped fields are `null` and listed in `uncertainty`) |
+| `not_reported` | every required parameter/condition the materials do not state: element, label, author question. Same items appear in the parameter table with status `not_reported` - nothing invented, nothing silently dropped |
+| `artifacts`, `preview` | relative file names (never absolute), so the deliverables are findable from result.json alone; `preview` = `{png, pdf, note}` |
 | `sources` | every material file: class, SHA-256, bytes, number of facts, reading problems |
 | `checks` | fail/warn counts, fail items, coverage per element (`covered` / `marked_gap` / `missing`), limitation stats, pipeline stages described |
 | `needs_confirmation` | gaps (G#), conflicts (C#, with the agent's choice if any), every GAP/CONFIRM written in the draft |
-| `parameters` | name (en/zh), canonical key, value, unit, applies to, source file:line, fact id, source kind, status (cited / conflict / not used; other values) |
+| `parameters` | name (en/zh), canonical key, value, unit, applies to, source file:line, fact id, source kind, status (cited / conflict / not used / `not_reported`; other values) |
 | `change_records` | sentence diff against an old draft found among the materials; build history (fails/warns per build) |
 | `repro_checklist` | code version, commands, Python/PyTorch/CUDA/other software, hardware, seeds, dataset + version, data access, container: found? values, sources, cited? |
 | files | `methods.md`, `methods_annotated.md/.html`, `methods.docx`, `methods_preview.pdf/.png`, `param_table.csv/.md`, `fact_map.json`, `questions.md`, `check_report.json`, `review.md` |
@@ -110,7 +113,7 @@ drafts (`tests/run_eval.py`).
 | planted defects caught (FAIL) | 58/60 | 39/40 | 39/40 | 97/100 |
 | baseline B1: grep every number/version in the materials | 35/60 | 17/40 | 17/40 | 52/100 |
 | baseline B2: checklist/coverage only | 21/60 | 14/40 | 14/40 | 35/100 |
-| robustness checks | | | | 13/13 |
+| robustness checks | | | | 15/15 |
 
 Planted defects by type (all 5 cases, final): wrong value 29/29 (grep 25), invented number 9/10 (grep 10),
 unmarked conflict 5/5 (grep 1), missing element 30/31 (checklist-only 30), boilerplate limitations 5/5, fabricated command
@@ -155,4 +158,4 @@ Fresh-directory run (`execution/results/fresh_run`): only `submission/` copied t
 robustness checks in ~30 s. `python scripts/ml_build.py` on the agent's draft is the per-case self-check; `review.md` lists
 every finding.
 
-Maintainer: chensuyan407 (GitHub chensuyan407-prog). Licence: MIT. Version 0.1.0 (2026-11-23).
+Maintainer: chensuyan407 (GitHub chensuyan407-prog). Licence: MIT. Version 0.1.1 (2026-11-30).

@@ -1,6 +1,23 @@
-# Facts for case `ho_stats_sleep` (methods-ledger 0.1.0)
+# Facts for case `ho_stats_sleep` (methods-ledger 0.1.1)
 profile: **stats** · target language: **zh** · 31 facts from 5 files · 1 conflicts · 8 gaps/questions
 Cite a fact in the draft as `[[F12]]` right after the sentence part it supports (several: `[[F12,F30]]`).
+
+## Elements the chapter must cover (one clause each; `[[GAP: ...]]` where the materials are silent)
+| element | category | level | citable facts | material status |
+|---|---|---|---|---|
+| 有序步骤（每步输入→操作→输出） (E_steps) | steps | required | - | materials silent (missing) - write [[GAP: 请确认各处理阶段的先后顺序及每一步的产出。...]] |
+| 数据集名称与来源 (E_dataset) | data | required | F9, F10, F17 | facts available |
+| 数据集版本/发布号/快照日期 (E_dataset_version) | data | required | F22 | facts available |
+| 划分规模/比例与划分方式 (E_split) | data | required | - | materials silent (missing) - write [[GAP: 请给出训练/验证/测试集规模（或比例）、划分方式（随机/分层/官方）及划分种子。...]] |
+| 预处理/筛选 (E_preproc) | data | recommended | F27, F28 | facts available |
+| 软件及版本 (E_software) | setup | required | F4, F5, F6 | facts available |
+| 随机种子 (E_seed) | repro | required | F1, F7 | facts available |
+| 对照组（阳性/阴性/溶剂对照） (E_controls) | control | required | - | materials silent (missing) - write [[GAP: 每个条件同时设置了哪些对照组？...]] |
+| 评价指标/测量结局 (E_metric) | control | required | - | materials silent (only_mentioned_in_text) - write [[GAP: 请定义各评价指标（在哪个数据子集、哪个检查点上计算）。...]] |
+| 统计检验/不确定度估计 (E_stats) | control | recommended | F2, F3 | facts available |
+| 代码版本与运行命令 (E_code) | repro | required | - | materials silent (only_mentioned_in_text) - write [[GAP: 请给出代码提交号/标签及复现报告数值的确切命令。...]] |
+| 数据获取方式 (E_data_access) | repro | recommended | - | materials silent (missing) - write [[GAP: 读者如何获取数据（URL/DOI、许可、访问限制）？...]] |
+| 落到具体失效场景的限制条件 (E_limits) | repro | required | - | no structured fact - read the material text, then cite [[SRC: file:line]] or add a GAP |
 
 ## Files
 - `analysis.R` — code, 10 lines, 8 facts

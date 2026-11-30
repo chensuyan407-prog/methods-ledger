@@ -1,4 +1,4 @@
-# methods-ledger 0.1.0 — submission bundle for 写作09｜方法与实验章节写作
+﻿# methods-ledger 0.1.0 — submission bundle for 写作09｜方法与实验章节写作
 
 Agent Skill that writes or completes the **Methods / Experiments section** (方法与实验章节) from scattered materials —
 configs, code, run logs, environment files, data cards, notebooks, CSV tables, lab notes, old drafts — so that every number,
@@ -32,7 +32,7 @@ python src/reproduce.py        # optional: pip install pymupdf (PDF materials an
 | baseline: grep numbers/versions in the materials | 35/60 | 17/40 | 52/100 |
 | baseline: checklist coverage only | 21/60 | 14/40 | 35/100 |
 | gold drafts without FAIL | 3/3 | 0/2 | 5/5 |
-| robustness checks | | | 13/13 |
+| robustness checks | | | 15/15 |
 
 The held-out set was changed by post-freeze fixes (placeholder/per-row seeds and baseline configs no longer reported as
 conflicts; survey counts, R `alpha`, imputation counts extracted); both numbers are kept. Details and concrete limits:

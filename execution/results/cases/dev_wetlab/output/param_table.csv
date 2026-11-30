@@ -12,3 +12,4 @@ significance level,alpha_level,control,0.05,,-,analysis.R:9,F2,code,cited in tex
 repetitions / replicates,n_runs,control,3,,-,notebook_2024-05.txt:4,F16,doc_kv,cited in text
 statistical test,statistical_test,control,one-way ANOVA,,-,analysis.R:7,F6,code,cited in text; other values: analysis.R:7=Dunnett; analysis.R:8=aov
 random seed,seed,repro,7,,set,analysis.R:3,F5,code,cited in text
+evaluation metrics / measured outcomes,E_metric,control,not reported,-,-,-,,none,not_reported

@@ -7,7 +7,7 @@
   "ho_nlp_en",
   "ho_stats"
  ],
- "seconds": 33.1,
+ "seconds": 32.0,
  "extraction": {
   "fact_recall": 0.9213,
   "facts_expected": 127,
@@ -107,8 +107,8 @@
   }
  },
  "robustness": {
-  "n": 13,
-  "passed": 13,
+  "n": 15,
+  "passed": 15,
   "failed": []
  }
 }

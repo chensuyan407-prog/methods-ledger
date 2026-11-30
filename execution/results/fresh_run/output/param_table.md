@@ -11,3 +11,8 @@
 | software (xgboost) | 2.0.3 | - | - | model.ipynb:14 (F10) | cited in text |
 | evaluation metric | roc_auc_score | - | - | model.ipynb:12 (F18) | cited in text; other values: metrics.csv:2=auc_cv_mean; metrics.csv:3=auc_cv_sd; metrics.csv:4=auc_test |
 | random seed | 11 | - | - | xgb_params.json:7 (F24) | cited in text |
+| dataset name and source | not reported | - | - | not in materials | not_reported |
+| dataset version / release / snapshot date | not reported | - | - | not in materials | not_reported |
+| number of repetitions / replicates and how results are aggregated | not reported | - | - | not in materials | not_reported |
+| baselines with versions and same-budget conditions | not reported | - | - | not in materials | not_reported |
+| code version and run commands | not reported | - | - | not in materials | not_reported |

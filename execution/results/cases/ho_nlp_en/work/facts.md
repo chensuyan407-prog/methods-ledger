@@ -1,6 +1,27 @@
-# Facts for case `ho_nlp_sst2` (methods-ledger 0.1.0)
+# Facts for case `ho_nlp_sst2` (methods-ledger 0.1.1)
 profile: **ml** · target language: **en** · 83 facts from 8 files · 2 conflicts · 6 gaps/questions
 Cite a fact in the draft as `[[F12]]` right after the sentence part it supports (several: `[[F12,F30]]`).
+
+## Elements the chapter must cover (one clause each; `[[GAP: ...]]` where the materials are silent)
+| element | category | level | citable facts | material status |
+|---|---|---|---|---|
+| ordered procedure (input -> operation -> output per step) (E_steps) | steps | required | (pipeline stages below) | facts available |
+| dataset name and source (E_dataset) | data | required | F33, F82, F58 | facts available |
+| dataset version / release / snapshot date (E_dataset_version) | data | required | F34 | facts available |
+| split sizes/ratios and how they were drawn (E_split) | data | required | F58, F59 | facts available |
+| preprocessing / filtering (E_preproc) | data | recommended | F65, F80 | facts available |
+| model / architecture and initialisation (E_model) | control | recommended | F60, F66 | facts available |
+| optimiser, learning rate, batch size, training length (E_hparams) | params | required | F43, F61, F73, F41, F63, F77, F44, F64 | facts available |
+| hardware (device type and count) (E_hardware) | setup | required | F57, F7, F9, F14, F36 | facts available |
+| software and versions (E_software) | setup | required | F52, F53, F56, F54, F55 | facts available |
+| random seed(s) (E_seed) | repro | required | F2, F11, F16, F19, F21, F23, F25, F27 | facts available |
+| number of repetitions / replicates and how results are aggregated (E_repeats) | control | required | - | materials silent (missing) - write [[GAP: How many independent runs/replicates per condition...]] |
+| baselines with versions and same-budget conditions (E_baseline) | control | required | - | materials silent (only_mentioned_in_text) - write [[GAP: Which baselines (implementation + version) were co...]] |
+| evaluation metrics / measured outcomes (E_metric) | control | required | - | materials silent (only_mentioned_in_text) - write [[GAP: Define each metric (and on which split / at which ...]] |
+| statistical test / uncertainty estimate (E_stats) | control | recommended | - | materials silent (only_mentioned_in_text) - write [[GAP: Which statistical test or uncertainty estimate sup...]] |
+| code version and run commands (E_code) | repro | required | F6, F32, F67, F8, F13 | facts available |
+| data availability / access (E_data_access) | repro | recommended | - | materials silent (missing) - write [[GAP: How can readers obtain the data (URL/DOI, license,...]] |
+| limitations tied to concrete failure scenarios (E_limits) | repro | required | - | no structured fact - read the material text, then cite [[SRC: file:line]] or add a GAP |
 
 ## Files
 - `README.md` — doc, 4 lines, 6 facts

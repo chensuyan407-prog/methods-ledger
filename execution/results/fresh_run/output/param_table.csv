@@ -10,3 +10,8 @@ test fraction,test_size,data,0.25,,test,model.ipynb:5,F12,code,cited in text
 software (xgboost),software,setup,2.0.3,,-,model.ipynb:14,F10,log,cited in text
 evaluation metric,metric,control,roc_auc_score,,-,model.ipynb:12,F18,code,cited in text; other values: metrics.csv:2=auc_cv_mean; metrics.csv:3=auc_cv_sd; metrics.csv:4=auc_test
 random seed,seed,repro,11,,-,xgb_params.json:7,F24,config,cited in text
+dataset name and source,E_dataset,data,not reported,-,-,-,,none,not_reported
+dataset version / release / snapshot date,E_dataset_version,data,not reported,-,-,-,,none,not_reported
+number of repetitions / replicates and how results are aggregated,E_repeats,control,not reported,-,-,-,,none,not_reported
+baselines with versions and same-budget conditions,E_baseline,control,not reported,-,-,-,,none,not_reported
+code version and run commands,E_code,repro,not reported,-,-,-,,none,not_reported

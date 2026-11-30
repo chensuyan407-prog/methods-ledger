@@ -1,6 +1,27 @@
-# Facts for case `dev_ml_textcls` (methods-ledger 0.1.0)
+# Facts for case `dev_ml_textcls` (methods-ledger 0.1.1)
 profile: **ml** · target language: **zh** · 119 facts from 13 files · 1 conflicts · 5 gaps/questions
 Cite a fact in the draft as `[[F12]]` right after the sentence part it supports (several: `[[F12,F30]]`).
+
+## Elements the chapter must cover (one clause each; `[[GAP: ...]]` where the materials are silent)
+| element | category | level | citable facts | material status |
+|---|---|---|---|---|
+| 有序步骤（每步输入→操作→输出） (E_steps) | steps | required | (pipeline stages below) | facts available |
+| 数据集名称与来源 (E_dataset) | data | required | F33, F34, F62, F3 | facts available |
+| 数据集版本/发布号/快照日期 (E_dataset_version) | data | required | F11 | facts available |
+| 划分规模/比例与划分方式 (E_split) | data | required | F9, F12, F106, F108, F62, F63, F64 | facts available |
+| 预处理/筛选 (E_preproc) | data | recommended | F31, F70 | facts available |
+| 模型/结构及初始化 (E_model) | control | recommended | F30, F116, F76 | facts available |
+| 优化器、学习率、批大小、训练长度 (E_hparams) | params | required | F13, F39, F66, F92, F111, F41, F67, F42 | facts available |
+| 硬件（设备型号与数量） (E_hardware) | setup | required | F98, F99 | facts available |
+| 软件及版本 (E_software) | setup | required | F19, F95, F96, F97, F20, F21, F22, F23 | facts available |
+| 随机种子 (E_seed) | repro | required | F15, F29, F47, F69, F94, F113 | facts available |
+| 重复次数/平行样数及结果汇总方式 (E_repeats) | control | required | - | materials silent (missing) - write [[GAP: 每个条件独立运行/平行样多少次？报告的是均值±标准差/标准误还是单次结果？...]] |
+| 基线（含版本）及同预算对照条件 (E_baseline) | control | required | F24, F25, F26, F27 | facts available |
+| 评价指标/测量结局 (E_metric) | control | required | F48, F101 | facts available |
+| 统计检验/不确定度估计 (E_stats) | control | recommended | - | materials silent (missing) - write [[GAP: 比较结论基于何种统计检验或不确定度估计（检验方法、显著性水平、多重校正）？...]] |
+| 代码版本与运行命令 (E_code) | repro | required | F65, F53, F59, F90 | facts available |
+| 数据获取方式 (E_data_access) | repro | recommended | F3, F4, F34 | facts available |
+| 落到具体失效场景的限制条件 (E_limits) | repro | required | - | no structured fact - read the material text, then cite [[SRC: file:line]] or add a GAP |
 
 ## Files
 - `case.json` — case, 12 lines, 0 facts

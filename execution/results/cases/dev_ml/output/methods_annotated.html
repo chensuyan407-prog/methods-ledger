@@ -58,6 +58,7 @@
 <tr><td>代码版本</td><td>9f3c2ab</td><td>-</td><td>-</td><td>logs/train_bert_seed42.log:4 (F65)</td><td>正文已引用</td></tr>
 <tr><td>随机种子</td><td>42</td><td>-</td><td>-</td><td>logs/train_bert_seed42.log:5 (F69)</td><td>正文已引用</td></tr>
 <tr><td>随机种子</td><td>42</td><td>-</td><td>baseline</td><td>configs/baseline_tfidf.yaml:7 (F29)</td><td>正文未使用</td></tr>
+<tr><td>重复次数/平行样数及结果汇总方式</td><td>材料未记录</td><td>-</td><td>-</td><td>材料中未给出</td><td>not_reported</td></tr>
 </table>
 <h2>3.5 对照实验与评价</h2>
 <p>主要评价指标为测试集 macro-F1，同时报告准确率 <sup>[F48: configs/train.yaml:24; F78: logs/train_bert_seed42.log:12]</sup>。BERT 与 TF-IDF 基线使用同一划分的训练集与测试集 <sup>[F53: logs/baseline.log:1; F90: logs/train_bert_seed42.log:1]</sup>；基线未做超参数搜索 <sup>[F17: notes.md:4]</sup>，因此两者的调参预算不同。每个模型只运行了一次（BERT 种子 42）<sup>[F16: notes.md:3; F69: logs/train_bert_seed42.log:5]</sup> <span class='gap'>【待确认：是否补充多种子重复实验并报告均值±标准差？】</span>；未进行统计检验 <span class='gap'>【待确认：是否需要对 BERT 与基线的差异做显著性检验（如配对 bootstrap）？】</span>。</p>

@@ -1,6 +1,24 @@
-# Facts for case `fresh_xgb_credit` (methods-ledger 0.1.0)
+# Facts for case `fresh_xgb_credit` (methods-ledger 0.1.1)
 profile: **generic** · target language: **en** · 24 facts from 4 files · 0 conflicts · 11 gaps/questions
 Cite a fact in the draft as `[[F12]]` right after the sentence part it supports (several: `[[F12,F30]]`).
+
+## Elements the chapter must cover (one clause each; `[[GAP: ...]]` where the materials are silent)
+| element | category | level | citable facts | material status |
+|---|---|---|---|---|
+| ordered procedure (input -> operation -> output per step) (E_steps) | steps | required | - | materials silent (missing) - write [[GAP: Confirm the order of the processing stages and the...]] |
+| dataset name and source (E_dataset) | data | required | - | materials silent (missing) - write [[GAP: Name the dataset and where it was obtained (URL/DO...]] |
+| dataset version / release / snapshot date (E_dataset_version) | data | required | - | materials silent (missing) - write [[GAP: Which dataset version/release (or download date) w...]] |
+| split sizes/ratios and how they were drawn (E_split) | data | required | F12, F15 | facts available |
+| preprocessing / filtering (E_preproc) | data | recommended | - | materials silent (missing) - write [[GAP: Describe preprocessing and filtering (what was rem...]] |
+| software and versions (E_software) | setup | required | F10 | facts available |
+| random seed(s) (E_seed) | repro | required | F24 | facts available |
+| number of repetitions / replicates and how results are aggregated (E_repeats) | control | required | - | materials silent (missing) - write [[GAP: How many independent runs/replicates per condition...]] |
+| baselines with versions and same-budget conditions (E_baseline) | control | required | - | materials silent (missing) - write [[GAP: Which baselines (implementation + version) were co...]] |
+| evaluation metrics / measured outcomes (E_metric) | control | required | F2, F4, F6, F18 | facts available |
+| statistical test / uncertainty estimate (E_stats) | control | recommended | - | materials silent (missing) - write [[GAP: Which statistical test or uncertainty estimate sup...]] |
+| code version and run commands (E_code) | repro | required | - | materials silent (missing) - write [[GAP: Give the code commit/tag and the exact commands to...]] |
+| data availability / access (E_data_access) | repro | recommended | - | materials silent (missing) - write [[GAP: How can readers obtain the data (URL/DOI, license,...]] |
+| limitations tied to concrete failure scenarios (E_limits) | repro | required | - | no structured fact - read the material text, then cite [[SRC: file:line]] or add a GAP |
 
 ## Files
 - `case.json` — case, 2 lines, 0 facts

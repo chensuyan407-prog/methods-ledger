@@ -11,3 +11,7 @@
 显著性水平,alpha_level,control,0.05,,-,analysis.R:8,F3,code,正文已引用
 统计检验,statistical_test,control,glmer,,-,analysis.R:6,F2,code,正文已引用
 随机种子,seed,repro,2023,,set,analysis.R:4,F7,code,正文已引用
+划分规模/比例与划分方式,E_split,data,材料未记录,-,-,-,,none,not_reported
+对照组（阳性/阴性/溶剂对照）,E_controls,control,材料未记录,-,-,-,,none,not_reported
+评价指标/测量结局,E_metric,control,材料未记录,-,-,-,,none,not_reported
+代码版本与运行命令,E_code,repro,材料未记录,-,-,-,,none,not_reported

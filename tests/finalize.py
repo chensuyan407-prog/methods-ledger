@@ -1,4 +1,4 @@
-"""Rerun the evaluation + fresh run, then write execution/run.log, trace/trace.jsonl, arm_manifest.json,
+﻿"""Rerun the evaluation + fresh run, then write execution/run.log, trace/trace.jsonl, arm_manifest.json,
 characterization.json and skills/SKILL.md from the actual outputs.  python tests/finalize.py"""
 import datetime
 import hashlib
@@ -38,7 +38,7 @@ def run(argv, cid):
 
 T0 = time.time()
 ran_at = now()
-add({"step_type": "thought", "title": "Plan", "body": "Rerun the self-evaluation of methods-ledger on all 5 author-written cases (3 dev, 2 held-out written after the code freeze): extraction vs expected facts/conflicts/gaps, gold drafts, 100 planted defects with grep and checklist baselines, 13 robustness checks; then the fresh-directory run from submission/ only; then record metrics, manifest and trace."})
+add({"step_type": "thought", "title": "Plan", "body": "Rerun the self-evaluation of methods-ledger on all 5 author-written cases (3 dev, 2 held-out written after the code freeze): extraction vs expected facts/conflicts/gaps, gold drafts, 100 planted defects with grep and checklist baselines, 15 robustness checks; then the fresh-directory run from submission/ only; then record metrics, manifest and trace."})
 run(["tests/run_eval.py", "--cases", "all", "--out", "execution/results"], "c1")
 m = json.load(open(os.path.join(RES, "metrics.json"), encoding="utf-8"))
 add({"step_type": "observation", "title": "Evaluation", "body": json.dumps({k: m[k] for k in ("extraction", "gold_drafts", "robustness")}, ensure_ascii=False) +
@@ -48,7 +48,7 @@ add({"step_type": "observation", "title": "Fresh run", "body": open(os.path.join
 wall = round(time.time() - T0, 2)
 os.makedirs(os.path.join(ROOT, "execution"), exist_ok=True)
 with open(os.path.join(ROOT, "execution", "run.log"), "w", encoding="utf-8", newline="\n") as fh:
-    fh.write(f"# methods-ledger 0.1.0 self-evaluation, started {ran_at}\n" + "\n".join(log) + f"wall {wall} s\n")
+    fh.write(f"# methods-ledger 0.1.1 self-evaluation, started {ran_at}\n" + "\n".join(log) + f"wall {wall} s\n")
 os.makedirs(os.path.join(ROOT, "skills"), exist_ok=True)
 shutil.copy(os.path.join(ROOT, "submission", "SKILL.md"), os.path.join(ROOT, "skills", "SKILL.md"))
 

@@ -10,7 +10,8 @@ python tests/run_eval.py [--cases dev|holdout|all] [--out execution/results] [--
    B1 naive grep (every number/version string of the draft must occur somewhere in the materials),
    B2 checklist only (section coverage + limitations codes, no value checks).
 4. Robustness runs (missing case.json, empty dir, binary/xlsx, malformed config, huge log, no draft, bad tags,
-   determinism, contract shapes, invalid agent.json, old draft in materials, PDF and DOCX materials).
+   determinism, contract-first result.json with relative artifacts and explicit not_reported rows, contract shapes,
+   invalid agent.json, old draft in materials, PDF and DOCX materials).
 Standard library only (PyMuPDF used if installed)."""
 import argparse
 import copy
@@ -313,6 +314,19 @@ def robustness(tmp_root):
         x.pop("change_records", None)
         x.pop("artifacts", None)
     rec("deterministic_rebuild", json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True), "result.json identical except timestamps/history")
+    # R6b result.json is conclusion first, artifacts are relative, missing material values are explicit
+    d = tempfile.mkdtemp(dir=tmp_root)
+    out2, work2 = run_extract("dev_ml", d)
+    build_with(work2, out2, open(os.path.join(GOLD, "dev_ml.md"), encoding="utf-8").read())
+    r = C.load_json(os.path.join(out2, "result.json"))
+    keys = list(r.keys())
+    first = keys[:2] == ["case_id", "summary"]
+    arts = r.get("artifacts") if isinstance(r.get("artifacts"), dict) else {}
+    rel = bool(arts) and all(v and not os.path.isabs(v) and ":" not in v for v in arts.values())
+    rec("result_contract_first", first and rel, f"first keys {keys[:3]}; {sum(1 for v in arts.values() if os.path.isabs(v))} absolute paths")
+    nr = [x for x in r.get("parameters", []) if x.get("status") == "not_reported"]
+    rec("not_reported_explicit", bool(r.get("not_reported")) and bool(nr) and all(x.get("value") for x in nr),
+        f"{len(nr)} not_reported table rows, {len(r.get('not_reported') or [])} listed under result.json not_reported")
     # R7 contract shapes + invalid agent.json
     d = tempfile.mkdtemp(dir=tmp_root)
     inp = os.path.join(d, "in")

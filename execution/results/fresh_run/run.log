@@ -12,7 +12,7 @@ next: read <tmp>\work\facts.md, write <tmp>\work\draft.md
 $ cp tests/fresh_case/draft.md work/draft.md   (draft written by the agent after reading work/facts.md)
 $ python.exe ml_build.py --work work --out output
 status: success - all checks pass; 17 items await author confirmation
-fails 0  warns 5  facts cited 22  questions 17  preview: pymupdf story, 2 pages
+fails 0  warns 5  facts cited 22  questions 17  preview: {'png': 'methods_preview.png', 'pdf': 'methods_preview.pdf', 'note': 'pymupdf story, 2 pages'}
 warn T05 l.7: cited F18 (metric = roc_auc_score) but its value is not in the sentence
 warn T05 l.21: cited F2 (auc_cv_mean.metric = auc_cv_mean) but its value is not in the sentence
 warn T05 l.21: cited F4 (auc_cv_sd.metric = auc_cv_sd) but its value is not in the sentence
@@ -21,4 +21,4 @@ warn T05 l.21: cited F14 (stratify = y) but its value is not in the sentence
 outputs in <tmp>\output
 
 [exit 0]
-total 0.6 s
+total 0.7 s

@@ -67,6 +67,7 @@ BERT 微调使用 AdamW 优化器，学习率 2e-5 【待作者确认：C1 配�
 | 代码版本 | 9f3c2ab | - | - | logs/train_bert_seed42.log:4 (F65) | 正文已引用 |
 | 随机种子 | 42 | - | - | logs/train_bert_seed42.log:5 (F69) | 正文已引用 |
 | 随机种子 | 42 | - | baseline | configs/baseline_tfidf.yaml:7 (F29) | 正文未使用 |
+| 重复次数/平行样数及结果汇总方式 | 材料未记录 | - | - | 材料中未给出 | not_reported |
 
 
 

@@ -706,11 +706,11 @@ def unit_of(value, context):
 
 
 CAT_ORDER = {"params": 0, "data": 1, "setup": 2, "control": 3, "repro": 4, "steps": 5}
-STATUS_TXT = {"zh": {"cited": "正文已引用", "untagged": "正文出现（未标注）", "unused": "正文未使用", "conflict": "冲突 {c}，待作者确认", "other": "其他取值：{v}"},
-              "en": {"cited": "cited in text", "untagged": "in text (untagged)", "unused": "not used in text", "conflict": "CONFLICT {c} - author to confirm", "other": "other values: {v}"}}
+STATUS_TXT = {"zh": {"cited": "正文已引用", "untagged": "正文出现（未标注）", "unused": "正文未使用", "conflict": "冲突 {c}，待作者确认", "other": "其他取值：{v}", "not_reported": "材料未记录"},
+              "en": {"cited": "cited in text", "untagged": "in text (untagged)", "unused": "not used in text", "conflict": "CONFLICT {c} - author to confirm", "other": "other values: {v}", "not_reported": "not reported"}}
 
 
-def param_rows(facts, conflicts, cited, lang, units):
+def param_rows(facts, conflicts, cited, lang, units, gaps=()):
     T = STATUS_TXT["zh" if lang == "zh" else "en"]
     conf_of = {}
     for c in conflicts:
@@ -744,6 +744,20 @@ def param_rows(facts, conflicts, cited, lang, units):
     for r in rows:
         if r["other_values"] and "CONFLICT" not in r["status"] and "冲突" not in r["status"]:
             r["status"] += "; " + T["other"].format(v="; ".join(r["other_values"][:3]))
+    # Parameters/conditions a methods section needs but the materials do not report: list them with
+    # status not_reported instead of leaving the table silent about them (honest, machine-readable gap).
+    have = {(r["canonical"], r["value"].lower()) for r in rows}
+    for g in gaps or []:
+        if g.get("level") != "required" or g.get("status") not in ("missing", "only_mentioned_in_text"):
+            continue
+        if g.get("category") not in ("params", "setup", "data", "control", "repro"):
+            continue
+        if (g.get("element"), "") in have:
+            continue
+        rows.append({"name": g["label"], "canonical": g.get("element") or "", "category": g["category"],
+                     "value": T["not_reported"], "unit": "-", "applies_to": "-", "source": "-", "fact": "",
+                     "source_kind": "none", "status": "not_reported", "other_values": [], "all_sources": [],
+                     "gap": g["id"], "question": g.get("question", "")})
     return rows
 
 
@@ -751,7 +765,8 @@ def md_table(rows, lang):
     hdr = ["参数", "取值", "单位", "作用对象", "来源", "状态"] if lang == "zh" else ["Parameter", "Value", "Unit", "Applies to", "Source", "Status"]
     L = ["| " + " | ".join(hdr) + " |", "|" + "---|" * len(hdr)]
     for r in rows:
-        L.append("| " + " | ".join(str(x).replace("|", "\\|") for x in [r["name"], r["value"], r["unit"] or "-", r["applies_to"], f"{r['source']} ({r['fact']})", r["status"]]) + " |")
+        src = f"{r['source']} ({r['fact']})" if r.get("fact") else ("材料中未给出" if lang == "zh" else "not in materials")
+        L.append("| " + " | ".join(str(x).replace("|", "\\|") for x in [r["name"], r["value"], r["unit"] or "-", r["applies_to"], src, r["status"]]) + " |")
     return "\n".join(L)
 
 
@@ -1038,7 +1053,7 @@ def build(work, out, provisional=False):
         if it["level"] in ("fail", "warn") and (acc.get(k1) or (it["level"] == "warn" and acc.get(k2))):
             it["accepted"] = acc.get(k1) or acc.get(k2)
             it["level"] = "accepted"
-    rows = param_rows(facts, conflicts, cited, lang, units)
+    rows = param_rows(facts, conflicts, cited, lang, units, gaps)
     table_md = md_table(rows, lang)
     has_pt = any(parse_tags(u["tags"])["param_table"] for u in units)
     draft_for_render = draft_text
@@ -1144,7 +1159,7 @@ def build(work, out, provisional=False):
     uncertainty = []
     for g in gaps:
         if g["level"] == "required" and g["status"] in ("missing", "ambiguous", "only_mentioned_in_text"):
-            uncertainty.append(f"{g['id']}: {g['label']} - {g['status']}")
+            uncertainty.append(f"{g['id']}: {g['label']} - {g['status']} (materials do not report it; kept as not_reported, never filled in)")
     for c in conflicts:
         uncertainty.append(f"{c['id']}: {c['label']} has {len(c['values'])} different values in the materials")
     for fi in state["files"]:
@@ -1152,6 +1167,20 @@ def build(work, out, provisional=False):
             uncertainty.append(f"{fi['path']}: {p}")
     uncertainty += [f"{x['code']} {x['msg']}" for x in warns[:30]]
     uncertainty += problems
+    # values the chapter needs but the materials do not report: named explicitly, never invented
+    nrs = [{"element": r.get("canonical") or "", "label": r["name"], "category": r["category"],
+            "status": "not_reported", "question": r.get("question", ""), "gap": r.get("gap")}
+           for r in rows if r.get("status") == "not_reported"]
+    cov_req = [c for c in cov if c["level"] == "required"]
+    cov_ok = [c for c in cov_req if c["status"] in ("covered", "marked_gap")]
+    if lang == "zh":
+        summary = (f"已生成可编辑的方法与实验章节：六类要素中 {len(cov_ok)}/{len(cov_req)} 项必需要素由材料支撑或显式标注缺口；"
+                   f"参数表 {len(rows)} 行（{len(nrs)} 项材料未记录，标为 not_reported）；{len(conflicts)} 处跨源取值冲突、"
+                   f"{len(open_q)} 条待作者确认；运行状态 {status}。")
+    else:
+        summary = (f"Editable Methods/Experiments chapter delivered: {len(cov_ok)}/{len(cov_req)} required elements are "
+                   f"material-backed or explicitly marked as gaps; {len(rows)} parameter rows ({len(nrs)} not reported); "
+                   f"{len(conflicts)} cross-source conflicts and {len(open_q)} author questions listed; status {status}.")
     files_out = sorted(os.listdir(out)) if os.path.isdir(out) else []
     contract_outputs = {
         "case_id": state["case_id"], "status": status, "methods_text": clean, "parameters": rows, "fact_map": fm_out,
@@ -1159,20 +1188,24 @@ def build(work, out, provisional=False):
         "repro": rc, "limitations": limits_list, "datasets": [r for r in rows if r["category"] == "data"],
         "controls": [r for r in rows if r["category"] == "control"], "setup": [r for r in rows if r["category"] == "setup"],
         "steps": sec(r"step|procedure|pipeline|流程|步骤|方法") or [u["text"] for u in units if u.get("list_item")],
-        "summary": f"{len(content_units)} text units, {len(cited)} facts cited, {len(rows)} parameters, {len(open_q)} questions, status {status}",
+        "summary": summary,
         "files": ["methods.md", "methods_annotated.md", "methods_annotated.html", "methods.docx", "methods_preview.pdf", "methods_preview.png", "param_table.csv", "param_table.md",
                   "fact_map.json", "questions.md", "check_report.json", "review.md", "result.json"],
     }
     mapped, map_notes = map_contract(state, contract_outputs, agent)
     uncertainty += map_notes
-    result = {"case_id": state["case_id"]}
+    # conclusion first: case id, one-paragraph summary, then every output_contract field, then status + diagnostics
+    result = {"case_id": state["case_id"], "summary": summary}
     result.update(mapped)
     result.update({
         "status": status, "status_reason": reason,
+        "not_reported": nrs,
         "skill": {"name": "methods-ledger", "version": C.VERSION},
         "language": lang, "profile": state["profile"],
-        "artifacts": {k: os.path.join(out, k) for k in contract_outputs["files"] if os.path.exists(os.path.join(out, k)) or k == "result.json"},
-        "preview": preview_note,
+        "artifacts": {k: k for k in contract_outputs["files"] if os.path.exists(os.path.join(out, k)) or k == "result.json"},
+        "preview": {"png": "methods_preview.png" if os.path.exists(os.path.join(out, "methods_preview.png")) else None,
+                    "pdf": "methods_preview.pdf" if os.path.exists(os.path.join(out, "methods_preview.pdf")) else None,
+                    "note": preview_note},
         "sources": [{"path": f["path"], "class": f["class"], "sha256": f["sha256"], "bytes": f["bytes"], "facts": f.get("n_facts", 0), "problems": f.get("problems", [])} for f in state["files"]],
         "checks": {"fail": len(fails), "warn": len(warns), "accepted": len([x for x in rep.items if x["level"] == "accepted"]),
                    "fail_items": [f"{x['code']} l.{x.get('line')}: {x['msg']}" for x in fails][:40], "coverage": cov, "limitations": lim, "stages": stages},
@@ -1182,7 +1215,10 @@ def build(work, out, provisional=False):
         "built_at": now(),
     })
     for fdef in state.get("contract", []):
-        result[fdef["name"]] = mapped.get(fdef["name"])
+        nm = fdef["name"]
+        if mapped.get(nm) is None and nm in result:
+            continue  # never null out an already filled field (e.g. a contract named "sources")
+        result[nm] = mapped.get(nm)
     if "status" in [f["name"] for f in state.get("contract", [])]:
         result["status"] = status
     C.dump_json(fm_out, os.path.join(out, "fact_map.json"))

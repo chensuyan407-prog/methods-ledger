@@ -2441,7 +2441,7 @@
   {
    "check": "huge_log_200k_lines",
    "pass": true,
-   "detail": "28.5 s, 527 facts"
+   "detail": "27.0 s, 527 facts"
   },
   {
    "check": "no_draft_partial",
@@ -2457,6 +2457,16 @@
    "check": "deterministic_rebuild",
    "pass": true,
    "detail": "result.json identical except timestamps/history"
+  },
+  {
+   "check": "result_contract_first",
+   "pass": true,
+   "detail": "first keys ['case_id', 'summary', 'methods_section']; 0 absolute paths"
+  },
+  {
+   "check": "not_reported_explicit",
+   "pass": true,
+   "detail": "1 not_reported table rows, 1 listed under result.json not_reported"
   },
   {
    "check": "json_schema_contract_mapped",
