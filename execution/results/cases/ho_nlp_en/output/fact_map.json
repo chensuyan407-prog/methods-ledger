@@ -77,6 +77,11 @@
   ],
   "numbers": [
    {
+    "token": "bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c",
+    "matched": "identifier",
+    "how": "id-tag"
+   },
+   {
     "token": "67349",
     "value": 67349.0,
     "matched": "F37",
@@ -914,10 +919,9 @@
   ],
   "numbers": [
    {
-    "token": "4",
-    "value": 4.0,
-    "matched": "F6",
-    "how": "tag"
+    "token": "4be1d0e",
+    "matched": "identifier",
+    "how": "id-tag"
    }
   ],
   "gaps": [],

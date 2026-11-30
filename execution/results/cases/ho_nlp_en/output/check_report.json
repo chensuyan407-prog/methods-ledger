@@ -54,6 +54,13 @@
   {
    "level": "warn",
    "code": "T05",
+   "msg": "cited F6 (commit = 4be1d0e) but its value is not in the sentence",
+   "unit": "u21",
+   "line": 23
+  },
+  {
+   "level": "warn",
+   "code": "T05",
    "msg": "cited F32 (revision = bcdcba79d07bc864c1c254ccfcedcc) but its value is not in the sentence",
    "unit": "u29",
    "line": 38
@@ -152,8 +159,8 @@
     "u29"
    ],
    "facts_cited": [
-    "F58",
-    "F59"
+    "F59",
+    "F58"
    ]
   },
   {
@@ -197,14 +204,14 @@
     "u29"
    ],
    "facts_cited": [
-    "F63",
-    "F41",
-    "F43",
-    "F79",
-    "F64",
-    "F44",
     "F72",
-    "F61"
+    "F43",
+    "F61",
+    "F41",
+    "F63",
+    "F79",
+    "F44",
+    "F64"
    ]
   },
   {
@@ -221,11 +228,11 @@
     "u26"
    ],
    "facts_cited": [
-    "F36",
+    "F9",
     "F14",
     "F7",
     "F57",
-    "F9"
+    "F36"
    ]
   },
   {
@@ -238,10 +245,10 @@
     "u18"
    ],
    "facts_cited": [
+    "F54",
     "F52",
     "F53",
-    "F55",
-    "F54"
+    "F55"
    ]
   },
   {
@@ -259,12 +266,12 @@
     "u29"
    ],
    "facts_cited": [
-    "F23",
     "F11",
+    "F23",
     "F21",
-    "F19",
+    "F2",
     "F16",
-    "F2"
+    "F19"
    ]
   },
   {
@@ -290,7 +297,7 @@
    "category": "control",
    "label": "baselines with versions and same-budget conditions",
    "level": "required",
-   "status": "covered",
+   "status": "marked_gap",
    "units": [
     "u8",
     "u15",
@@ -339,8 +346,8 @@
    "facts_cited": [
     "F6",
     "F8",
-    "F32",
-    "F13"
+    "F13",
+    "F32"
    ]
   },
   {

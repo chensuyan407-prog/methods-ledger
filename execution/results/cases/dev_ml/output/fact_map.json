@@ -19,14 +19,14 @@
   "text": "数据清洗：输入为原始数据包 thucnews_2016.zip（共 74000 篇文档） ；",
   "facts": [
    {
-    "id": "F60",
+    "id": "F61",
     "value": "data/raw/thucnews_2016.zip",
     "source": "logs/preprocess.log:1",
     "kind": "cli",
     "key": "raw"
    },
    {
-    "id": "F55",
+    "id": "F56",
     "value": "loaded 74000 raw documents",
     "source": "logs/preprocess.log:2",
     "kind": "doc",
@@ -37,7 +37,7 @@
    {
     "token": "74000",
     "value": 74000.0,
-    "matched": "F55",
+    "matched": "F56",
     "how": "tag"
    }
   ],
@@ -67,14 +67,14 @@
     "key": "MAX_CHARS"
    },
    {
-    "id": "F56",
+    "id": "F57",
     "value": "removed 1210 documents outside length range [20, 2000]",
     "source": "logs/preprocess.log:3",
     "kind": "doc",
     "key": "log_line"
    },
    {
-    "id": "F57",
+    "id": "F58",
     "value": "removed 790 exact duplicates",
     "source": "logs/preprocess.log:4",
     "kind": "doc",
@@ -85,13 +85,13 @@
    {
     "token": "1210",
     "value": 1210.0,
-    "matched": "F56",
+    "matched": "F57",
     "how": "tag"
    },
    {
     "token": "790",
     "value": 790.0,
-    "matched": "F57",
+    "matched": "F58",
     "how": "tag"
    }
   ],
@@ -107,7 +107,7 @@
   "text": "输出为保留的 72000 篇文档 。",
   "facts": [
    {
-    "id": "F55",
+    "id": "F56",
     "value": "loaded 74000 raw documents",
     "source": "logs/preprocess.log:2",
     "kind": "doc",
@@ -115,7 +115,7 @@
     "via": "calc"
    },
    {
-    "id": "F56",
+    "id": "F57",
     "value": "removed 1210 documents outside length range [20, 2000]",
     "source": "logs/preprocess.log:3",
     "kind": "doc",
@@ -123,7 +123,7 @@
     "via": "calc"
    },
    {
-    "id": "F57",
+    "id": "F58",
     "value": "removed 790 exact duplicates",
     "source": "logs/preprocess.log:4",
     "kind": "doc",
@@ -223,21 +223,21 @@
   "text": "输出训练集 57600 条、验证集 7200 条、测试集 7200 条 ，与数据说明中的 8:1:1 划分一致 。",
   "facts": [
    {
-    "id": "F62",
+    "id": "F63",
     "value": "57600",
     "source": "logs/preprocess.log:5",
     "kind": "log",
     "key": "n_train"
    },
    {
-    "id": "F63",
+    "id": "F64",
     "value": "7200",
     "source": "logs/preprocess.log:5",
     "kind": "log",
     "key": "n_val"
    },
    {
-    "id": "F64",
+    "id": "F65",
     "value": "7200",
     "source": "logs/preprocess.log:5",
     "kind": "log",
@@ -262,19 +262,19 @@
    {
     "token": "57600",
     "value": 57600.0,
-    "matched": "F62",
-    "how": "tag"
-   },
-   {
-    "token": "7200",
-    "value": 7200.0,
     "matched": "F63",
     "how": "tag"
    },
    {
     "token": "7200",
     "value": 7200.0,
-    "matched": "F63",
+    "matched": "F64",
+    "how": "tag"
+   },
+   {
+    "token": "7200",
+    "value": 7200.0,
+    "matched": "F64",
     "how": "tag"
    },
    {
@@ -327,7 +327,7 @@
     "key": "model.name"
    },
    {
-    "id": "F68",
+    "id": "F69",
     "value": "5",
     "source": "logs/train_bert_seed42.log:5",
     "kind": "log",
@@ -345,7 +345,7 @@
    {
     "token": "5",
     "value": 5.0,
-    "matched": "F68",
+    "matched": "F69",
     "how": "tag"
    }
   ],
@@ -373,7 +373,7 @@
   "text": "检查点选择与测试：按验证集 macro-F1 选择第 4 个 epoch 的检查点 ，测试集只评测一次 。",
   "facts": [
    {
-    "id": "F76",
+    "id": "F77",
     "value": "epoch 4",
     "source": "logs/train_bert_seed42.log:11",
     "kind": "log",
@@ -678,7 +678,7 @@
     "key": "train.optimizer"
    },
    {
-    "id": "F66",
+    "id": "F67",
     "value": "2e-05",
     "source": "logs/train_bert_seed42.log:5",
     "kind": "log",
@@ -699,14 +699,14 @@
     "key": "train.weight_decay"
    },
    {
-    "id": "F67",
+    "id": "F68",
     "value": "32",
     "source": "logs/train_bert_seed42.log:5",
     "kind": "log",
     "key": "batch_size"
    },
    {
-    "id": "F70",
+    "id": "F71",
     "value": "256",
     "source": "logs/train_bert_seed42.log:5",
     "kind": "log",
@@ -727,7 +727,7 @@
     "key": "train.scheduler"
    },
    {
-    "id": "F71",
+    "id": "F72",
     "value": "0.1",
     "source": "logs/train_bert_seed42.log:5",
     "kind": "log",
@@ -745,7 +745,7 @@
    {
     "token": "2e-5",
     "value": 2e-05,
-    "matched": "F66",
+    "matched": "F67",
     "how": "tag"
    },
    {
@@ -757,13 +757,13 @@
    {
     "token": "32",
     "value": 32.0,
-    "matched": "F67",
+    "matched": "F68",
     "how": "tag"
    },
    {
     "token": "256",
     "value": 256.0,
-    "matched": "F70",
+    "matched": "F71",
     "how": "tag"
    },
    {
@@ -775,7 +775,7 @@
    {
     "token": "0.1",
     "value": 0.1,
-    "matched": "F71",
+    "matched": "F72",
     "how": "tag"
    },
    {
@@ -891,7 +891,7 @@
     "key": "eval.metric"
    },
    {
-    "id": "F78",
+    "id": "F79",
     "value": "0.941",
     "source": "logs/train_bert_seed42.log:12",
     "kind": "log",
@@ -965,7 +965,7 @@
     "key": "sentence"
    },
    {
-    "id": "F69",
+    "id": "F70",
     "value": "42",
     "source": "logs/train_bert_seed42.log:5",
     "kind": "log",
@@ -1008,7 +1008,7 @@
   "text": "代码版本为提交 9f3c2ab 。",
   "facts": [
    {
-    "id": "F65",
+    "id": "F66",
     "value": "9f3c2ab",
     "source": "logs/train_bert_seed42.log:4",
     "kind": "log",
@@ -1017,10 +1017,9 @@
   ],
   "numbers": [
    {
-    "token": "9",
-    "value": 9.0,
-    "matched": "F65",
-    "how": "tag"
+    "token": "9f3c2ab",
+    "matched": "identifier",
+    "how": "id-tag"
    }
   ],
   "gaps": [],
@@ -1047,7 +1046,7 @@
   "text": "python src/preprocess.py --raw data/raw/thucnews_2016.zip --out data/\npython src/train.py --config configs/train.yaml --lr 2e-5 --epochs 5 --seed 42\npython src/baseline.py --config configs/baseline_tfidf.yaml",
   "facts": [
    {
-    "id": "F59",
+    "id": "F60",
     "value": "python src/preprocess.py --raw data/raw/thucnews_2016.zip --out data/",
     "source": "logs/preprocess.log:1",
     "kind": "cli",
@@ -1081,7 +1080,7 @@
   "text": "训练随机种子为 42 ，数据划分种子为 2023 。",
   "facts": [
    {
-    "id": "F69",
+    "id": "F70",
     "value": "42",
     "source": "logs/train_bert_seed42.log:5",
     "kind": "log",
@@ -1099,7 +1098,7 @@
    {
     "token": "42",
     "value": 42.0,
-    "matched": "F69",
+    "matched": "F70",
     "how": "tag"
    },
    {
@@ -1196,7 +1195,7 @@
     "key": "MAX_CHARS"
    },
    {
-    "id": "F70",
+    "id": "F71",
     "value": "256",
     "source": "logs/train_bert_seed42.log:5",
     "kind": "log",
@@ -1225,7 +1224,7 @@
    {
     "token": "256",
     "value": 256.0,
-    "matched": "F70",
+    "matched": "F71",
     "how": "tag"
    }
   ],

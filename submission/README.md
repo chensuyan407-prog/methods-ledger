@@ -105,19 +105,19 @@ drafts (`tests/run_eval.py`).
 
 | measure | dev (3 cases, final code) | held-out (2) at freeze | held-out after post-freeze fixes | all 5, final |
 |---|---:|---:|---:|---:|
-| expected facts extracted | 73/80 | 36/47 | 44/47 | 117/127 |
+| expected facts extracted | 74/80 | 36/47 | 44/47 | 118/127 |
 | real conflicts found | 3/3 | 2/3 | 3/3 | 6/6 |
 | false conflicts | 0 | 3 | 0 | 0 |
 | expected gaps found | 8/8 | 4/4 | 4/4 | 12/12 |
 | gold drafts without FAIL | 3/3 | 0/2 | 2/2 | 5/5 |
-| planted defects caught (FAIL) | 58/60 | 39/40 | 39/40 | 97/100 |
+| planted defects caught (FAIL) | 59/60 | 39/40 | 40/40 | 99/100 |
 | baseline B1: grep every number/version in the materials | 35/60 | 17/40 | 17/40 | 52/100 |
 | baseline B2: checklist/coverage only | 21/60 | 14/40 | 14/40 | 35/100 |
-| robustness checks | | | | 15/15 |
+| robustness checks | | | | 21/21 |
 
-Planted defects by type (all 5 cases, final): wrong value 29/29 (grep 25), invented number 9/10 (grep 10),
+Planted defects by type (all 5 cases, final): wrong value 29/29 (grep 25), invented number 10/10 (grep 10),
 unmarked conflict 5/5 (grep 1), missing element 30/31 (checklist-only 30), boilerplate limitations 5/5, fabricated command
-2/2 (grep 1), wrong version 4/4 (grep 4), wrong name 5/5 (grep 1), placeholder 5/5 (grep 1), wrong citation 3/4 (grep 0).
+2/2 (grep 1), wrong version 4/4 (grep 4), wrong name 5/5 (grep 1), placeholder 5/5 (grep 1), wrong citation 4/4 (grep 0).
 The first development run (before fixing the evaluation harness and an exemption bug) caught 44/60. Testing the minimal example after the evaluation showed that a wrong value equal to a fact tagged on
 another clause only warned and that a number occurring inside a longer number in the materials only warned; both now fail.
 

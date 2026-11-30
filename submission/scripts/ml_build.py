@@ -173,6 +173,12 @@ def parse_tags(tags):
 ANCHOR_RE = re.compile(r"@([^\s\[\],;，；:]+):(\d+)(?:#([^\s\],;，；]+))?")
 
 
+def same_file(path, ref):
+    """'conf/lora.yaml' matches 'lora.yaml' or 'conf/lora.yaml', never 'rerun.py' for 'run.py'."""
+    p, r = path.replace("\\", "/"), ref.replace("\\", "/").lstrip("./")
+    return p == r or p.endswith("/" + r)
+
+
 def resolve_anchors(text, facts):
     """[[@file:line]] / [[@file:line#key]] (also inside a multi-tag) -> the fact ids on that line (stable across re-extraction).
     A line without a structured fact becomes [[SRC: file:line]]."""
@@ -183,7 +189,7 @@ def resolve_anchors(text, facts):
 
     def one(m):
         file, line, key = m.group(1), int(m.group(2)), m.group(3)
-        cands = byloc.get((file, line)) or next((v for (fl, ln), v in byloc.items() if ln == line and fl.endswith(file)), [])
+        cands = byloc.get((file, line)) or next((v for (fl, ln), v in byloc.items() if ln == line and same_file(fl, file)), [])
         if key:
             sel = [f for f in cands if f["path"] == key or f["key"] == key or f["path"].endswith("." + key) or f["canon"] == key]
         else:
@@ -281,22 +287,31 @@ def material_corpus(state):
     return texts
 
 
+def percent_values(f):
+    """Numbers of a fact that are written with a % sign in its own value (a doc line can hold '5% CO2' and '37 degC')."""
+    return {x for _, x, p, _, _ in C.num_tokens(str(f.get("value", ""))) if p}
+
+
 def equivalents_for(f, v, pct):
     """80% <-> 0.8 only when one side is written as a percentage (not 0.37 <-> 37 degC)."""
     eq = {v}
     if pct:
         eq.add(v / 100.0)
-    elif 0 < abs(v) <= 1 and ("%" in f["value"] or re.search(r"(?i)pct|percent|百分", f["path"] + " " + f.get("context", ""))):
-        eq.add(v * 100.0)
+    elif 0 < abs(v) <= 1 and re.search(r"(?i)pct|percent|百分", f["path"] + " " + f.get("context", "")):
+        eq.add(v * 100.0)  # a structured fact named percent (accuracy_percent: 95)
     return eq
 
 
 def fact_matches_value(f, v, pct):
     eq = equivalents_for(f, v, pct)
+    pct_vals = percent_values(f)
     for x in f["nums"]:
         for e in eq:
             if C.nums_close(x, e):
                 return "exact"
+        # the fact states this number as a percentage (5% -> 0.05), so a decimal in the draft may stand for it
+        if not pct and x in pct_vals and 0 < abs(v) <= 1 and C.nums_close(x, v * 100.0):
+            return "exact"
     for x in f["nums"]:
         for e in eq:
             if C.rounds_to(e, x):
@@ -361,6 +376,15 @@ def check_units(units, facts, conflicts, gaps, state, agent, corpus, rep):
                  "facts": [], "numbers": [], "gaps": tg["gaps"], "confirms": tg["confirms"], "status": "ok"}
         for b in tg["bad"]:
             rep.add("fail", "T03", f"unknown tag [[{b[:60]}]] (use F-ids, GAP:, CONFIRM:, CALC:, SRC:, PARAM_TABLE)", u["uid"], u["line"])
+        for b in tg["gaps"] + tg["confirms"]:
+            if not b.strip():
+                rep.add("fail", "T03", "empty GAP/CONFIRM tag: say what is missing or what must be confirmed", u["uid"], u["line"])
+        conflict_ids = {c["id"] for c in conflicts}
+        for b in tg["confirms"]:
+            m_cid = re.match(r"\s*(C\d+)\b", b)
+            if m_cid and m_cid.group(1) not in conflict_ids:
+                rep.add("fail", "T01", f"CONFIRM names {m_cid.group(1)}, which is not a conflict in facts.md (conflicts: {', '.join(sorted(conflict_ids)) or 'none'})",
+                        u["uid"], u["line"])
         tagged = []
         for fid in tg["facts"]:
             f = byid.get(fid)
@@ -396,7 +420,7 @@ def check_units(units, facts, conflicts, gaps, state, agent, corpus, rep):
             calc_vals.append(res)
         src_nums = []
         for sr in tg["srcs"]:
-            ls = corpus_lines.get(sr["file"]) or next((v for k, v in corpus_lines.items() if k.endswith(sr["file"])), None)
+            ls = corpus_lines.get(sr["file"]) or next((v for k, v in corpus_lines.items() if same_file(k, sr["file"])), None)
             if not ls or sr["line"] < 1 or sr["line"] > len(ls):
                 rep.add("fail", "T06", f"[[SRC: {sr['file']}:{sr['line']}]] does not point to a line of a material file", u["uid"], u["line"])
                 continue
@@ -434,15 +458,37 @@ def check_units(units, facts, conflicts, gaps, state, agent, corpus, rep):
                         st = C.num_tokens(cc["result"])
                         if st:
                             s_calc.append(st[0][1])
-            s_src = []
+            s_src, s_src_txt = [], ""
             for sr in (stg["srcs"] if stg else []):
-                ls = corpus_lines.get(sr["file"]) or next((v for k, v in corpus_lines.items() if k.endswith(sr["file"])), None)
+                ls = corpus_lines.get(sr["file"]) or next((v for k, v in corpus_lines.items() if same_file(k, sr["file"])), None)
                 if ls and 1 <= sr["line"] <= len(ls):
-                    s_src += [(t[1], t[2]) for t in C.num_tokens("\n".join(ls[sr["line"] - 1:sr["end"]]))]
+                    seg_txt = "\n".join(ls[sr["line"] - 1:sr["end"]])
+                    s_src += [(t[1], t[2]) for t in C.num_tokens(seg_txt)]
+                    s_src_txt += seg_txt.lower() + "\n"
             lm = LIST_MARK_RE.match(stext) if si == 0 else None
             body_start = lm.end() if lm else 0
             covered = bool(stg and (stg["facts"] or stg["calcs"] or stg["srcs"]))
             only_gap = bool(stg and not covered and (stg["gaps"] or stg["confirms"]))
+            # commit / revision hashes are identifiers, not numbers: each must be in the materials and in what the clause cites
+            cited_txt = "\n".join(str(f["value"]).lower() for f in s_tagged) + "\n" + s_src_txt
+            for h in C.hex_ids(stext[body_start:]):
+                if h in cited_txt:
+                    entry["numbers"].append({"token": h, "matched": "identifier", "how": "id-tag"})
+                elif h in corpus_low and covered:
+                    rep.add("fail", "T02", f"identifier {h} is in the materials but not in the fact(s) or source line cited on this clause - cite the line that states it",
+                            u["uid"], u["line"], token=h)
+                    entry["status"] = "mismatch"
+                    entry["numbers"].append({"token": h, "matched": None, "how": "id-mismatch"})
+                elif h in corpus_low:
+                    rep.add("warn", "N03", f"identifier {h} is in the materials but not tagged", u["uid"], u["line"])
+                    entry["numbers"].append({"token": h, "matched": None, "how": "id-untagged"})
+                elif only_gap:
+                    rep.add("warn", "N07", f"identifier {h} has no source; the clause is marked GAP/CONFIRM - keep it only if the author supplied it", u["uid"], u["line"])
+                    entry["numbers"].append({"token": h, "matched": None, "how": "id-inside-gap-clause"})
+                else:
+                    rep.add("fail", "N01", f"identifier {h} has no source in the materials - remove it or use the one the materials state", u["uid"], u["line"], token=h)
+                    entry["status"] = "unsourced"
+                    entry["numbers"].append({"token": h, "matched": None, "how": "id-none"})
             for tok, v, pct, st_, en_ in C.num_tokens(stext):
                 if st_ < body_start or exempt_number(stext, st_, en_, tok):
                     continue
@@ -569,7 +615,7 @@ def check_units(units, facts, conflicts, gaps, state, agent, corpus, rep):
         for cid in sorted(touched):
             c = next(x for x in conflicts if x["id"] == cid)
             vals = [C.norm_str(v["value"])[:40] for v in c["values"]]
-            mentioned = any(cid in x or any(re.search(r"\b%s\b" % fid, x) for fid in c["facts"])
+            mentioned = any(re.search(r"\b%s\b" % cid, x) or any(re.search(r"\b%s\b" % fid, x) for fid in c["facts"])
                             or sum(1 for v in vals if v and v in C.norm_str(x)) >= 2 for x in tg["confirms"])
             if not mentioned and cid not in resolved and not accept.get(cid):
                 rep.add("fail", "C01", f"uses a value of conflict {cid} ({c['label']}: " + " vs ".join(v["value"][:20] for v in c["values"][:3]) +
@@ -628,13 +674,29 @@ def coverage(units, facts, gaps, state, rep, cited):
         key_cited = [fid for fid in cited for f in [next((x for x in facts if x["id"] == fid), None)] if f and f["canon"] in e["keys"]]
         status = "missing"
         if e["id"] == "E_steps":
-            items = [u for u in content if u["list_item"] or re.search(pat, u["raw"])]
+            # two steps, each tied to a fact, a source line, a calculation or an explicit GAP/CONFIRM - not two bare bullets
+            items = [u for u in content if (u["list_item"] or re.search(pat, u["raw"])) and
+                     (u["parsed"]["facts"] or u["parsed"]["srcs"] or u["parsed"]["calcs"] or u["parsed"]["gaps"] or u["parsed"]["confirms"])]
             status = "covered" if len(items) >= 2 else "missing"
         elif e["id"] == "E_limits":
             lim = [u for u in content if LIMIT_HEAD_RE.search(u["section"]) or re.search(pat, u["raw"])]
             status = "covered" if lim else "missing"
         elif anchored:
-            status = "covered" if any(u["parsed"]["facts"] or u["parsed"]["srcs"] or u["parsed"]["calcs"] for u in anchored) else "marked_gap"
+            # covered only by a clause that cites a fact of this element (or a source line / calculation). A sentence that
+            # matches the words but cites an unrelated fact (a seed for the dataset sentence) does not cover the element.
+            keyset = set(e["keys"])
+            fact_canon = {f["id"]: f["canon"] for f in facts}
+
+            def related(u):
+                if u["parsed"]["srcs"] or u["parsed"]["calcs"]:
+                    return True
+                if not keyset:
+                    return bool(u["parsed"]["facts"])
+                return any(fact_canon.get(fid) in keyset for fid in u["parsed"]["facts"])
+            if any(related(u) for u in anchored):
+                status = "covered"
+            else:
+                status = "marked_gap" if any(u["parsed"]["gaps"] or u["parsed"]["confirms"] for u in anchored) else "missing"
         elif any(re.search(pat, g) or re.search(pat_en, g) for u in content for g in u["parsed"]["gaps"] + u["parsed"]["confirms"]):
             status = "marked_gap"
         if status == "missing":
@@ -1052,7 +1114,18 @@ def build(work, out, provisional=False):
         k1, k2 = f"{it['code']}@{it.get('unit')}", it["code"]
         if it["level"] in ("fail", "warn") and (acc.get(k1) or (it["level"] == "warn" and acc.get(k2))):
             it["accepted"] = acc.get(k1) or acc.get(k2)
+            it["level_before"] = it["level"]
             it["level"] = "accepted"
+    # agent.json entries that match nothing have no effect; say so instead of letting the author think they worked
+    finding_keys = {f"{it['code']}@{it.get('unit')}" for it in rep.items} | {it["code"] for it in rep.items}
+    for k in acc:
+        if k not in finding_keys:
+            rep.add("warn", "A01", f"agent.json accept key {k} matches no finding in this build - it has no effect", k=k)
+    known_cids = {c["id"] for c in conflicts}
+    for r in agent.get("resolutions") or []:
+        cid = (r.get("conflict") or r.get("id")) if isinstance(r, dict) else None
+        if cid not in known_cids:
+            rep.add("warn", "A02", f"agent.json resolution names {cid!r}, which is not a conflict in facts.md - it has no effect", conflict=cid)
     rows = param_rows(facts, conflicts, cited, lang, units, gaps)
     table_md = md_table(rows, lang)
     has_pt = any(parse_tags(u["tags"])["param_table"] for u in units)
@@ -1154,6 +1227,10 @@ def build(work, out, provisional=False):
         status, reason = "partial", f"{len(fails)} unresolved check failures: " + ", ".join(sorted({x['code'] for x in fails}))
     else:
         status, reason = "success", f"all checks pass; {len(open_q)} items await author confirmation"
+    # an accepted FAIL is not counted against the status, so name it here: the author sees what was silenced and why
+    acc_fails = [x for x in rep.items if x["level"] == "accepted" and x.get("level_before") == "fail"]
+    if acc_fails:
+        reason += f"; {len(acc_fails)} FAIL accepted in agent.json, not counted: " + ", ".join(sorted({f"{x['code']}" for x in acc_fails}))
     if agent.get("status_note"):
         reason += "; " + str(agent["status_note"])
     uncertainty = []

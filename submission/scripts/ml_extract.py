@@ -423,6 +423,17 @@ def extract_common_patterns(rel, text, F, kind):
     return stages
 
 
+COUNT_PHRASE_RE = re.compile(r"(?i)\b(?:loaded|read|kept|retained|collected|contains?|containing|total of|totalling|included|extracted|yielded)\s+"
+                             r"(\d[\d,]*)\s+(?:raw\s+|unique\s+|valid\s+|usable\s+|final\s+|labell?ed\s+|annotated\s+)?"
+                             r"(documents?|sentences?|examples?|records?|instances?|images?|pairs?|samples?)\b")
+
+
+def count_phrase_facts(rel, ln, line, F, kind):
+    """'loaded 74000 raw documents' -> the sample size of the run (n_samples), not an anonymous number."""
+    for m in COUNT_PHRASE_RE.finditer(line):
+        F.add(rel, ln, kind, m.group(2).lower(), m.group(1), context=line, path="text.n_samples", canon="n_samples", how="count-phrase")
+
+
 def extract_log(rel, text, F):
     lines = text.split("\n")
     per_key = {}
@@ -431,6 +442,7 @@ def extract_log(rel, text, F):
         if len(line) > 2000:
             line = line[:2000]
         body = LOG_PREFIX_RE.sub("", line, 1).strip()
+        count_phrase_facts(rel, ln, body, F, "log")
         for rx in (DICT_KV_RE, KV_LINE_RE):
             for m in rx.finditer(body):
                 k, v = m.group(1), _scalar(m.group(2).rstrip(",;)"))
@@ -657,6 +669,7 @@ def extract_doc(rel, text, F, kind):
         s = line.strip()
         if not s:
             continue
+        count_phrase_facts(rel, ln, s, F, "doc_kv")
         m = re.match(r"^\s*(?:[-*+]\s+|\|\s*)?\**([^:：|*]{1,40}?)\**\s*[:：|]\s*(.+?)\s*\|?$", s)
         if m and not re.match(r"^(https?|ftp)$", m.group(1).strip(), re.I):
             key, val = m.group(1).strip(), m.group(2).strip()

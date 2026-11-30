@@ -1,11 +1,11 @@
 {
  "tool": "methods-ledger",
- "version": "0.1.1",
+ "version": "0.1.0",
  "case_id": "ho_stats_sleep",
- "case_path": "C:\\Users\\12117\\Desktop\\bohrium-pdf-evidence-reader\\methods\\tests\\cases\\ho_stats\\input\\case.json",
- "input_dir": "C:\\Users\\12117\\Desktop\\bohrium-pdf-evidence-reader\\methods\\tests\\cases\\ho_stats\\input",
- "out": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_f47p2cfc\\tmps044f930\\out",
- "work": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_f47p2cfc\\tmps044f930\\work",
+ "case_path": "C:\\Users\\12117\\Desktop\\bohrium-pdf-evidence-reader\\audit-r2\\tests\\cases\\ho_stats\\input\\case.json",
+ "input_dir": "C:\\Users\\12117\\Desktop\\bohrium-pdf-evidence-reader\\audit-r2\\tests\\cases\\ho_stats\\input",
+ "out": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmp1jww7djd\\out",
+ "work": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmp1jww7djd\\work",
  "lang": "zh",
  "profile": "stats",
  "profile_scores": {
@@ -39,8 +39,8 @@
  "files": [
   {
    "path": "analysis.R",
-   "bytes": 290,
-   "sha256": "80cf862bb3fd91aa5e37d9b3b3e248c1a2b85eb7db4841f217070e645f99cb53",
+   "bytes": 299,
+   "sha256": "d32dfeb2c4226266830d824ec85a2ddffdc8bef22cedd2e4dc40503d786a371d",
    "problems": [],
    "class": "code",
    "lines": 10,
@@ -48,16 +48,16 @@
   },
   {
    "path": "case.json",
-   "bytes": 469,
-   "sha256": "333610e33aaa2aa1f564d58dbf84ce515b7eb6d159198b00523a7fda32b44180",
+   "bytes": 472,
+   "sha256": "61a2fbac45583ab8dd10e31f1adac1d839efff7e3d918d5cf78cce5904d53ef1",
    "problems": [],
    "class": "case",
    "lines": 4
   },
   {
    "path": "cleaning_log.txt",
-   "bytes": 208,
-   "sha256": "65545cb1f531198ad49f54d9a0626edd65f9572593e8e252fccc73342198ad10",
+   "bytes": 213,
+   "sha256": "2169e1bb6567a45e9b9563cc77350c3b305275bac929195f1fd9990973bd3107",
    "problems": [],
    "class": "log",
    "lines": 6,
@@ -65,8 +65,8 @@
   },
   {
    "path": "notes.txt",
-   "bytes": 181,
-   "sha256": "8a5717299e172e204047c18ebce8270db502dc3fdd5384fb8728a6f0b624342d",
+   "bytes": 184,
+   "sha256": "f1691d6f93e448e30bd046a7473a859e2ce9bbc01fdccbd12e7ba8ae47056598",
    "problems": [],
    "class": "doc",
    "lines": 4,
@@ -74,8 +74,8 @@
   },
   {
    "path": "问卷说明.md",
-   "bytes": 401,
-   "sha256": "5cfec3654b88b3e168c8e1e9fca3293fad3c02973cc333f3f109fd20eb2a1f2c",
+   "bytes": 409,
+   "sha256": "7e5869882284062d8cbe75fd667f558df03334e786ad8492dd77d6deeeff1c76",
    "problems": [],
    "class": "doc",
    "lines": 9,
@@ -86,7 +86,7 @@
  "task_excerpt": "撰写“2 研究方法”一节（中文，面向公共卫生期刊），基于问卷说明、数据清洗日志和 R 分析脚本。需写清研究对象与纳排标准、样本量、变量、统计方法、软件版本与复现，以及局限。",
  "stages": [],
  "series": [],
- "extract_seconds": 0.01,
+ "extract_seconds": 0.0,
  "case_keys": [
   "case_id",
   "output_contract",

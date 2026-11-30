@@ -3,10 +3,10 @@
   {
    "target": "expected facts extracted (all 5 cases)",
    "metric": "absolute_error",
-   "actual_value": 0.9213,
+   "actual_value": 0.9291,
    "reference_value": 1.0,
-   "score": 0.6065,
-   "explanation": "117/127 canonical key=value pairs listed by the author before/independently of tuning (tests/eval/expect)",
+   "score": 0.6455,
+   "explanation": "118/127 canonical key=value pairs listed by the author before/independently of tuning (tests/eval/expect)",
    "evidence_artifact": "metrics",
    "tolerance": 0.2
   },
@@ -33,10 +33,10 @@
   {
    "target": "planted defects caught at fail level (all 5 cases)",
    "metric": "absolute_error",
-   "actual_value": 0.97,
+   "actual_value": 0.99,
    "reference_value": 1.0,
-   "score": 0.7,
-   "explanation": "100 deterministic mutations of gold drafts; baselines: grep 0.52, checklist only 0.35",
+   "score": 0.9,
+   "explanation": "100 deterministic mutations of gold drafts; baselines: grep 0.52, checklist only 0.37",
    "evidence_artifact": "metrics",
    "tolerance": 0.1
   },
@@ -86,7 +86,7 @@
    "actual_value": 1.0,
    "reference_value": 1.0,
    "score": 1.0,
-   "explanation": "missing_case_json, empty_materials, binary_and_xlsx_skipped, malformed_configs_no_crash, huge_log_200k_lines, no_draft_partial, bad_tags_reported, deterministic_rebuild, result_contract_first, not_reported_explicit, json_schema_contract_mapped, invalid_agent_json_ignored, old_draft_diff_recorded, docx_material_read, pdf_material_read",
+   "explanation": "missing_case_json, empty_materials, binary_and_xlsx_skipped, malformed_configs_no_crash, huge_log_200k_lines, no_draft_partial, bad_tags_reported, deterministic_rebuild, json_schema_contract_mapped, invalid_agent_json_ignored, old_draft_diff_recorded, docx_material_read, pdf_material_read, exponent_and_hash_not_split, identifier_on_wrong_line_fails, unknown_confirm_and_empty_gap_fail, unrelated_fact_does_not_cover, same_file_boundary, accepted_fail_visible, bare_bullets_do_not_cover_steps, unknown_resolution_warned",
    "evidence_artifact": "metrics",
    "tolerance": 0.0
   }

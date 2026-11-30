@@ -378,6 +378,41 @@ def robustness(tmp_root):
     got_pdf = any(f["canon"] == "learning_rate" and "0.004" in f["value"] for f in fx)
     rec("docx_material_read", got_docx, "seed 11 + incubation 30 min from DOCX")
     rec("pdf_material_read", got_pdf or not pdf_ok, "learning rate 0.004 from PDF" if pdf_ok else "PyMuPDF missing, skipped")
+    # R10-R15: regressions from the round-2 audit (each probe is a one-sentence draft on the held-out NLP case)
+    tmp = tempfile.mkdtemp(dir=tmp_root)
+    _, work_r = run_extract("ho_nlp_en", tmp)
+    facts_r = C.load_json(os.path.join(work_r, "facts.json"))["facts"]
+    seed_id = next(f["id"] for f in facts_r if f["canon"] == "seed")
+    n = [0]
+
+    def probe(text, agent=None):
+        n[0] += 1
+        _, rep_, res_ = build_with(work_r, os.path.join(tmp, f"o{n[0]}"), text, agent or {})
+        return rep_, res_
+    rep_, _ = probe("The learning rate was 10^-5 [[F61]] and the revision was bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c [[@run_glue.py:10]].")
+    bad = [x for x in rep_.fails() if x["code"] in ("N01", "T02") and x.get("token") in ("10", "-5", "bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c")]
+    rec("exponent_and_hash_not_split", not bad, f"false fails: {[(x['code'], x.get('token')) for x in bad]}")
+    rep_, _ = probe("The revision was bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c [[@run_glue.py:6]].")
+    rec("identifier_on_wrong_line_fails", any(x["code"] == "T02" for x in rep_.fails()), "hash cited to the --seed line")
+    rep_, _ = probe("The seed was fixed [[CONFIRM: C99 no such conflict]] and unknown [[GAP:]].")
+    codes = {x["code"] for x in rep_.fails()}
+    rec("unknown_confirm_and_empty_gap_fail", {"T01", "T03"} <= codes, f"fail codes {sorted(codes)}")
+    rep_, res_ = probe(f"The dataset was the SST-2 validation split [[F{seed_id[1:]}]].")
+    cov = {c["element"]: c["status"] for c in res_["checks"]["coverage"]}
+    rec("unrelated_fact_does_not_cover", cov.get("E_dataset") != "covered", f"E_dataset={cov.get('E_dataset')} tagged with {seed_id}")
+    rep_, _ = probe("The revision was bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c [[@glue.py:10]].")
+    rec("same_file_boundary", any(x["code"] == "T06" for x in rep_.fails()), "@glue.py must not resolve to run_glue.py")
+    first = next((x for x in probe("The learning rate was 0.37 [[F61]].")[0].fails() if x["code"] == "N01"), None)
+    if first is None:
+        rec("accepted_fail_visible", False, "no N01 to accept")
+    else:
+        _, res_ = probe("The learning rate was 0.37 [[F61]].", {"accept": {f"N01@{first.get('unit')}": "test"}})
+        rec("accepted_fail_visible", "FAIL accepted" in res_["status_reason"], res_["status_reason"][:120])
+    _, res_ = probe("# Methods\n\n1. Cells were prepared.\n2. Plates were read.\n")
+    cov = {c["element"]: c["status"] for c in res_["checks"]["coverage"]}
+    rec("bare_bullets_do_not_cover_steps", cov.get("E_steps") != "covered", f"E_steps={cov.get('E_steps')}")
+    rep_, _ = probe("The learning rate was 4e-4 [[F43]].", {"resolutions": [{"conflict": "C99", "use": "F43", "reason": "typo"}]})
+    rec("unknown_resolution_warned", any(x["code"] == "A02" for x in rep_.warns()), "resolution names a conflict that does not exist")
     return res
 
 

@@ -54,7 +54,8 @@ always pass `--case`/`--out`/`--work`; the defaults below assume the evaluator l
 
 `agent.json` (optional): `{"resolutions": [{"conflict": "C1", "use": "F66", "reason": "..."}], "accept": {"N03@u12": "why"},
 "fields": {"<contract field>": {"kind": "methods_text"}}, "notes": [], "status_note": ""}`. A resolution still leaves the
-question open for the author. `accept` silences one finding (`CODE@unit`; warnings also by `CODE`); accepted items stay listed.
+question open for the author. `accept` silences one finding (`CODE@unit`; warnings also by `CODE`); accepted items stay listed
+and every accepted FAIL is named in `status_reason`. An accept key or resolution that matches nothing is reported (A01/A02).
 
 ## Writing rules
 
@@ -92,7 +93,10 @@ K01 required element neither covered (with a source) nor marked GAP (fail) · K0
 used. Limits: L01 generic limitation sentence · L02 limitations section without any concrete condition (fail). Steps/commands:
 P01 pipeline stage (script) not described · P02 command not found in the materials (fail). Other: M01 placeholder (XX, TBD, 待补充)
 instead of a GAP (fail) · X01 val/test value used in a sentence about the other split · S01 significance claim without a test ·
-D00 empty draft.
+D00 empty draft. Identifiers: commit and revision hashes (`49c76e9`, `bcdcba79…`) are checked as whole identifiers with the
+number codes (N01 no source, T02 not in the cited fact or line, N03 untagged). A CONFIRM naming an unknown conflict (T01),
+an empty GAP/CONFIRM (T03), an accept key that matches nothing (A01) and a resolution naming an unknown conflict (A02) fail or warn.
+An element is covered only by a clause that cites a fact of that element (or a source line or calculation); two bare bullets do not cover the steps.
 
 ## Outputs (`/app/output`)
 

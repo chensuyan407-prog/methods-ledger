@@ -16,7 +16,7 @@ facts extracted 83, cited 68; conflicts 2; questions 13; preview: pymupdf story,
 - E_software (setup, required): **covered** — software and versions
 - E_seed (repro, required): **covered** — random seed(s)
 - E_repeats (control, required): **covered** — number of repetitions / replicates and how results are aggregated
-- E_baseline (control, required): **covered** — baselines with versions and same-budget conditions
+- E_baseline (control, required): **marked_gap** — baselines with versions and same-budget conditions
 - E_metric (control, required): **covered** — evaluation metrics / measured outcomes
 - E_stats (control, recommended): **marked_gap** — statistical test / uncertainty estimate
 - E_code (repro, required): **covered** — code version and run commands
@@ -31,6 +31,7 @@ facts extracted 83, cited 68; conflicts 2; questions 13; preview: pymupdf story,
 - WARN T05 l.19: cited F10 (config = conf/lora.yaml) but its value is not in the sentence
 - WARN T05 l.19: cited F11 (seed = $SEED) but its value is not in the sentence
 - WARN T05 l.19: cited F12 (output_dir = out/lora_s$SEED) but its value is not in the sentence
+- WARN T05 l.23: cited F6 (commit = 4be1d0e) but its value is not in the sentence
 - WARN T05 l.38: cited F32 (revision = bcdcba79d07bc864c1c254ccfcedcc) but its value is not in the sentence
 - WARN T05 l.38: cited F33 (dataset = glue) but its value is not in the sentence
 - WARN X01 l.38: F20 comes from the test context (results.csv:2) but the sentence talks about val

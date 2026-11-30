@@ -32,8 +32,8 @@ Cite a fact in the draft as `[[F12]]` right after the sentence part it supports 
 - `configs/baseline_tfidf.yaml` — config, 8 lines, 6 facts
 - `configs/train.yaml` — config, 26 lines, 20 facts
 - `logs/baseline.log` — log, 3 lines, 5 facts
-- `logs/preprocess.log` — log, 6 lines, 10 facts
-- `logs/train_bert_seed42.log` — log, 13 lines, 36 facts
+- `logs/preprocess.log` — log, 6 lines, 11 facts
+- `logs/train_bert_seed42.log` — log, 13 lines, 35 facts
 - `src/baseline.py` — code, 8 lines, 3 facts
 - `src/preprocess.py` — code, 13 lines, 6 facts
 - `src/train.py` — code, 19 lines, 10 facts
@@ -63,22 +63,22 @@ Cite a fact in the draft as `[[F12]]` right after the sentence part it supports 
 ## Parameters / 参数
 | id | key (canonical) | value | source | kind | flags |
 |---|---|---|---|---|---|
-| F67 | batch_size (batch_size) | `32` | logs/train_bert_seed42.log:5 | log |  |
+| F68 | batch_size (batch_size) | `32` | logs/train_bert_seed42.log:5 | log |  |
 | F41 | train.batch_size (batch_size) | `32` | configs/train.yaml:16 | config |  |
 | F32 | model.dropout (dropout) | `0.1` | configs/train.yaml:5 | config |  |
-| F68 | epochs (epochs) | `5` | logs/train_bert_seed42.log:5 | log |  |
+| F69 | epochs (epochs) | `5` | logs/train_bert_seed42.log:5 | log |  |
 | F100 | epoch_total (epochs) | `5` | logs/train_bert_seed42.log:6 | log |  |
 | F93 | epochs (epochs) | `5` | logs/train_bert_seed42.log:1 | cli |  |
 | F42 | train.epochs (epochs) | `5` | configs/train.yaml:17 | config |  |
 | F112 | epochs (epochs) | `3` | src/train.py:10 | code | argparse default |
 | F49 | eval.batch_size (eval_batch_size) | `64` | configs/train.yaml:25 | config | scope test |
 | F45 | train.max_grad_norm (grad_clip) | `1.0` | configs/train.yaml:20 | config |  |
-| F66 | lr (learning_rate) | `2e-05` | logs/train_bert_seed42.log:5 | log | CONFLICT C1 |
+| F67 | lr (learning_rate) | `2e-05` | logs/train_bert_seed42.log:5 | log | CONFLICT C1 |
 | F92 | lr (learning_rate) | `2e-5` | logs/train_bert_seed42.log:1 | cli | CONFLICT C1 |
 | F39 | train.lr (learning_rate) | `3.0e-5` | configs/train.yaml:14 | config | CONFLICT C1 |
 | F111 | lr (learning_rate) | `2e-5` | src/train.py:9 | code | argparse default |
 | F13 | text.学习率 (learning_rate) | `2e-5` | notes.md:2 | doc_kv | CONFLICT C1 |
-| F70 | max_length (max_length) | `256` | logs/train_bert_seed42.log:5 | log |  |
+| F71 | max_length (max_length) | `256` | logs/train_bert_seed42.log:5 | log |  |
 | F31 | model.max_length (max_length) | `256` | configs/train.yaml:4 | config |  |
 | F103 | max_iter (max_steps) | `1000` | src/baseline.py:6 | code | scope baseline; keyword argument |
 | F28 | baseline.solver (optimizer) | `liblinear` | configs/baseline_tfidf.yaml:6 | config | scope baseline |
@@ -87,7 +87,7 @@ Cite a fact in the draft as `[[F12]]` right after the sentence part it supports 
 | F119 | optimizer (optimizer) | `AdamW` | src/train.py:17 | code |  |
 | F44 | train.scheduler (scheduler) | `linear` | configs/train.yaml:19 | config |  |
 | F115 | scheduler (scheduler) | `get_linear_schedule_with_warmup` | src/train.py:4 | code |  |
-| F71 | warmup_ratio (warmup) | `0.1` | logs/train_bert_seed42.log:5 | log |  |
+| F72 | warmup_ratio (warmup) | `0.1` | logs/train_bert_seed42.log:5 | log |  |
 | F43 | train.warmup_ratio (warmup) | `0.1` | configs/train.yaml:18 | config |  |
 | F40 | train.weight_decay (weight_decay) | `0.01` | configs/train.yaml:15 | config |  |
 | F118 | weight_decay (weight_decay) | `0.01` | src/train.py:17 | code | keyword argument |
@@ -99,9 +99,10 @@ Cite a fact in the draft as `[[F12]]` right after the sentence part it supports 
 | F33 | data.dataset (dataset) | `THUCNews-subset` | configs/train.yaml:7 | config |  |
 | F11 | snapshot (dataset_version) | `downloaded 2024-02-28` | data_card.md:5 | doc_kv |  |
 | F4 | License (license) | `research use only` | data_card.md:4 | doc_kv |  |
-| F64 | n_test (n_test) | `7200` | logs/preprocess.log:5 | log |  |
-| F62 | n_train (n_train) | `57600` | logs/preprocess.log:5 | log |  |
-| F63 | n_val (n_val) | `7200` | logs/preprocess.log:5 | log |  |
+| F55 | text.n_samples (n_samples) | `74000` | logs/preprocess.log:2 | log |  |
+| F65 | n_test (n_test) | `7200` | logs/preprocess.log:5 | log |  |
+| F63 | n_train (n_train) | `57600` | logs/preprocess.log:5 | log |  |
+| F64 | n_val (n_val) | `7200` | logs/preprocess.log:5 | log |  |
 | F37 | data.num_classes (num_classes) | `10` | configs/train.yaml:11 | config |  |
 | F117 | num_labels (num_classes) | `10` | src/train.py:16 | code | keyword argument |
 | F3 | Source (source_url) | `http://thuctc.thunlp.org/` | data_card.md:3 | doc_kv |  |
@@ -125,13 +126,13 @@ Cite a fact in the draft as `[[F12]]` right after the sentence part it supports 
 ## Reproducibility and limitations / 可复现性与限制
 | id | key (canonical) | value | source | kind | flags |
 |---|---|---|---|---|---|
-| F76 | checkpoint (checkpoint) | `epoch 4` | logs/train_bert_seed42.log:11 | log | scope val |
-| F65 | commit (code_version) | `9f3c2ab` | logs/train_bert_seed42.log:4 | log |  |
+| F77 | checkpoint (checkpoint) | `epoch 4` | logs/train_bert_seed42.log:11 | log | scope val |
+| F66 | commit (code_version) | `9f3c2ab` | logs/train_bert_seed42.log:4 | log |  |
 | F53 | command (command) | `python src/baseline.py --config configs/baseline_tfidf.yaml` | logs/baseline.log:1 | cli | scope baseline |
-| F59 | command (command) | `python src/preprocess.py --raw data/raw/thucnews_2016.zip --out data/` | logs/preprocess.log:1 | cli |  |
+| F60 | command (command) | `python src/preprocess.py --raw data/raw/thucnews_2016.zip --out data/` | logs/preprocess.log:1 | cli |  |
 | F90 | command (command) | `python src/train.py --config configs/train.yaml --lr 2e-5 --epochs 5 --seed 42` | logs/train_bert_seed42.log:1 | cli |  |
 | F114 | output_dir (output_dir) | `runs/bert` | src/train.py:12 | code | argparse default |
-| F69 | seed (seed) | `42` | logs/train_bert_seed42.log:5 | log |  |
+| F70 | seed (seed) | `42` | logs/train_bert_seed42.log:5 | log |  |
 | F94 | seed (seed) | `42` | logs/train_bert_seed42.log:1 | cli |  |
 | F29 | seed (seed) | `42` | configs/baseline_tfidf.yaml:7 | config | scope baseline |
 | F47 | seed (seed) | `42` | configs/train.yaml:22 | config |  |
@@ -146,8 +147,8 @@ Cite a fact in the draft as `[[F12]]` right after the sentence part it supports 
 | F26 | baseline.max_features | `50000` | configs/baseline_tfidf.yaml:4 | config |
 | F27 | baseline.C | `1.0` | configs/baseline_tfidf.yaml:5 | config |
 | F54 | config | `configs/baseline_tfidf.yaml` | logs/baseline.log:1 | cli |
-| F60 | raw | `data/raw/thucnews_2016.zip` | logs/preprocess.log:1 | cli |
-| F61 | out | `data/` | logs/preprocess.log:1 | cli |
+| F61 | raw | `data/raw/thucnews_2016.zip` | logs/preprocess.log:1 | cli |
+| F62 | out | `data/` | logs/preprocess.log:1 | cli |
 | F91 | config | `configs/train.yaml` | logs/train_bert_seed42.log:1 | cli |
 
 ## Logged series (values that change during a run; not conflicts)
@@ -166,13 +167,12 @@ Cite a fact in the draft as `[[F12]]` right after the sentence part it supports 
 - F17 `notes.md:4` - TF-IDF 基线没有调参，直接用默认 C=1.0。
 - F18 `notes.md:5` - 测试集只评一次，按验证集 macro-F1 选 epoch 4 的检查点。
 - F52 `logs/baseline.log:2` test macro_f1=0.874 accuracy=0.882
-- F55 `logs/preprocess.log:2` loaded 74000 raw documents
-- F56 `logs/preprocess.log:3` removed 1210 documents outside length range [20, 2000]
-- F57 `logs/preprocess.log:4` removed 790 exact duplicates
-- F58 `logs/preprocess.log:5` 57600 train samples, 7200 val samples, 7200 test samples
-- F79 `logs/train_bert_seed42.log:2` torch 2.1.2+cu121 | CUDA 12.1 | cuDNN 8902
-- F80 `logs/train_bert_seed42.log:3` device: NVIDIA A100-SXM4-80GB x 1
-- F81 `logs/train_bert_seed42.log:4` git commit: 9f3c2ab
+- F56 `logs/preprocess.log:2` loaded 74000 raw documents
+- F57 `logs/preprocess.log:3` removed 1210 documents outside length range [20, 2000]
+- F58 `logs/preprocess.log:4` removed 790 exact duplicates
+- F59 `logs/preprocess.log:5` 57600 train samples, 7200 val samples, 7200 test samples
+- F80 `logs/train_bert_seed42.log:2` torch 2.1.2+cu121 | CUDA 12.1 | cuDNN 8902
+- F81 `logs/train_bert_seed42.log:3` device: NVIDIA A100-SXM4-80GB x 1
 - F82 `logs/train_bert_seed42.log:5` Namespace(lr=2e-05, batch_size=32, epochs=5, seed=42, max_length=256, warmup_ratio=0.1)
 - F83 `logs/train_bert_seed42.log:6` Epoch 1/5 train_loss=0.412 val_macro_f1=0.912
 - F84 `logs/train_bert_seed42.log:7` Epoch 2/5 train_loss=0.221 val_macro_f1=0.931
@@ -188,7 +188,7 @@ Cite a fact in the draft as `[[F12]]` right after the sentence part it supports 
 - `logs/train_bert_seed42.log:1` `python src/train.py --config configs/train.yaml --lr 2e-5 --epochs 5 --seed 42`
 
 ## Conflicts (must be marked [[CONFIRM: ...]] or resolved in agent.json)
-- **C1** 学习率: `2e-05` (F66, F92, F13; logs/train_bert_seed42.log:5, logs/train_bert_seed42.log:1, notes.md:2; cli/doc_kv/log); `3.0e-5` (F39; configs/train.yaml:14; config) — precedence guess F66
+- **C1** 学习率: `2e-05` (F67, F92, F13; logs/train_bert_seed42.log:5, logs/train_bert_seed42.log:1, notes.md:2; cli/doc_kv/log); `3.0e-5` (F39; configs/train.yaml:14; config) — precedence guess F67
 
 ## Gaps / author questions (write [[GAP: ...]] in the draft where the information belongs)
 - **G1** [control, required, missing] 重复次数/平行样数及结果汇总方式: 每个条件独立运行/平行样多少次？报告的是均值±标准差/标准误还是单次结果？

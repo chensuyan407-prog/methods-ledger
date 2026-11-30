@@ -7,11 +7,11 @@
   "ho_nlp_en",
   "ho_stats"
  ],
- "seconds": 32.0,
+ "seconds": 29.2,
  "extraction": {
-  "fact_recall": 0.9213,
+  "fact_recall": 0.9291,
   "facts_expected": 127,
-  "facts_found": 117,
+  "facts_found": 118,
   "conflict_recall": 1.0,
   "conflicts_expected": 6,
   "conflicts_found": 6,
@@ -29,10 +29,10 @@
  },
  "mutations": {
   "n": 100,
-  "caught_fail": 0.97,
-  "caught_any": 0.97,
+  "caught_fail": 0.99,
+  "caught_any": 0.99,
   "baseline_grep": 0.52,
-  "baseline_checklist": 0.35,
+  "baseline_checklist": 0.37,
   "by_type": {
    "wrong_value": {
     "n": 29,
@@ -43,8 +43,8 @@
    },
    "invented_number": {
     "n": 10,
-    "caught_fail": 9,
-    "caught_any": 9,
+    "caught_fail": 10,
+    "caught_any": 10,
     "baseline_grep": 10,
     "baseline_checklist": 0
    },
@@ -53,7 +53,7 @@
     "caught_fail": 5,
     "caught_any": 5,
     "baseline_grep": 1,
-    "baseline_checklist": 0
+    "baseline_checklist": 1
    },
    "missing_element": {
     "n": 31,
@@ -99,16 +99,16 @@
    },
    "wrong_citation": {
     "n": 4,
-    "caught_fail": 3,
-    "caught_any": 3,
+    "caught_fail": 4,
+    "caught_any": 4,
     "baseline_grep": 0,
-    "baseline_checklist": 0
+    "baseline_checklist": 1
    }
   }
  },
  "robustness": {
-  "n": 15,
-  "passed": 15,
+  "n": 21,
+  "passed": 21,
   "failed": []
  }
 }

@@ -11,7 +11,6 @@
    "category": null,
    "value": "4be1d0e. Results: mean over seeds 1-3 on the GLUE SST-2 validation set (872 sentences).",
    "nums": [
-    4.0,
     1.0,
     3.0,
     872.0
@@ -46,7 +45,6 @@
    "category": null,
    "value": "Code commit: 4be1d0e. Results: mean over seeds 1-3 on the GLUE SST-2 validation set (872 sentences).",
    "nums": [
-    4.0,
     1.0,
     3.0,
     872.0
@@ -98,9 +96,7 @@
    "canon": "code_version",
    "category": "repro",
    "value": "4be1d0e",
-   "nums": [
-    4.0
-   ],
+   "nums": [],
    "scope": "",
    "context": "Code commit: 4be1d0e. Results: mean over seeds 1-3 on the GLUE SST-2 validation set (872 sentences)."
   },

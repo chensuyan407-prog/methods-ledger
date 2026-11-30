@@ -154,11 +154,13 @@ def read_any(path):
 SUPER = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺", "0123456789-+")
 NUM_RE = re.compile(
     r"(?<![\w.])(?:[-−–+]?)(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?"
-    r"(?:\s*(?:[eE][-+−]?\d+|[x×]\s*10\s*\^?\s*\{?[-−+]?\d+\}?|[x×]\s*10[⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+))?"
+    r"(?:\s*(?:[eE][-+−]?\d+|[x×]\s*10\s*\^?\s*\{?[-−+]?\d+\}?|[x×]\s*10[⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+|\^\s*\{?[-−+]?\d+\}?))?"
     r"(?:[kKMB](?![A-Za-z]))?"
     r"(?:\s*%)?"
     r"|(?<![\w.])\.\d+")
 VERSION_RE = re.compile(r"(?<![\w.])v?\d+\.\d+(?:\.\d+)+[\w.+-]*|(?<![\w.])v\d+(?:\.\d+)?\b")
+# commit / revision hashes: 7-40 hex characters with at least one digit and one a-f letter (49c76e9, bcdcba79d07b...)
+HEX_ID_RE = re.compile(r"(?<![\w])(?=[0-9a-fA-F]*\d)(?=[0-9a-fA-F]*[a-fA-F])[0-9a-fA-F]{7,40}(?![\w])")
 NAME_NUM_RE = re.compile(r"(?<![\w.])[A-Za-z][A-Za-z]*[-_]?\d+[A-Za-z0-9]*(?:[-_/][A-Za-z0-9]+)*|(?<![\w.])\d+(?:Ti|TB|GB|bit|-bit|th|st|nd|rd|D)(?![A-Za-z])")
 UNIT_AFTER = re.compile(r"\s*(%|°C|℃|K\b|ms\b|s\b|sec\b|min\b|h\b|hours?\b|days?\b|fs\b|ps\b|ns\b|nm\b|µm|μm|um\b|mm\b|cm\b|mg\b|g\b|kg\b|µg|μg|ng\b|mL\b|ml\b|µL|μL|uL\b|L\b|mM\b|µM|μM|nM\b|M\b|mol\b|rpm\b|×\s*g|x\s*g\b|bar\b|atm\b|Pa\b|kPa\b|MPa\b|eV\b|Ry\b|V\b|mV\b|A\b|mA\b|Hz\b|kHz\b|MHz\b|GB\b|MB\b|TB\b|epochs?\b|steps?\b|samples?\b|images?\b|tokens?\b|params?\b|小时|分钟|秒|天|轮|步|张|条|例|名|个|次|份)")
 
@@ -178,10 +180,13 @@ def parse_num_full(tok):
         mult = {"k": 1e3, "K": 1e3, "M": 1e6, "B": 1e9}[t[-1]]
         t = t[:-1]
     m = re.match(r"^([-+]?[\d,]*\.?\d+)(?:[x×]10\^?\{?([-+]?\d+)\}?)$", t)
+    p = re.match(r"^([-+]?[\d,]*\.?\d+)\^\{?([-+]?\d+)\}?$", t)  # 10^-5, 2^10 (written without the x)
     try:
         if m:
             base = float(m.group(1).replace(",", ""))
             val = base * 10 ** int(m.group(2))
+        elif p:
+            val = float(p.group(1).replace(",", "")) ** int(p.group(2))
         else:
             val = float(t.replace(",", ""))
     except ValueError:
@@ -192,7 +197,7 @@ def parse_num_full(tok):
 def num_tokens(text):
     """[(token, value, is_percent, start, end)] for every number; versions and name-numbers are excluded."""
     masked = list(text)
-    for rx in (VERSION_RE, NAME_NUM_RE):
+    for rx in (VERSION_RE, NAME_NUM_RE, HEX_ID_RE):
         for m in rx.finditer(text):
             for i in range(m.start(), m.end()):
                 masked[i] = " "
@@ -205,6 +210,11 @@ def num_tokens(text):
             continue
         out.append((tok.strip(), v[0], v[1], m.start(), m.end()))
     return out
+
+
+def hex_ids(text):
+    """Commit / revision hashes in a text (lower-case), checked as whole identifiers rather than as numbers."""
+    return [m.group(0).lower() for m in HEX_ID_RE.finditer(text)]
 
 
 def num_equivalents(value, pct):

@@ -136,7 +136,7 @@
    "category": "control",
    "label": "number of repetitions / replicates and how results are aggregated",
    "level": "required",
-   "status": "covered",
+   "status": "marked_gap",
    "units": [
     "u15",
     "u17",
@@ -172,9 +172,9 @@
     "u22"
    ],
    "facts_cited": [
-    "F6",
     "F2",
     "F18",
+    "F6",
     "F4"
    ]
   },
@@ -183,7 +183,7 @@
    "category": "control",
    "label": "statistical test / uncertainty estimate",
    "level": "recommended",
-   "status": "covered",
+   "status": "marked_gap",
    "units": [
     "u15",
     "u17"

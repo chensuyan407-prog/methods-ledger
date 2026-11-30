@@ -1,4 +1,4 @@
-# methods-ledger 0.1.1 self-evaluation, started 2026-11-30T11:01:26.820629Z
+# methods-ledger 0.1.0 self-evaluation, started 2026-11-30T11:09:19.398130Z
 $ python tests/run_eval.py --cases all --out execution/results
 {
  "tag": "",
@@ -9,11 +9,11 @@ $ python tests/run_eval.py --cases all --out execution/results
   "ho_nlp_en",
   "ho_stats"
  ],
- "seconds": 32.0,
+ "seconds": 29.2,
  "extraction": {
-  "fact_recall": 0.9213,
+  "fact_recall": 0.9291,
   "facts_expected": 127,
-  "facts_found": 117,
+  "facts_found": 118,
   "conflict_recall": 1.0,
   "conflicts_expected": 6,
   "conflicts_found": 6,
@@ -31,10 +31,10 @@ $ python tests/run_eval.py --cases all --out execution/results
  },
  "mutations": {
   "n": 100,
-  "caught_fail": 0.97,
-  "caught_any": 0.97,
+  "caught_fail": 0.99,
+  "caught_any": 0.99,
   "baseline_grep": 0.52,
-  "baseline_checklist": 0.35,
+  "baseline_checklist": 0.37,
   "by_type": {
    "wrong_value": {
     "n": 29,
@@ -45,8 +45,8 @@ $ python tests/run_eval.py --cases all --out execution/results
    },
    "invented_number": {
     "n": 10,
-    "caught_fail": 9,
-    "caught_any": 9,
+    "caught_fail": 10,
+    "caught_any": 10,
     "baseline_grep": 10,
     "baseline_checklist": 0
    },
@@ -55,7 +55,7 @@ $ python tests/run_eval.py --cases all --out execution/results
     "caught_fail": 5,
     "caught_any": 5,
     "baseline_grep": 1,
-    "baseline_checklist": 0
+    "baseline_checklist": 1
    },
    "missing_element": {
     "n": 31,
@@ -101,20 +101,20 @@ $ python tests/run_eval.py --cases all --out execution/results
    },
    "wrong_citation": {
     "n": 4,
-    "caught_fail": 3,
-    "caught_any": 3,
+    "caught_fail": 4,
+    "caught_any": 4,
     "baseline_grep": 0,
-    "baseline_checklist": 0
+    "baseline_checklist": 1
    }
   }
  },
  "robustness": {
-  "n": 15,
-  "passed": 15,
+  "n": 21,
+  "passed": 21,
   "failed": []
  }
 }
-[exit 0, 32.2 s]
+[exit 0, 29.4 s]
 
 $ python tests/fresh_run.py
 $ python.exe ml_extract.py --case case.json --out output --work work
@@ -131,7 +131,7 @@ next: read <tmp>\work\facts.md, write <tmp>\work\draft.md
 $ cp tests/fresh_case/draft.md work/draft.md   (draft written by the agent after reading work/facts.md)
 $ python.exe ml_build.py --work work --out output
 status: success - all checks pass; 17 items await author confirmation
-fails 0  warns 5  facts cited 22  questions 17  preview: {'png': 'methods_preview.png', 'pdf': 'methods_preview.pdf', 'note': 'pymupdf story, 2 pages'}
+fails 0  warns 5  facts cited 22  questions 17  preview: pymupdf story, 2 pages
 warn T05 l.7: cited F18 (metric = roc_auc_score) but its value is not in the sentence
 warn T05 l.21: cited F2 (auc_cv_mean.metric = auc_cv_mean) but its value is not in the sentence
 warn T05 l.21: cited F4 (auc_cv_sd.metric = auc_cv_sd) but its value is not in the sentence
@@ -140,6 +140,6 @@ warn T05 l.21: cited F14 (stratify = y) but its value is not in the sentence
 outputs in <tmp>\output
 
 [exit 0]
-total 0.7 s
-[exit 0, 0.8 s]
-wall 32.98 s
+total 0.6 s
+[exit 0, 0.7 s]
+wall 30.06 s

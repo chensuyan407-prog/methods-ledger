@@ -25,6 +25,14 @@
   },
   {
    "level": "warn",
+   "code": "K02",
+   "msg": "element not covered and not marked as a gap: 预处理/筛选 -> write it with sources or add [[GAP: 请说明预处理与筛选（剔除了什么、剔除多少条）。...]]",
+   "unit": null,
+   "line": null,
+   "element": "E_preproc"
+  },
+  {
+   "level": "warn",
    "code": "K03",
    "msg": "facts in the materials never used in the chapter: dataset (F33); validation file (F35); test file (F36); cuDNN version (F97); training steps / iterations (F103)",
    "unit": null,
@@ -69,7 +77,7 @@
    ],
    "facts_cited": [
     "F3",
-    "F62"
+    "F63"
    ]
   },
   {
@@ -107,13 +115,13 @@
     "u38"
    ],
    "facts_cited": [
+    "F9",
+    "F12",
+    "F108",
     "F63",
     "F106",
-    "F64",
-    "F12",
-    "F9",
-    "F108",
-    "F62"
+    "F65",
+    "F64"
    ]
   },
   {
@@ -121,14 +129,14 @@
    "category": "data",
    "label": "预处理/筛选",
    "level": "recommended",
-   "status": "covered",
+   "status": "missing",
    "units": [
     "u4",
     "u5",
     "u37"
    ],
    "facts_cited": [
-    "F70"
+    "F71"
    ]
   },
   {
@@ -144,7 +152,7 @@
     "u40"
    ],
    "facts_cited": [
-    "F76",
+    "F77",
     "F30"
    ]
   },
@@ -164,11 +172,11 @@
    ],
    "facts_cited": [
     "F38",
-    "F67",
     "F92",
-    "F66",
-    "F28",
-    "F68"
+    "F67",
+    "F69",
+    "F68",
+    "F28"
    ]
   },
   {
@@ -182,8 +190,8 @@
     "u43"
    ],
    "facts_cited": [
-    "F98",
-    "F99"
+    "F99",
+    "F98"
    ]
   },
   {
@@ -200,11 +208,11 @@
     "u37"
    ],
    "facts_cited": [
-    "F21",
-    "F95",
-    "F96",
     "F20",
-    "F22"
+    "F21",
+    "F96",
+    "F22",
+    "F95"
    ]
   },
   {
@@ -221,7 +229,7 @@
     "u40"
    ],
    "facts_cited": [
-    "F69"
+    "F70"
    ]
   },
   {
@@ -229,7 +237,7 @@
    "category": "control",
    "label": "重复次数/平行样数及结果汇总方式",
    "level": "required",
-   "status": "covered",
+   "status": "marked_gap",
    "units": [
     "u32",
     "u36",
@@ -242,7 +250,7 @@
    "category": "control",
    "label": "基线（含版本）及同预算对照条件",
    "level": "required",
-   "status": "covered",
+   "status": "marked_gap",
    "units": [
     "u15",
     "u26",
@@ -282,7 +290,7 @@
    "category": "control",
    "label": "统计检验/不确定度估计",
    "level": "recommended",
-   "status": "covered",
+   "status": "marked_gap",
    "units": [
     "u11",
     "u32",
@@ -307,8 +315,8 @@
    ],
    "facts_cited": [
     "F53",
-    "F65",
-    "F90"
+    "F90",
+    "F66"
    ]
   },
   {

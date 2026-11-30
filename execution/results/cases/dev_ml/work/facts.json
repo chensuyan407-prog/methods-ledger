@@ -860,6 +860,22 @@
    "id": "F55",
    "file": "logs/preprocess.log",
    "line": 2,
+   "kind": "log",
+   "key": "documents",
+   "path": "text.n_samples",
+   "canon": "n_samples",
+   "category": "data",
+   "value": "74000",
+   "nums": [
+    74000.0
+   ],
+   "scope": "",
+   "context": "loaded 74000 raw documents"
+  },
+  {
+   "id": "F56",
+   "file": "logs/preprocess.log",
+   "line": 2,
    "kind": "doc",
    "key": "log_line",
    "path": "log_line",
@@ -874,7 +890,7 @@
    "doc_class": "log"
   },
   {
-   "id": "F56",
+   "id": "F57",
    "file": "logs/preprocess.log",
    "line": 3,
    "kind": "doc",
@@ -893,7 +909,7 @@
    "doc_class": "log"
   },
   {
-   "id": "F57",
+   "id": "F58",
    "file": "logs/preprocess.log",
    "line": 4,
    "kind": "doc",
@@ -910,7 +926,7 @@
    "doc_class": "log"
   },
   {
-   "id": "F58",
+   "id": "F59",
    "file": "logs/preprocess.log",
    "line": 5,
    "kind": "doc",
@@ -929,7 +945,7 @@
    "doc_class": "log"
   },
   {
-   "id": "F59",
+   "id": "F60",
    "file": "logs/preprocess.log",
    "line": 1,
    "kind": "cli",
@@ -943,7 +959,7 @@
    "context": "2024-03-02 10:11:05 INFO $ python src/preprocess.py --raw data/raw/thucnews_2016.zip --out data/"
   },
   {
-   "id": "F60",
+   "id": "F61",
    "file": "logs/preprocess.log",
    "line": 1,
    "kind": "cli",
@@ -957,7 +973,7 @@
    "context": "2024-03-02 10:11:05 INFO $ python src/preprocess.py --raw data/raw/thucnews_2016.zip --out data/"
   },
   {
-   "id": "F61",
+   "id": "F62",
    "file": "logs/preprocess.log",
    "line": 1,
    "kind": "cli",
@@ -971,7 +987,7 @@
    "context": "2024-03-02 10:11:05 INFO $ python src/preprocess.py --raw data/raw/thucnews_2016.zip --out data/"
   },
   {
-   "id": "F62",
+   "id": "F63",
    "file": "logs/preprocess.log",
    "line": 5,
    "kind": "log",
@@ -987,7 +1003,7 @@
    "context": "2024-03-02 10:12:44 INFO 57600 train samples, 7200 val samples, 7200 test samples"
   },
   {
-   "id": "F63",
+   "id": "F64",
    "file": "logs/preprocess.log",
    "line": 5,
    "kind": "log",
@@ -1003,7 +1019,7 @@
    "context": "2024-03-02 10:12:44 INFO 57600 train samples, 7200 val samples, 7200 test samples"
   },
   {
-   "id": "F64",
+   "id": "F65",
    "file": "logs/preprocess.log",
    "line": 5,
    "kind": "log",
@@ -1019,7 +1035,7 @@
    "context": "2024-03-02 10:12:44 INFO 57600 train samples, 7200 val samples, 7200 test samples"
   },
   {
-   "id": "F65",
+   "id": "F66",
    "file": "logs/train_bert_seed42.log",
    "line": 4,
    "kind": "log",
@@ -1028,14 +1044,12 @@
    "canon": "code_version",
    "category": "repro",
    "value": "9f3c2ab",
-   "nums": [
-    9.0
-   ],
+   "nums": [],
    "scope": "",
    "context": "2024-03-03 09:00:04 INFO git commit: 9f3c2ab"
   },
   {
-   "id": "F66",
+   "id": "F67",
    "file": "logs/train_bert_seed42.log",
    "line": 5,
    "kind": "log",
@@ -1051,7 +1065,7 @@
    "context": "2024-03-03 09:00:10 INFO Namespace(lr=2e-05, batch_size=32, epochs=5, seed=42, max_length=256, warmup_ratio=0.1)"
   },
   {
-   "id": "F67",
+   "id": "F68",
    "file": "logs/train_bert_seed42.log",
    "line": 5,
    "kind": "log",
@@ -1067,7 +1081,7 @@
    "context": "2024-03-03 09:00:10 INFO Namespace(lr=2e-05, batch_size=32, epochs=5, seed=42, max_length=256, warmup_ratio=0.1)"
   },
   {
-   "id": "F68",
+   "id": "F69",
    "file": "logs/train_bert_seed42.log",
    "line": 5,
    "kind": "log",
@@ -1083,7 +1097,7 @@
    "context": "2024-03-03 09:00:10 INFO Namespace(lr=2e-05, batch_size=32, epochs=5, seed=42, max_length=256, warmup_ratio=0.1)"
   },
   {
-   "id": "F69",
+   "id": "F70",
    "file": "logs/train_bert_seed42.log",
    "line": 5,
    "kind": "log",
@@ -1099,7 +1113,7 @@
    "context": "2024-03-03 09:00:10 INFO Namespace(lr=2e-05, batch_size=32, epochs=5, seed=42, max_length=256, warmup_ratio=0.1)"
   },
   {
-   "id": "F70",
+   "id": "F71",
    "file": "logs/train_bert_seed42.log",
    "line": 5,
    "kind": "log",
@@ -1115,7 +1129,7 @@
    "context": "2024-03-03 09:00:10 INFO Namespace(lr=2e-05, batch_size=32, epochs=5, seed=42, max_length=256, warmup_ratio=0.1)"
   },
   {
-   "id": "F71",
+   "id": "F72",
    "file": "logs/train_bert_seed42.log",
    "line": 5,
    "kind": "log",
@@ -1131,7 +1145,7 @@
    "context": "2024-03-03 09:00:10 INFO Namespace(lr=2e-05, batch_size=32, epochs=5, seed=42, max_length=256, warmup_ratio=0.1)"
   },
   {
-   "id": "F72",
+   "id": "F73",
    "file": "logs/train_bert_seed42.log",
    "line": 6,
    "kind": "log",
@@ -1148,7 +1162,7 @@
    "series": "first"
   },
   {
-   "id": "F73",
+   "id": "F74",
    "file": "logs/train_bert_seed42.log",
    "line": 10,
    "kind": "log",
@@ -1165,7 +1179,7 @@
    "series": "last"
   },
   {
-   "id": "F74",
+   "id": "F75",
    "file": "logs/train_bert_seed42.log",
    "line": 6,
    "kind": "log",
@@ -1182,7 +1196,7 @@
    "series": "first"
   },
   {
-   "id": "F75",
+   "id": "F76",
    "file": "logs/train_bert_seed42.log",
    "line": 11,
    "kind": "log",
@@ -1199,7 +1213,7 @@
    "series": "last"
   },
   {
-   "id": "F76",
+   "id": "F77",
    "file": "logs/train_bert_seed42.log",
    "line": 11,
    "kind": "log",
@@ -1215,7 +1229,7 @@
    "context": "2024-03-03 10:40:20 INFO best checkpoint: epoch 4 (val_macro_f1=0.940)"
   },
   {
-   "id": "F77",
+   "id": "F78",
    "file": "logs/train_bert_seed42.log",
    "line": 12,
    "kind": "log",
@@ -1231,7 +1245,7 @@
    "context": "2024-03-03 10:41:02 INFO test macro_f1=0.936 accuracy=0.941"
   },
   {
-   "id": "F78",
+   "id": "F79",
    "file": "logs/train_bert_seed42.log",
    "line": 12,
    "kind": "log",
@@ -1248,7 +1262,7 @@
    "series": "first"
   },
   {
-   "id": "F79",
+   "id": "F80",
    "file": "logs/train_bert_seed42.log",
    "line": 2,
    "kind": "doc",
@@ -1266,7 +1280,7 @@
    "doc_class": "log"
   },
   {
-   "id": "F80",
+   "id": "F81",
    "file": "logs/train_bert_seed42.log",
    "line": 3,
    "kind": "doc",
@@ -1280,23 +1294,6 @@
    ],
    "scope": "",
    "context": "2024-03-03 09:00:03 INFO device: NVIDIA A100-SXM4-80GB x 1",
-   "doc_class": "log"
-  },
-  {
-   "id": "F81",
-   "file": "logs/train_bert_seed42.log",
-   "line": 4,
-   "kind": "doc",
-   "key": "log_line",
-   "path": "log_line",
-   "canon": null,
-   "category": null,
-   "value": "git commit: 9f3c2ab",
-   "nums": [
-    9.0
-   ],
-   "scope": "",
-   "context": "2024-03-03 09:00:04 INFO git commit: 9f3c2ab",
    "doc_class": "log"
   },
   {
@@ -1944,9 +1941,9 @@
    "values": [
     {
      "value": "2e-05",
-     "fact": "F66",
+     "fact": "F67",
      "facts": [
-      "F66",
+      "F67",
       "F92",
       "F13"
      ],
@@ -1980,13 +1977,13 @@
     }
    ],
    "facts": [
-    "F66",
+    "F67",
     "F92",
     "F39",
     "F13"
    ],
    "n_files": 3,
-   "precedence_guess": "F66",
+   "precedence_guess": "F67",
    "overridden_code_defaults": [
     "F111=2e-5 (src/train.py:9)"
    ],
@@ -2036,7 +2033,7 @@
     "F15",
     "F29",
     "F47",
-    "F69",
+    "F70",
     "F94"
    ],
    "why": "one seed, no repetition count"

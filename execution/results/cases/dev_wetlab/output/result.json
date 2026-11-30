@@ -1,7 +1,6 @@
 {
  "case_id": "dev_wetlab_mtt",
- "summary": "Editable Methods/Experiments chapter delivered: 9/9 required elements are material-backed or explicitly marked as gaps; 14 parameter rows (1 not reported); 2 cross-source conflicts and 11 author questions listed; status success.",
- "methods_markdown": "# Materials and Methods\n\n## Procedure\n\n1. Cell seeding: HeLa cells (ATCC CCL-2, passage 12) were seeded at 5,000 cells per well in 96-well plates in 100 µL DMEM with 10% FBS; output: plates P1–P3.\n2. Attachment: plates were incubated for 24 h at 37 °C and 5% CO2.\n3. Treatment: cells were treated with compound K-17 (lot KX-0412) at 0, 1, 5, 10, 50 and 100 µM with a final DMSO concentration of 0.1%, then incubated for 48 h.\n4. MTT labelling: 10 µL MTT (5 mg/mL) was added per well and incubated at 37 °C for 45 min [AUTHOR TO CONFIRM: C1 the SOP specifies 30 min; the notebook records 45 min for this run because the reader was booked. Text uses the notebook value].\n5. Solubilisation: the medium was removed, 100 µL DMSO was added and the plates were shaken for 10 min [AUTHOR TO CONFIRM: C2 the reader additionally shakes 5 s before reading (reader_settings.txt:8)].\n6. Readout: absorbance was read at 570 nm with a 630 nm reference (decision rule for exclusion: wells with visible contamination were excluded; well H12 on plate P2 was excluded ).\n\n## Instrument settings\n\nAbsorbance was measured on a BioTek Synergy H1 with Gen5 3.11 as an endpoint read at 570 nm with a 630 nm reference wavelength, a read height of 8.5 mm and a chamber temperature of 25 °C.\n\n## Controls, replicates and statistics\n\nEach plate included vehicle wells (0.1% DMSO), blank wells (medium only) and a doxorubicin 1 µM positive control. Plates P1–P3 were three independent experiments; viability is reported as mean ± SD with n = 3 per concentration. Concentration–response curves were fitted with a four-parameter log-logistic model (LL.4) to estimate the IC50 with delta-method intervals. Treatment groups were compared with the vehicle by one-way ANOVA with Dunnett's post hoc test at alpha = 0.05. Analyses used R 4.3.1 and drc 3.0-1 with set.seed(7).\n\n## Data availability and reproducibility\n\nThe plate-reader export and analysis script are part of the study materials [TO CONFIRM: Where will raw absorbance data and analysis.R be deposited (repository/DOI)?]. Background subtraction and normalisation to vehicle [TO CONFIRM: How were blank subtraction and normalisation to vehicle computed?].\n\n## Limitations\n\n- Only one cell line (HeLa, passage 12) was tested; responses of other cell types are unknown.\n- The MTT incubation (45 min) deviated from the SOP (30 min) in all three experiments [AUTHOR TO CONFIRM: C1 confirm the deviation applied to all plates], so absolute absorbance values may not be comparable with SOP runs.\n- Each concentration rests on n = 3 independent experiments; one well was lost to contamination.\n\n\n**Table. Parameters and their sources**\n\n\n\n| Parameter | Value | Unit | Applies to | Source | Status |\n|---|---|---|---|---|---|\n| duration | 45 min | - | text/duration | notebook_2024-05.txt:3 (F15) | CONFLICT C1 - author to confirm |\n| temperature | 25 °C | - | - | reader_settings.txt:7 (F41) | cited in text; other values: reader_settings.txt:7=25 |\n| wavelength | 570 nm | - | - | reader_settings.txt:4 (F33) | cited in text; other values: reader_settings.txt:4=570; reader_settings.txt:5=630 |\n| lot / catalogue number | KX-0412 | - | - | notebook_2024-05.txt:2 (F14) | cited in text |\n| reagent / material | ATCC CCL-2 | - | - | notebook_2024-05.txt:1 (F13) | cited in text |\n| instrument | BioTek Synergy H1 | - | - | reader_settings.txt:1 (F30) | cited in text |\n| software (Software) | Gen5 3.11 | - | - | reader_settings.txt:2 (F31) | cited in text |\n| statistics software (r) | 4.3.1 | - | - | analysis.R:1 (F3) | cited in text |\n| statistics software (drc) | 3.0-1 | - | - | analysis.R:2 (F4) | cited in text |\n| significance level | 0.05 | - | - | analysis.R:9 (F2) | cited in text |\n| repetitions / replicates | 3 | - | - | notebook_2024-05.txt:4 (F16) | cited in text |\n| statistical test | one-way ANOVA | - | - | analysis.R:7 (F6) | cited in text; other values: analysis.R:7=Dunnett; analysis.R:8=aov |\n| random seed | 7 | - | set | analysis.R:3 (F5) | cited in text |\n| evaluation metrics / measured outcomes | not reported | - | - | not in materials | not_reported |\n",
+ "methods_markdown": "# Materials and Methods\n\n## Procedure\n\n1. Cell seeding: HeLa cells (ATCC CCL-2, passage 12) were seeded at 5,000 cells per well in 96-well plates in 100 µL DMEM with 10% FBS; output: plates P1–P3.\n2. Attachment: plates were incubated for 24 h at 37 °C and 5% CO2.\n3. Treatment: cells were treated with compound K-17 (lot KX-0412) at 0, 1, 5, 10, 50 and 100 µM with a final DMSO concentration of 0.1%, then incubated for 48 h.\n4. MTT labelling: 10 µL MTT (5 mg/mL) was added per well and incubated at 37 °C for 45 min [AUTHOR TO CONFIRM: C1 the SOP specifies 30 min; the notebook records 45 min for this run because the reader was booked. Text uses the notebook value].\n5. Solubilisation: the medium was removed, 100 µL DMSO was added and the plates were shaken for 10 min [AUTHOR TO CONFIRM: C2 the reader additionally shakes 5 s before reading (reader_settings.txt:8)].\n6. Readout: absorbance was read at 570 nm with a 630 nm reference (decision rule for exclusion: wells with visible contamination were excluded; well H12 on plate P2 was excluded ).\n\n## Instrument settings\n\nAbsorbance was measured on a BioTek Synergy H1 with Gen5 3.11 as an endpoint read at 570 nm with a 630 nm reference wavelength, a read height of 8.5 mm and a chamber temperature of 25 °C.\n\n## Controls, replicates and statistics\n\nEach plate included vehicle wells (0.1% DMSO), blank wells (medium only) and a doxorubicin 1 µM positive control. Plates P1–P3 were three independent experiments; viability is reported as mean ± SD with n = 3 per concentration. Concentration–response curves were fitted with a four-parameter log-logistic model (LL.4) to estimate the IC50 with delta-method intervals. Treatment groups were compared with the vehicle by one-way ANOVA with Dunnett's post hoc test at alpha = 0.05. Analyses used R 4.3.1 and drc 3.0-1 with set.seed(7).\n\n## Data availability and reproducibility\n\nThe plate-reader export and analysis script are part of the study materials [TO CONFIRM: Where will raw absorbance data and analysis.R be deposited (repository/DOI)?]. Background subtraction and normalisation to vehicle [TO CONFIRM: How were blank subtraction and normalisation to vehicle computed?].\n\n## Limitations\n\n- Only one cell line (HeLa, passage 12) was tested; responses of other cell types are unknown.\n- The MTT incubation (45 min) deviated from the SOP (30 min) in all three experiments [AUTHOR TO CONFIRM: C1 confirm the deviation applied to all plates], so absolute absorbance values may not be comparable with SOP runs.\n- Each concentration rests on n = 3 independent experiments; one well was lost to contamination.\n\n\n**Table. Parameters and their sources**\n\n\n\n| Parameter | Value | Unit | Applies to | Source | Status |\n|---|---|---|---|---|---|\n| duration | 45 min | - | text/duration | notebook_2024-05.txt:3 (F15) | CONFLICT C1 - author to confirm |\n| temperature | 25 °C | - | - | reader_settings.txt:7 (F41) | cited in text; other values: reader_settings.txt:7=25 |\n| wavelength | 570 nm | - | - | reader_settings.txt:4 (F33) | cited in text; other values: reader_settings.txt:4=570; reader_settings.txt:5=630 |\n| lot / catalogue number | KX-0412 | - | - | notebook_2024-05.txt:2 (F14) | cited in text |\n| reagent / material | ATCC CCL-2 | - | - | notebook_2024-05.txt:1 (F13) | cited in text |\n| instrument | BioTek Synergy H1 | - | - | reader_settings.txt:1 (F30) | cited in text |\n| software (Software) | Gen5 3.11 | - | - | reader_settings.txt:2 (F31) | cited in text |\n| statistics software (r) | 4.3.1 | - | - | analysis.R:1 (F3) | cited in text |\n| statistics software (drc) | 3.0-1 | - | - | analysis.R:2 (F4) | cited in text |\n| significance level | 0.05 | - | - | analysis.R:9 (F2) | cited in text |\n| repetitions / replicates | 3 | - | - | notebook_2024-05.txt:4 (F16) | cited in text |\n| statistical test | one-way ANOVA | - | - | analysis.R:7 (F6) | cited in text; other values: analysis.R:7=Dunnett; analysis.R:8=aov |\n| random seed | 7 | - | set | analysis.R:3 (F5) | cited in text |\n",
  "parameters": [
   {
    "name": "duration",
@@ -234,22 +233,6 @@
    "all_sources": [
     "analysis.R:3"
    ]
-  },
-  {
-   "name": "evaluation metrics / measured outcomes",
-   "canonical": "E_metric",
-   "category": "control",
-   "value": "not reported",
-   "unit": "-",
-   "applies_to": "-",
-   "source": "-",
-   "fact": "",
-   "source_kind": "none",
-   "status": "not_reported",
-   "other_values": [],
-   "all_sources": [],
-   "gap": "G2",
-   "question": "Define each metric (and on which split / at which checkpoint it is computed)."
   }
  ],
  "evidence": [
@@ -1283,88 +1266,74 @@
  ],
  "status": "success",
  "status_reason": "all checks pass; 11 items await author confirmation",
- "not_reported": [
-  {
-   "element": "E_metric",
-   "label": "evaluation metrics / measured outcomes",
-   "category": "control",
-   "status": "not_reported",
-   "question": "Define each metric (and on which split / at which checkpoint it is computed).",
-   "gap": "G2"
-  }
- ],
  "skill": {
   "name": "methods-ledger",
-  "version": "0.1.1"
+  "version": "0.1.0"
  },
  "language": "en",
  "profile": "wetlab",
  "artifacts": {
-  "methods.md": "methods.md",
-  "methods_annotated.md": "methods_annotated.md",
-  "methods_annotated.html": "methods_annotated.html",
-  "methods.docx": "methods.docx",
-  "methods_preview.pdf": "methods_preview.pdf",
-  "methods_preview.png": "methods_preview.png",
-  "param_table.csv": "param_table.csv",
-  "param_table.md": "param_table.md",
-  "fact_map.json": "fact_map.json",
-  "questions.md": "questions.md",
-  "check_report.json": "check_report.json",
-  "review.md": "review.md",
-  "result.json": "result.json"
+  "methods.md": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmpgpk1f347\\out\\methods.md",
+  "methods_annotated.md": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmpgpk1f347\\out\\methods_annotated.md",
+  "methods_annotated.html": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmpgpk1f347\\out\\methods_annotated.html",
+  "methods.docx": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmpgpk1f347\\out\\methods.docx",
+  "methods_preview.pdf": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmpgpk1f347\\out\\methods_preview.pdf",
+  "methods_preview.png": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmpgpk1f347\\out\\methods_preview.png",
+  "param_table.csv": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmpgpk1f347\\out\\param_table.csv",
+  "param_table.md": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmpgpk1f347\\out\\param_table.md",
+  "fact_map.json": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmpgpk1f347\\out\\fact_map.json",
+  "questions.md": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmpgpk1f347\\out\\questions.md",
+  "check_report.json": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmpgpk1f347\\out\\check_report.json",
+  "review.md": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmpgpk1f347\\out\\review.md",
+  "result.json": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmpgpk1f347\\out\\result.json"
  },
- "preview": {
-  "png": "methods_preview.png",
-  "pdf": "methods_preview.pdf",
-  "note": "pymupdf story, 2 pages"
- },
+ "preview": "pymupdf story, 2 pages",
  "sources": [
   {
    "path": "analysis.R",
    "class": "code",
-   "sha256": "df8ff88757304dda01fdca26da768ba3639b3def5e6f2d1bc25c427387c8eafb",
-   "bytes": 318,
+   "sha256": "e850fea6a41656e69c3ee2fc0dbe694d416951c1bad85628eb7ccbd06c5f3f89",
+   "bytes": 327,
    "facts": 7,
    "problems": []
   },
   {
    "path": "case.json",
    "class": "case",
-   "sha256": "297944448718813172c425a64f78e7aa9f83f3a01050db5c22eee53a146bc0c3",
-   "bytes": 601,
+   "sha256": "f148fa77c12536b303c80e199853ef4ef81e8d25e2effc2445044253d019eb59",
+   "bytes": 604,
    "facts": 0,
    "problems": []
   },
   {
    "path": "notebook_2024-05.txt",
    "class": "doc",
-   "sha256": "a48a720a82c2cc55595f3a8727cbd0306b65d76d6bbfd72e469470a1655e70ea",
-   "bytes": 319,
+   "sha256": "327bc0f5fb5572ed8bcdfdbc5b9db8131fedb457ed333fe3b80ae188e715e8be",
+   "bytes": 324,
    "facts": 9,
    "problems": []
   },
   {
    "path": "protocol.md",
    "class": "doc",
-   "sha256": "317b0421f05ed5c292a0b27d1254679122f8b33fd3d5807f9e3f8bab14b88c3b",
-   "bytes": 523,
+   "sha256": "8a66d1338d56e66af0cefc9ffc7c26c796639acc5f14a3dffb03c954136256c1",
+   "bytes": 534,
    "facts": 13,
    "problems": []
   },
   {
    "path": "reader_settings.txt",
    "class": "doc",
-   "sha256": "810f6d7e6f236562cb0de8c3de22e99bac574db6046a36f4dc10c74ccaf0e1a4",
-   "bytes": 199,
+   "sha256": "415d2ab99b3997bef392f403e28e054dcb36376869f57316fc09bbde7f427a27",
+   "bytes": 207,
    "facts": 17,
    "problems": []
   },
   {
    "path": "viability_summary.csv",
    "class": "table",
-   "sha256": "e3e212783ad755f024e4913a13520b44205f120b77b45417eccd6bf43a538e3a",
-   "bytes": 128,
+   "sha256": "64a0cc17cf2ce430e070d8b87148866e3c679d142007a381b762ed20be5ff2c9",
+   "bytes": 135,
    "facts": 19,
    "problems": []
   }
@@ -1417,13 +1386,13 @@
      "u27"
     ],
     "facts_cited": [
-     "F27",
      "F42",
-     "F41",
-     "F26",
      "F15",
-     "F29",
-     "F28"
+     "F41",
+     "F27",
+     "F26",
+     "F28",
+     "F29"
     ]
    },
    {
@@ -1455,9 +1424,9 @@
      "u22"
     ],
     "facts_cited": [
-     "F31",
      "F3",
-     "F4"
+     "F4",
+     "F31"
     ]
    },
    {
@@ -1518,9 +1487,9 @@
      "u21"
     ],
     "facts_cited": [
+     "F2",
      "F6",
-     "F7",
-     "F2"
+     "F7"
     ]
    },
    {
@@ -1748,8 +1717,8 @@
   }
  ],
  "uncertainty": [
-  "G1: ordered procedure (input -> operation -> output per step) - only_mentioned_in_text (materials do not report it; kept as not_reported, never filled in)",
-  "G2: evaluation metrics / measured outcomes - only_mentioned_in_text (materials do not report it; kept as not_reported, never filled in)",
+  "G1: ordered procedure (input -> operation -> output per step) - only_mentioned_in_text",
+  "G2: evaluation metrics / measured outcomes - only_mentioned_in_text",
   "C1: duration (MTT) has 2 different values in the materials",
   "C2: duration (shak) has 2 different values in the materials",
   "N02 name 'IC50' does not occur in any material file",
@@ -1759,7 +1728,7 @@
   "against_input_draft": [],
   "build_history": [
    {
-    "at": "2026-11-30T11:01:28Z",
+    "at": "2026-11-30T11:09:21Z",
     "draft_sha256": "df97673ed8c5bbac37123638708db19284a83738ccc878e30eab188068ad1f29",
     "fails": 0,
     "warns": 2,
@@ -1918,5 +1887,5 @@
   "F50"
  ],
  "n_facts_extracted": 65,
- "built_at": "2026-11-30T11:01:28Z"
+ "built_at": "2026-11-30T11:09:21Z"
 }

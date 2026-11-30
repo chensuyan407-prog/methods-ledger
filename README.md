@@ -26,13 +26,13 @@ python src/reproduce.py        # optional: pip install pymupdf (PDF materials an
 
 | measure | dev (3) | held-out (2) at code freeze | all 5, final |
 |---|---:|---:|---:|
-| expected facts extracted | 73/80 | 36/47 | 117/127 |
+| expected facts extracted | 74/80 | 36/47 | 118/127 |
 | real conflicts found / false conflicts | 3/3 / 0 | 2/3 / 3 | 6/6 / 0 |
-| planted defects caught (FAIL) | 58/60 | 39/40 | 97/100 |
+| planted defects caught (FAIL) | 59/60 | 39/40 | 99/100 |
 | baseline: grep numbers/versions in the materials | 35/60 | 17/40 | 52/100 |
 | baseline: checklist coverage only | 21/60 | 14/40 | 35/100 |
 | gold drafts without FAIL | 3/3 | 0/2 | 5/5 |
-| robustness checks | | | 15/15 |
+| robustness checks | | | 21/21 |
 
 The held-out set was changed by post-freeze fixes (placeholder/per-row seeds and baseline configs no longer reported as
 conflicts; survey counts, R `alpha`, imputation counts extracted); both numbers are kept. Details and concrete limits:

@@ -1,7 +1,6 @@
 {
  "case_id": "ho_stats_sleep",
- "summary": "已生成可编辑的方法与实验章节：六类要素中 10/10 项必需要素由材料支撑或显式标注缺口；参数表 16 行（4 项材料未记录，标为 not_reported）；1 处跨源取值冲突、15 条待作者确认；运行状态 success。",
- "methods_text": "# 2 研究方法\n\n## 2.1 研究对象与抽样\n\n调查于 2023-10-09 至 2023-10-27 开展，对象为某综合性大学本科一至四年级学生，按学院分层整群抽样。纳入标准为在校本科生且知情同意；排除作答时间 < 120 秒或缺失项 > 20% 的问卷。研究经伦理审查批准（批号 XJ-2023-118）。\n\n## 2.2 数据清洗步骤\n\n1. 收集原始问卷：共 2846 份。\n2. 剔除作答时间 < 120 秒的问卷 131 份。\n3. 剔除缺失项 > 20% 的问卷 77 份。\n4. 得到分析样本 2638 份，与上述剔除数一致。\n5. 协变量缺失用多重插补处理，插补 20 次 【待作者确认：笔记称 m=10 即可（notes.txt:2），脚本与日志为 20；正文按日志写 20】。\n\n设计样本量为 2500 份有效问卷（预期患病率 30%，容许误差 2%）。本研究无训练/测试划分 【待确认：是否说明为何不需要数据划分（横断面推断研究）】。\n\n## 2.3 变量定义\n\n睡眠质量用匹兹堡睡眠质量指数（PSQI）测量，PSQI > 7 判为睡眠质量差；GPA 处于后 25% 定义为学业表现差。\n\n## 2.4 统计分析\n\n以睡眠质量差为结局，建立含学院随机截距的混合效应 logistic 回归（glmer，固定效应为学业表现差、年级、性别），在多重插补数据上分别拟合后合并结果。显著性水平 α = 0.05。另以完整病例分析作敏感性分析。随机种子为 2023。对照设置 【待确认：是否有对照组或参照类别（如年级参照水平）需要说明？】；每个模型只拟合一次，结果的不确定度由置信区间表示 【待确认：请确认报告 OR 及 95% 置信区间】。\n\n## 2.5 软件与可复现性\n\n分析使用 R 4.3.2 、mice 3.16.0 与 lme4 1.1-35。分析脚本为 analysis.R 【待确认：请提供代码仓库地址与版本号，以及运行命令（如 Rscript analysis.R）】。数据获取方式 【待确认：原始问卷数据是否可公开获取或经申请获取？】。\n\n## 2.6 局限\n\n- 样本仅来自一所综合性大学，结论不能直接外推到其他高校。\n- 横断面调查只在 2023-10-09 至 2023-10-27 开展，不能判断睡眠与学业的时间先后。\n- 作答时间 < 120 秒的 131 份问卷被剔除，若这些学生睡眠质量系统性不同，会造成选择偏倚。\n\n\n**表 参数及来源**\n\n\n\n| 参数 | 取值 | 单位 | 作用对象 | 来源 | 状态 |\n|---|---|---|---|---|---|\n| 数据集版本 | 2023-10-09 至 2023-10-27 | - | - | 问卷说明.md:2 (F22) | 正文已引用 |\n| 纳入/排除标准 | 在校本科生、知情同意 | - | - | 问卷说明.md:6 (F27) | 正文已引用; 其他取值：问卷说明.md:7=问卷作答时间 < 120 秒或缺失项 > 20% |\n| 批号/货号 | XJ-2023-118 | - | - | 问卷说明.md:8 (F31) | 正文已引用 |\n| 插补次数 | 20 | - | - | cleaning_log.txt:5 (F16) | 冲突 C1，待作者确认 |\n| 样本数 | 2846 | - | - | cleaning_log.txt:1 (F9) | 正文已引用; 其他取值：cleaning_log.txt:4=2638; notes.txt:1=2500 |\n| 受试者/样本来源 | 某综合性大学本科一至四年级学生 | - | - | 问卷说明.md:3 (F24) | 正文出现（未标注） |\n| 统计软件 (r) | 4.3.2 | - | - | analysis.R:1 (F4) | 正文已引用 |\n| 统计软件 (mice) | 3.16.0 | - | - | analysis.R:2 (F5) | 正文已引用 |\n| 统计软件 (lme4) | 1.1-35 | - | - | analysis.R:3 (F6) | 正文已引用 |\n| 显著性水平 | 0.05 | - | - | analysis.R:8 (F3) | 正文已引用 |\n| 统计检验 | glmer | - | - | analysis.R:6 (F2) | 正文已引用 |\n| 随机种子 | 2023 | - | set | analysis.R:4 (F7) | 正文已引用 |\n| 划分规模/比例与划分方式 | 材料未记录 | - | - | 材料中未给出 | not_reported |\n| 对照组（阳性/阴性/溶剂对照） | 材料未记录 | - | - | 材料中未给出 | not_reported |\n| 评价指标/测量结局 | 材料未记录 | - | - | 材料中未给出 | not_reported |\n| 代码版本与运行命令 | 材料未记录 | - | - | 材料中未给出 | not_reported |\n",
+ "methods_text": "# 2 研究方法\n\n## 2.1 研究对象与抽样\n\n调查于 2023-10-09 至 2023-10-27 开展，对象为某综合性大学本科一至四年级学生，按学院分层整群抽样。纳入标准为在校本科生且知情同意；排除作答时间 < 120 秒或缺失项 > 20% 的问卷。研究经伦理审查批准（批号 XJ-2023-118）。\n\n## 2.2 数据清洗步骤\n\n1. 收集原始问卷：共 2846 份。\n2. 剔除作答时间 < 120 秒的问卷 131 份。\n3. 剔除缺失项 > 20% 的问卷 77 份。\n4. 得到分析样本 2638 份，与上述剔除数一致。\n5. 协变量缺失用多重插补处理，插补 20 次 【待作者确认：笔记称 m=10 即可（notes.txt:2），脚本与日志为 20；正文按日志写 20】。\n\n设计样本量为 2500 份有效问卷（预期患病率 30%，容许误差 2%）。本研究无训练/测试划分 【待确认：是否说明为何不需要数据划分（横断面推断研究）】。\n\n## 2.3 变量定义\n\n睡眠质量用匹兹堡睡眠质量指数（PSQI）测量，PSQI > 7 判为睡眠质量差；GPA 处于后 25% 定义为学业表现差。\n\n## 2.4 统计分析\n\n以睡眠质量差为结局，建立含学院随机截距的混合效应 logistic 回归（glmer，固定效应为学业表现差、年级、性别），在多重插补数据上分别拟合后合并结果。显著性水平 α = 0.05。另以完整病例分析作敏感性分析。随机种子为 2023。对照设置 【待确认：是否有对照组或参照类别（如年级参照水平）需要说明？】；每个模型只拟合一次，结果的不确定度由置信区间表示 【待确认：请确认报告 OR 及 95% 置信区间】。\n\n## 2.5 软件与可复现性\n\n分析使用 R 4.3.2 、mice 3.16.0 与 lme4 1.1-35。分析脚本为 analysis.R 【待确认：请提供代码仓库地址与版本号，以及运行命令（如 Rscript analysis.R）】。数据获取方式 【待确认：原始问卷数据是否可公开获取或经申请获取？】。\n\n## 2.6 局限\n\n- 样本仅来自一所综合性大学，结论不能直接外推到其他高校。\n- 横断面调查只在 2023-10-09 至 2023-10-27 开展，不能判断睡眠与学业的时间先后。\n- 作答时间 < 120 秒的 131 份问卷被剔除，若这些学生睡眠质量系统性不同，会造成选择偏倚。\n\n\n**表 参数及来源**\n\n\n\n| 参数 | 取值 | 单位 | 作用对象 | 来源 | 状态 |\n|---|---|---|---|---|---|\n| 数据集版本 | 2023-10-09 至 2023-10-27 | - | - | 问卷说明.md:2 (F22) | 正文已引用 |\n| 纳入/排除标准 | 在校本科生、知情同意 | - | - | 问卷说明.md:6 (F27) | 正文已引用; 其他取值：问卷说明.md:7=问卷作答时间 < 120 秒或缺失项 > 20% |\n| 批号/货号 | XJ-2023-118 | - | - | 问卷说明.md:8 (F31) | 正文已引用 |\n| 插补次数 | 20 | - | - | cleaning_log.txt:5 (F16) | 冲突 C1，待作者确认 |\n| 样本数 | 2846 | - | - | cleaning_log.txt:1 (F9) | 正文已引用; 其他取值：cleaning_log.txt:4=2638; notes.txt:1=2500 |\n| 受试者/样本来源 | 某综合性大学本科一至四年级学生 | - | - | 问卷说明.md:3 (F24) | 正文出现（未标注） |\n| 统计软件 (r) | 4.3.2 | - | - | analysis.R:1 (F4) | 正文已引用 |\n| 统计软件 (mice) | 3.16.0 | - | - | analysis.R:2 (F5) | 正文已引用 |\n| 统计软件 (lme4) | 1.1-35 | - | - | analysis.R:3 (F6) | 正文已引用 |\n| 显著性水平 | 0.05 | - | - | analysis.R:8 (F3) | 正文已引用 |\n| 统计检验 | glmer | - | - | analysis.R:6 (F2) | 正文已引用 |\n| 随机种子 | 2023 | - | set | analysis.R:4 (F7) | 正文已引用 |\n",
  "params": [
   {
    "name": "数据集版本",
@@ -207,70 +206,6 @@
     "analysis.R:4",
     "analysis.R:5"
    ]
-  },
-  {
-   "name": "划分规模/比例与划分方式",
-   "canonical": "E_split",
-   "category": "data",
-   "value": "材料未记录",
-   "unit": "-",
-   "applies_to": "-",
-   "source": "-",
-   "fact": "",
-   "source_kind": "none",
-   "status": "not_reported",
-   "other_values": [],
-   "all_sources": [],
-   "gap": "G2",
-   "question": "请给出训练/验证/测试集规模（或比例）、划分方式（随机/分层/官方）及划分种子。"
-  },
-  {
-   "name": "对照组（阳性/阴性/溶剂对照）",
-   "canonical": "E_controls",
-   "category": "control",
-   "value": "材料未记录",
-   "unit": "-",
-   "applies_to": "-",
-   "source": "-",
-   "fact": "",
-   "source_kind": "none",
-   "status": "not_reported",
-   "other_values": [],
-   "all_sources": [],
-   "gap": "G3",
-   "question": "每个条件同时设置了哪些对照组？"
-  },
-  {
-   "name": "评价指标/测量结局",
-   "canonical": "E_metric",
-   "category": "control",
-   "value": "材料未记录",
-   "unit": "-",
-   "applies_to": "-",
-   "source": "-",
-   "fact": "",
-   "source_kind": "none",
-   "status": "not_reported",
-   "other_values": [],
-   "all_sources": [],
-   "gap": "G4",
-   "question": "请定义各评价指标（在哪个数据子集、哪个检查点上计算）。"
-  },
-  {
-   "name": "代码版本与运行命令",
-   "canonical": "E_code",
-   "category": "repro",
-   "value": "材料未记录",
-   "unit": "-",
-   "applies_to": "-",
-   "source": "-",
-   "fact": "",
-   "source_kind": "none",
-   "status": "not_reported",
-   "other_values": [],
-   "all_sources": [],
-   "gap": "G5",
-   "question": "请给出代码提交号/标签及复现报告数值的确切命令。"
   }
  ],
  "trace": [
@@ -1296,104 +1231,66 @@
  ],
  "status": "success",
  "status_reason": "all checks pass; 15 items await author confirmation",
- "not_reported": [
-  {
-   "element": "E_split",
-   "label": "划分规模/比例与划分方式",
-   "category": "data",
-   "status": "not_reported",
-   "question": "请给出训练/验证/测试集规模（或比例）、划分方式（随机/分层/官方）及划分种子。",
-   "gap": "G2"
-  },
-  {
-   "element": "E_controls",
-   "label": "对照组（阳性/阴性/溶剂对照）",
-   "category": "control",
-   "status": "not_reported",
-   "question": "每个条件同时设置了哪些对照组？",
-   "gap": "G3"
-  },
-  {
-   "element": "E_metric",
-   "label": "评价指标/测量结局",
-   "category": "control",
-   "status": "not_reported",
-   "question": "请定义各评价指标（在哪个数据子集、哪个检查点上计算）。",
-   "gap": "G4"
-  },
-  {
-   "element": "E_code",
-   "label": "代码版本与运行命令",
-   "category": "repro",
-   "status": "not_reported",
-   "question": "请给出代码提交号/标签及复现报告数值的确切命令。",
-   "gap": "G5"
-  }
- ],
  "skill": {
   "name": "methods-ledger",
-  "version": "0.1.1"
+  "version": "0.1.0"
  },
  "language": "zh",
  "profile": "stats",
  "artifacts": {
-  "methods.md": "methods.md",
-  "methods_annotated.md": "methods_annotated.md",
-  "methods_annotated.html": "methods_annotated.html",
-  "methods.docx": "methods.docx",
-  "methods_preview.pdf": "methods_preview.pdf",
-  "methods_preview.png": "methods_preview.png",
-  "param_table.csv": "param_table.csv",
-  "param_table.md": "param_table.md",
-  "fact_map.json": "fact_map.json",
-  "questions.md": "questions.md",
-  "check_report.json": "check_report.json",
-  "review.md": "review.md",
-  "result.json": "result.json"
+  "methods.md": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmp1jww7djd\\out\\methods.md",
+  "methods_annotated.md": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmp1jww7djd\\out\\methods_annotated.md",
+  "methods_annotated.html": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmp1jww7djd\\out\\methods_annotated.html",
+  "methods.docx": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmp1jww7djd\\out\\methods.docx",
+  "methods_preview.pdf": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmp1jww7djd\\out\\methods_preview.pdf",
+  "methods_preview.png": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmp1jww7djd\\out\\methods_preview.png",
+  "param_table.csv": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmp1jww7djd\\out\\param_table.csv",
+  "param_table.md": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmp1jww7djd\\out\\param_table.md",
+  "fact_map.json": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmp1jww7djd\\out\\fact_map.json",
+  "questions.md": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmp1jww7djd\\out\\questions.md",
+  "check_report.json": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmp1jww7djd\\out\\check_report.json",
+  "review.md": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmp1jww7djd\\out\\review.md",
+  "result.json": "C:\\Users\\12117\\AppData\\Local\\Temp\\ml_eval_7glex5x9\\tmp1jww7djd\\out\\result.json"
  },
- "preview": {
-  "png": "methods_preview.png",
-  "pdf": "methods_preview.pdf",
-  "note": "pymupdf story, 2 pages"
- },
+ "preview": "pymupdf story, 2 pages",
  "sources": [
   {
    "path": "analysis.R",
    "class": "code",
-   "sha256": "80cf862bb3fd91aa5e37d9b3b3e248c1a2b85eb7db4841f217070e645f99cb53",
-   "bytes": 290,
+   "sha256": "d32dfeb2c4226266830d824ec85a2ddffdc8bef22cedd2e4dc40503d786a371d",
+   "bytes": 299,
    "facts": 8,
    "problems": []
   },
   {
    "path": "case.json",
    "class": "case",
-   "sha256": "333610e33aaa2aa1f564d58dbf84ce515b7eb6d159198b00523a7fda32b44180",
-   "bytes": 469,
+   "sha256": "61a2fbac45583ab8dd10e31f1adac1d839efff7e3d918d5cf78cce5904d53ef1",
+   "bytes": 472,
    "facts": 0,
    "problems": []
   },
   {
    "path": "cleaning_log.txt",
    "class": "log",
-   "sha256": "65545cb1f531198ad49f54d9a0626edd65f9572593e8e252fccc73342198ad10",
-   "bytes": 208,
+   "sha256": "2169e1bb6567a45e9b9563cc77350c3b305275bac929195f1fd9990973bd3107",
+   "bytes": 213,
    "facts": 8,
    "problems": []
   },
   {
    "path": "notes.txt",
    "class": "doc",
-   "sha256": "8a5717299e172e204047c18ebce8270db502dc3fdd5384fb8728a6f0b624342d",
-   "bytes": 181,
+   "sha256": "f1691d6f93e448e30bd046a7473a859e2ce9bbc01fdccbd12e7ba8ae47056598",
+   "bytes": 184,
    "facts": 5,
    "problems": []
   },
   {
    "path": "问卷说明.md",
    "class": "doc",
-   "sha256": "5cfec3654b88b3e168c8e1e9fca3293fad3c02973cc333f3f109fd20eb2a1f2c",
-   "bytes": 401,
+   "sha256": "7e5869882284062d8cbe75fd667f558df03334e786ad8492dd77d6deeeff1c76",
+   "bytes": 409,
    "facts": 10,
    "problems": []
   }
@@ -1433,8 +1330,8 @@
     ],
     "facts_cited": [
      "F17",
-     "F10",
-     "F9"
+     "F9",
+     "F10"
     ]
    },
    {
@@ -1492,9 +1389,9 @@
      "u32"
     ],
     "facts_cited": [
-     "F6",
+     "F4",
      "F5",
-     "F4"
+     "F6"
     ]
    },
    {
@@ -1786,12 +1683,12 @@
   }
  ],
  "uncertainty": [
-  "G1: 有序步骤（每步输入→操作→输出） - missing (materials do not report it; kept as not_reported, never filled in)",
-  "G2: 划分规模/比例与划分方式 - missing (materials do not report it; kept as not_reported, never filled in)",
-  "G3: 对照组（阳性/阴性/溶剂对照） - missing (materials do not report it; kept as not_reported, never filled in)",
-  "G4: 评价指标/测量结局 - only_mentioned_in_text (materials do not report it; kept as not_reported, never filled in)",
-  "G5: 代码版本与运行命令 - only_mentioned_in_text (materials do not report it; kept as not_reported, never filled in)",
-  "G8: 是否仅单个种子？ - ambiguous (materials do not report it; kept as not_reported, never filled in)",
+  "G1: 有序步骤（每步输入→操作→输出） - missing",
+  "G2: 划分规模/比例与划分方式 - missing",
+  "G3: 对照组（阳性/阴性/溶剂对照） - missing",
+  "G4: 评价指标/测量结局 - only_mentioned_in_text",
+  "G5: 代码版本与运行命令 - only_mentioned_in_text",
+  "G8: 是否仅单个种子？ - ambiguous",
   "C1: 插补次数 has 2 different values in the materials",
   "T05 cited F27 (纳入标准 = 在校本科生、知情同意) but its value is not in the sentence"
  ],
@@ -1799,7 +1696,7 @@
   "against_input_draft": [],
   "build_history": [
    {
-    "at": "2026-11-30T11:01:29Z",
+    "at": "2026-11-30T11:09:22Z",
     "draft_sha256": "4aa7a4c2d2114e0dab7ff2aecff81cab4f5eec61f98e8b384a979f1cb8120561",
     "fails": 0,
     "warns": 1,
@@ -2013,70 +1910,6 @@
     "analysis.R:4",
     "analysis.R:5"
    ]
-  },
-  {
-   "name": "划分规模/比例与划分方式",
-   "canonical": "E_split",
-   "category": "data",
-   "value": "材料未记录",
-   "unit": "-",
-   "applies_to": "-",
-   "source": "-",
-   "fact": "",
-   "source_kind": "none",
-   "status": "not_reported",
-   "other_values": [],
-   "all_sources": [],
-   "gap": "G2",
-   "question": "请给出训练/验证/测试集规模（或比例）、划分方式（随机/分层/官方）及划分种子。"
-  },
-  {
-   "name": "对照组（阳性/阴性/溶剂对照）",
-   "canonical": "E_controls",
-   "category": "control",
-   "value": "材料未记录",
-   "unit": "-",
-   "applies_to": "-",
-   "source": "-",
-   "fact": "",
-   "source_kind": "none",
-   "status": "not_reported",
-   "other_values": [],
-   "all_sources": [],
-   "gap": "G3",
-   "question": "每个条件同时设置了哪些对照组？"
-  },
-  {
-   "name": "评价指标/测量结局",
-   "canonical": "E_metric",
-   "category": "control",
-   "value": "材料未记录",
-   "unit": "-",
-   "applies_to": "-",
-   "source": "-",
-   "fact": "",
-   "source_kind": "none",
-   "status": "not_reported",
-   "other_values": [],
-   "all_sources": [],
-   "gap": "G4",
-   "question": "请定义各评价指标（在哪个数据子集、哪个检查点上计算）。"
-  },
-  {
-   "name": "代码版本与运行命令",
-   "canonical": "E_code",
-   "category": "repro",
-   "value": "材料未记录",
-   "unit": "-",
-   "applies_to": "-",
-   "source": "-",
-   "fact": "",
-   "source_kind": "none",
-   "status": "not_reported",
-   "other_values": [],
-   "all_sources": [],
-   "gap": "G5",
-   "question": "请给出代码提交号/标签及复现报告数值的确切命令。"
   }
  ],
  "repro_checklist": [
@@ -2215,5 +2048,5 @@
   "F31"
  ],
  "n_facts_extracted": 31,
- "built_at": "2026-11-30T11:01:29Z"
+ "built_at": "2026-11-30T11:09:22Z"
 }
