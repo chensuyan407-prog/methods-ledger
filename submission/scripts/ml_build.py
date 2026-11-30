@@ -175,7 +175,9 @@ ANCHOR_RE = re.compile(r"@([^\s\[\],;，；:]+):(\d+)(?:#([^\s\],;，；]+))?")
 
 def same_file(path, ref):
     """'conf/lora.yaml' matches 'lora.yaml' or 'conf/lora.yaml', never 'rerun.py' for 'run.py'."""
-    p, r = path.replace("\\", "/"), ref.replace("\\", "/").lstrip("./")
+    p, r = path.replace("\\", "/"), re.sub(r"^(\./)+", "", ref.replace("\\", "/"))
+    if r.startswith("../"):  # a parent-directory reference cannot name a file inside the materials tree
+        return False
     return p == r or p.endswith("/" + r)
 
 
